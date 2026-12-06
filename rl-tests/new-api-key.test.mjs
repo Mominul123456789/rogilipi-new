@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import handler from '../netlify/functions/secure.mjs';
+Object.assign(process.env,{SUPABASE_URL:'https://example.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_mock',SUPABASE_SERVICE_ROLE_KEY:'sb_secret_mock',ADMIN_UID:'owner',INTAKE_RATE_SECRET:'mock'});
+const origin='https://test.example';
+const req=(path,method,body,cookie)=>new Request(origin+path,{method,headers:{origin,...(cookie?{cookie:'__Host-rl-admin='+cookie}:{})},...(body?{body:JSON.stringify(body)}:{})});
+const payload={name:'QA',complaint:'QA',other:'QA symptom',consent:true};
+const token='header.'+Buffer.from(JSON.stringify({sub:'owner',aal:'aal1',exp:Date.now()/1000+600})).toString('base64url')+'.test';
+test('new server key only in apikey header; distinguish denial and rate limit',async()=>{const old=globalThis.fetch;try{for(const [body,status,expected] of [['true',200,200],['false',200,429],['{"code":"42501"}',401,503]]){globalThis.fetch=async(url,opt)=>{assert.match(url,/rpc\/rl_submit_case$/);assert.equal(opt.headers.apikey,'sb_secret_mock');assert.equal(opt.headers.Authorization,undefined);return new Response(body,{status});};assert.equal((await handler(req('/api/submit','POST',payload),{ip:'192.0.2.1'})).status,expected);}}finally{globalThis.fetch=old;}});
+test('publishable key with password login; signed-in user JWT remains bearer for protected calls',async()=>{const old=globalThis.fetch;try{globalThis.fetch=async(url,opt)=>{assert.equal(opt.headers.apikey,'sb_publishable_mock');if(url.includes('/token?')){assert.equal(opt.headers.Authorization,undefined);return new Response(JSON.stringify({user:{id:'owner'},access_token:token}));}assert.equal(opt.headers.Authorization,'Bearer '+token);return new Response(JSON.stringify(url.includes('/user')?{id:'owner'}:[]));};assert.equal((await handler(req('/api/login','POST',{email:'qa@example.com',password:'qa'}),{})).status,200);assert.equal((await handler(req('/api/cases','GET',null,token),{})).status,200);}finally{globalThis.fetch=old;}});

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta name="rl-case-mode" content="public">
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#063a34">
+  <meta name="description" content="রোগীলিপির ১৯০ রোগের কেস টেকিং, Adaptive Follow-up, Repertory ও Materia Medica Knowledge Workspace।">
+  <title>রোগীলিপি V10.13 — Intelligent Case Taking, Bilingual Search ও Prescription Handoff</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+    :root{font-family:'Hind Siliguri',system-ui,sans-serif;color:#213a35;background:#f5f8f5;font-synthesis:none}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.45}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ccad54;outline-offset:2px}
+    .wrap{width:min(1240px,calc(100% - 34px));margin:0 auto}
+    .hero{background:radial-gradient(circle at 80% 17%,#0e8276 0,transparent 31%),radial-gradient(circle at 7% 90%,#0f6559 0,transparent 35%),linear-gradient(145deg,#022d28,#054e44 60%,#07352f);color:#fff;position:relative;overflow:hidden;padding-bottom:58px}
+    .hero:after{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff21;border-radius:50%;right:-200px;top:25px;box-shadow:0 0 0 75px #ffffff04,0 0 0 150px #ffffff04;pointer-events:none}
+    .top{padding:23px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}
+    .brand{display:flex;align-items:center;gap:11px}.brandmark{width:43px;height:43px;border:1px solid #e8c978;color:#f8dc92;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#ffffff0c;box-shadow:inset 0 0 0 3px #0a6454}
+    .brand b{display:block;font-size:22px;line-height:1.12;letter-spacing:.2px}.brand small{color:#b0d6cf;font-size:11px;letter-spacing:1.1px}
+    .demo{border:1px solid #dec78a88;background:#f9e3a51a;color:#f8e6ae;padding:8px 13px;border-radius:100px;font-size:12px;font-weight:600}
+    .hero-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:28px;padding:42px 0 20px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;color:#f0d18a;border:1px solid #d5b96465;border-radius:99px;padding:5px 14px;font-size:13px;background:#ffffff09}
+    h1{font-size:clamp(32px,4.4vw,57px);line-height:1.22;margin:15px 0 13px;letter-spacing:-1px;font-weight:700}h1 em{font-style:normal;color:#f1d48f}
+    .intro{max-width:630px;font-size:17px;color:#d0e9e3;margin:0 0 22px}
+    .metrics{display:flex;gap:11px;flex-wrap:wrap}.metric{border:1px solid #ffffff38;border-radius:13px;background:#ffffff0d;padding:12px 17px;min-width:112px}.metric b{display:block;color:#f4d586;font-size:25px;line-height:1}.metric span{font-size:12px;color:#c8dfd8}
+    .orb{width:270px;height:270px;border-radius:50%;margin:auto;border:1px solid #e3c87891;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#1c96848c,#024a40 63%,#052e29);box-shadow:0 0 60px #4bcfb42e,inset 0 0 70px #1bad8b4f,0 0 0 18px #ffffff06,0 0 0 38px #ffffff05;position:relative}
+    .orb .heart{font-size:100px;filter:drop-shadow(0 3px 20px #ddca95a3)}.orb .mini{position:absolute;font-size:37px;background:#085348;border:1px solid #e3cc8d8f;border-radius:50%;height:61px;width:61px;display:grid;place-items:center}.orb .one{top:10px;left:-5px}.orb .two{bottom:5px;right:0}
+    .main{position:relative;margin-top:-30px;padding-bottom:60px;z-index:2}
+    .search-panel{border:1px solid #ebeadb;background:#fff;box-shadow:0 12px 38px #002f2320;padding:21px;border-radius:21px;display:grid;gap:14px}
+    .search-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.search-top h2{font-size:20px;margin:0;color:#0e4b40}.search-top small{color:#73877d}
+    .searchbox{position:relative}.searchbox .glass{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:21px;color:#477969}.searchbox input{width:100%;border:1px solid #c6d9d0;border-radius:13px;padding:13px 17px 13px 49px;background:#f7faf7;color:#163b32;font-size:16px}.searchbox input::placeholder{color:#82968d}
+    .searchfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.hint{color:#70877b;font-size:12px}.reset{border:0;background:#e7f4ee;color:#11684f;border-radius:9px;padding:8px 13px;font-size:13px;font-weight:700}
+    .section-title{margin:32px 0 15px;display:flex;align-items:end;justify-content:space-between;gap:16px}.section-title h2{font-size:25px;color:#0b493d;margin:0}.section-title p{margin:0;color:#718479;font-size:14px}
+    .jump{display:flex;overflow-x:auto;gap:8px;padding:5px 0 14px;scrollbar-width:thin}.jump button{white-space:nowrap;border:1px solid #c9dcd2;background:white;border-radius:99px;padding:9px 15px;color:#225448;font-size:13px;font-weight:600}.jump button:hover{border-color:#178e74;background:#eefaf5}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;align-items:start}
+    .category{background:white;border:1px solid #dfebe3;border-radius:19px;box-shadow:0 3px 15px #2253430b;overflow:hidden;scroll-margin-top:15px;transition:transform .2s,box-shadow .2s}.category:hover{transform:translateY(-2px);box-shadow:0 10px 28px #2253431c}
+    .cat-top{padding:18px 18px 13px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e9f0e9;background:linear-gradient(110deg,#f7fcf8,#ffffff)}
+    .cat-icon{height:49px;width:49px;display:grid;place-items:center;border-radius:15px;font-size:27px;background:#e6f5ee;border:1px solid #d3e9dc;flex-shrink:0}
+    .cat-name{min-width:0;flex:1}.cat-name b{display:block;font-size:18px;line-height:1.3;color:#0a4a3e}.cat-name small{color:#779187;font-size:12px}.count{color:#147a62;background:#e7f5ed;border-radius:8px;padding:4px 7px;font-size:12px;font-weight:700;white-space:nowrap}
+    .symptoms{padding:5px 11px 11px}.symptom{display:flex;align-items:center;gap:9px;padding:9px 5px;border-bottom:1px solid #f0f4ef}.symptom:last-child{border-bottom:0}.symptom i{font-size:10px;color:#c4a354;font-style:normal}.symptom-name{font-size:14px;flex:1;color:#355449;line-height:1.3}.case-btn{white-space:nowrap;background:#0b6c58;color:white;border:0;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;box-shadow:0 2px 0 #044e3e}.case-btn:hover{background:#07513f}
+    .cat-bottom{display:flex;align-items:center;justify-content:space-between;padding:11px 17px;background:#f5faf6;border-top:1px solid #e5eee5;color:#637d6f;font-size:12px}.cat-bottom strong{color:#137a61}
+    .empty{display:none;border:1px dashed #a9c9b5;border-radius:18px;background:white;padding:44px;text-align:center;color:#477060}
+    .note{margin:25px 0 0;padding:15px 18px;border-left:4px solid #d3ac59;border-radius:10px;background:#fff9e9;color:#795e30;font-size:13px}
+    footer{background:#0b3c34;color:#b9d2ca;text-align:center;padding:22px;font-size:13px}
+    .overlay{position:fixed;inset:0;background:#042b25b9;backdrop-filter:blur(5px);z-index:10;display:none;align-items:center;justify-content:center;padding:17px}.overlay.open{display:flex}
+    .modal{background:white;border-radius:22px;width:min(760px,100%);max-height:min(93vh,950px);overflow:auto;box-shadow:0 20px 80px #071a1a64}.modal-head{position:sticky;top:0;z-index:1;background:#064a3d;color:white;padding:17px 22px;display:flex;align-items:start;justify-content:space-between;gap:16px;border-bottom:3px solid #d4b774}.modal-head small{color:#bfdfd4;font-size:12px}.modal-head h2{margin:3px 0 0;font-size:23px}.close{background:#ffffff20;border:1px solid #ffffff35;color:white;width:35px;height:35px;border-radius:9px;font-size:22px;line-height:1}
+    .modal-body{padding:20px 23px 25px}.form-notice{background:#f2f9f5;border:1px solid #d2ead8;color:#47705a;padding:11px 13px;border-radius:11px;font-size:13px;margin-bottom:14px}
+    fieldset{margin:0 0 16px;border:1px solid #dfeae2;border-radius:13px;padding:13px 15px 15px;min-width:0}legend{font-weight:700;color:#0b5c4b;padding:0 8px}label{display:block;color:#3c554b;font-size:13px;margin-bottom:5px;font-weight:600}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{min-width:0}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #cadbd1;border-radius:10px;background:#fbfdfb;color:#21473d;font-size:14px}.field textarea{min-height:70px;resize:vertical}.full{grid-column:1/-1}
+    .form-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.primary{background:#0c6b57;color:white;border:0;padding:12px 20px;border-radius:11px;font-weight:700}.secondary{background:#eef5ef;color:#29604e;border:1px solid #d1e2d6;padding:11px 16px;border-radius:10px;font-weight:700}
+    .summary{display:none;background:#f7fbf6;border:1px solid #d7e5d8;padding:18px;border-radius:13px;margin-top:17px}.summary pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px}.summary h3{margin:0 0 10px;color:#0b5c4b}.tagline{color:#6c8579;font-size:12px}
+    @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-body{grid-template-columns:minmax(0,1fr) 220px}.orb{width:200px;height:200px}.orb .heart{font-size:77px}.orb .mini{height:48px;width:48px;font-size:28px}}
+    @media(max-width:650px){.wrap{width:min(100% - 24px,500px)}.top{padding:15px 0}.brandmark{width:38px;height:38px}.brand b{font-size:19px}.brand small{font-size:9px}.demo{font-size:10px;padding:7px 9px}.hero{padding-bottom:49px}.hero-body{display:block;padding:27px 0 15px}.orb{display:none}h1{font-size:32px;margin:13px 0}.intro{font-size:15px}.metric{min-width:95px;padding:9px 12px}.metric b{font-size:21px}.metrics{gap:7px}.main{margin-top:-24px}.search-panel{padding:15px;border-radius:17px}.search-top h2{font-size:18px}.search-top small{display:none}.section-title{margin:26px 0 12px;display:block}.section-title h2{font-size:23px}.section-title p{font-size:12px;margin-top:3px}.grid{grid-template-columns:1fr;gap:12px}.category{border-radius:16px}.cat-top{padding:14px}.symptoms{padding:5px 10px}.symptom{padding:10px 4px}.cat-bottom{padding:10px 14px}.modal{max-height:94vh;border-radius:17px}.modal-head{padding:15px}.modal-head h2{font-size:20px}.modal-body{padding:15px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.jump{margin-right:-12px;padding-right:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.category{transition:none}}
+    /* Approved dark, two-column catalogue with crystal-jade 3D department art. */
+    :root{color:#ecf5ee;background:#050806}
+    body{background:linear-gradient(180deg,#07150f 0,#050806 32%,#030503 100%);color:#edf6ef}
+    .hero{background:radial-gradient(circle at 82% 0,#0d5d3c59,transparent 34%),linear-gradient(145deg,#07130e,#071c14 65%,#07110d);padding-bottom:42px}
+    .hero:after{opacity:.35}
+    .hero-body{padding:19px 0 12px;grid-template-columns:1fr}.hero .orb{display:none}
+    h1{font-size:clamp(27px,3vw,40px);margin:12px 0 9px}h1 em{color:#69df99}
+    .intro{font-size:15px;color:#b8d2bf}
+    .metric{min-width:99px;border-color:#2e5140;background:#072418}.metric b{color:#e3c47a}
+    .main{margin-top:-16px}
+    .search-panel{background:#0b1811;border:1px solid #244534;box-shadow:0 14px 38px #0000005c}
+    .search-top h2,.section-title h2{color:#f4fff5}.search-top small,.section-title p{color:#9bb5a6}
+    .searchbox input{background:#101e16;border-color:#35634a;color:#e7f5eb}.searchbox .glass{color:#69c38e}
+    .searchbox input::placeholder{color:#8ea997}.hint{color:#9eb7a7}.reset{background:#16442e;color:#a2edba}
+    .jump button{background:#0e2318;border-color:#28573c;color:#c0e7cc}.jump button:hover{background:#16402a;border-color:#4ca96d}
+    .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+    .category{background:linear-gradient(160deg,#0d1912,#080e0a 68%);border:1px solid #294033;border-radius:21px;box-shadow:inset 0 1px 0 #ffffff09,0 8px 24px #00000055;display:flex;flex-direction:column;min-width:0}
+    .category:hover{box-shadow:0 13px 31px #00000099,0 0 22px #184e332a;border-color:#3e7b52}
+    .cat-top{background:transparent;border:0;display:flex;flex-direction:column;text-align:center;gap:8px;padding:17px 10px 8px}
+    .cat-image-button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;border-radius:18px}
+    .cat-image-button:focus-visible{outline:2px solid #a4f8bb;outline-offset:3px}
+    .cat-icon{display:block;width:min(100%,166px);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #24553a;border-radius:18px;box-shadow:0 10px 18px #0000008c,0 0 12px #24a85a28;margin:0 auto 3px;transition:transform .2s ease,box-shadow .2s ease}
+    .cat-image-button:hover .cat-icon{transform:translateY(-2px) scale(1.025);box-shadow:0 13px 24px #000000b8,0 0 20px #3dd97945}
+    .cat-name{flex:0 1 auto}.cat-name b{font-size:18px;color:#f3f7f0;line-height:1.23}.cat-name small{display:none}
+    .count{color:#abc6b1;background:transparent;padding:0;font-size:12px;font-weight:500}
+    .symptoms{padding:5px 14px 10px;flex:1}.symptom{display:flex;gap:7px;border:0;padding:5px 0;align-items:start}
+    .symptom i{color:#3de081;font-size:9px;padding-top:3px}.symptom-name{color:#c6d8c9;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+    .symptom-pick{border:0;padding:0;background:none;text-align:left;font-size:inherit;line-height:inherit;cursor:pointer;width:100%;font-weight:inherit}
+    .symptom-pick:hover{color:#72efa5;text-decoration:underline;text-underline-offset:3px}
+    .question-set-title{color:#0b5c4b;font-size:13px;font-weight:700;margin:2px 0 8px}.question-set-title small{display:block;font-weight:400;color:#6d8175;margin-top:3px}
+    .specific-question{margin-top:11px}.specific-question:first-of-type{margin-top:0}
+    .more-btn{width:100%;border:0;background:transparent;color:#61db91;font-size:12px;font-weight:700;padding:10px 3px 3px}
+    .more-btn:hover{text-decoration:underline}
+    .cat-bottom{display:block;background:transparent;border-top:1px solid #203b2b;padding:12px 15px 16px;margin-top:auto}
+    .case-btn{display:block;margin:auto;width:100%;max-width:190px;border:1px solid #35bc74;background:#10331f;color:#d9ffe7;border-radius:999px;padding:8px 11px;font-size:12px;box-shadow:inset 0 1px 0 #ffffff12}
+    .case-btn:hover{background:#185f37}
+    .empty{background:#0c1c12;border-color:#306646;color:#c1dbc8}
+    .note{background:#231c0e;border:1px solid #604c2c;border-left:4px solid #d3ac59;color:#e4cf9f}
+    footer{background:#06140c;color:#98b7a2;border-top:1px solid #22442c}
+    .modal{color:#24463a}
+    @media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.hero{padding-bottom:32px}.hero-body{padding:15px 0 10px}h1{font-size:27px}.intro{font-size:14px}.metric{min-width:88px}.main{margin-top:-16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{border-radius:16px}.cat-top{padding:12px 5px 8px;gap:5px}.cat-icon{width:min(100%,152px);height:auto}.cat-name b{font-size:15px}.count{font-size:11px}.symptoms{padding:4px 9px 9px}.symptom{gap:5px;padding:4px 0}.symptom-name{font-size:11.5px}.cat-bottom{padding:11px 8px 13px}.case-btn{font-size:11px;padding:8px 6px}.more-btn{font-size:11px;padding:8px 0 2px}.modal{max-height:94vh}.search-panel{padding:14px}.section-title h2{font-size:22px}}
+    @media(max-width:370px){.wrap{width:calc(100% - 16px)}.grid{gap:8px}.cat-icon{width:min(100%,136px);height:auto}.cat-name b{font-size:14px}.symptom-name{font-size:11px}}
+  </style>
+  <link rel="stylesheet" href="./case-engine.css?v=submit4">
+<link rel="stylesheet" href="./v4.css?v=1010">
+<link rel="stylesheet" href="./hybrid-ai.css?v=1010">
+<link rel="stylesheet" href="../assets/v9-theme.css?v=1010"><link rel="stylesheet" href="./v10-ui.css?v=1010"></head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="top"><div class="brand"><span class="brandmark">✚</span><div><b>রোগীলিপি</b><small>ROGILIPI • V10.0 • QUESTION REVIEW</small></div></div><span class="demo">✦ V10 • ১৯০ সমস্যা</span></div>
+      <div class="hero-body"><div>
+        <span class="eyebrow">✧ আপনার স্বাস্থ্য, সহজে খুঁজুন</span>
+        <h1>আপনার সমস্যা খুঁজুন,<br><em>কেস টেকিং শুরু করুন</em></h1>
+        <p class="intro">ই-কমার্সের মতো সাজানো ২২টি স্বাস্থ্য বিভাগ। প্রতিটি বিভাগে সাধারণ রোগ ও উপসর্গের তালিকা, সঙ্গে সরাসরি কেস টেকিং বাটন।</p>
+        <div class="metrics"><div class="metric"><b>২২</b><span>স্বাস্থ্য বিভাগ</span></div><div class="metric"><b id="totalCount">—</b><span>রোগ ও উপসর্গ</span></div><div class="metric"><b>১০০%</b><span>বাংলা ইন্টারফেস</span></div></div>
+      </div><div class="orb" aria-hidden="true"><span class="heart">🩺</span><span class="mini one">💚</span><span class="mini two">✚</span></div></div>
+    </div>
+  </header>
+  <main class="wrap main">
+    <section class="search-panel" aria-label="রোগ অনুসন্ধান"><div class="search-top"><h2>🔎 রোগ বা উপসর্গ খুঁজুন</h2><small>বিভাগের নাম দিয়েও খুঁজতে পারবেন</small></div>
+      <div class="searchbox"><span class="glass">⌕</span><input id="search" type="search" autocomplete="off" aria-label="রোগ বা উপসর্গ খুঁজুন" placeholder="যেমন: মাথাব্যথা, কাশি, প্যানিক অ্যাটাক..."></div>
+      <div class="searchfoot"><span class="hint" id="resultCount">সব বিভাগ দেখানো হচ্ছে</span><button class="reset" id="resetSearch" type="button">↻ সব দেখুন</button></div>
+    </section>
+    <div class="section-title"><div><h2>সব স্বাস্থ্য বিভাগ</h2><p>বিভাগে যান, সমস্যা বেছে নিন, কেস টেকিং শুরু করুন</p></div></div>
+    <nav class="jump" id="jump" aria-label="বিভাগের দ্রুত লিংক"></nav>
+    <section id="catalog" class="grid" aria-label="১৯০টি রোগ ও উপসর্গের কেস টেকিং কার্ড"></section>
+    <div id="empty" class="empty">🔎<h3>এই নামে কোনো সমস্যা পাওয়া যায়নি</h3><p>অন্য শব্দ লিখুন অথবা সব বিভাগ দেখুন।</p></div>
+    <p class="note">জরুরি উপসর্গ হলে দ্রুত চিকিৎসা নিন।</p>
+  </main>
+  <footer>রোগীলিপি • Case Taking</footer>
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="formHeading">
+    <div class="modal"><div class="modal-head"><div><small id="formCategory">বিভাগ</small><h2 id="formHeading">কেস টেকিং</h2></div><button class="close" id="closeModal" aria-label="বন্ধ করুন" type="button">×</button></div>
+      <div class="modal-body"><div class="form-notice" id="formNotice">সব প্রশ্ন ঐচ্ছিক। প্রাসঙ্গিক প্রশ্নগুলো বেছে দেওয়া হয়েছে। ডেমোতে তথ্য কোথাও জমা হয় না—প্রয়োজনে নিচে সারাংশ কপি করতে পারবেন।</div>
+        <form id="caseForm"><fieldset><legend>১. প্রধান সমস্যার বিবরণ</legend><div class="form-grid">
+          <div class="field"><label for="chief">প্রধান সমস্যা নির্বাচন করুন</label><select id="chief" name="chief"><option value="">প্রথমে বিভাগ নির্বাচন করুন</option></select></div><div class="field"><label for="duration">কত দিন ধরে?</label><input id="duration" name="duration" placeholder="যেমন: ৫ দিন"></div>
+          <div class="field" id="childAgeField" hidden><label for="childAge">শিশুর বয়স (ঐচ্ছিক)</label><input id="childAge" name="childAge" placeholder="যেমন: ৪ বছর ৬ মাস"></div>
+          <div class="field" id="locationField"><label for="location">কোথায় হচ্ছে? (Location)</label><input id="location" name="location" placeholder="যেমন: ডান পাশ, মাথা"></div><div class="field" id="sensationField"><label for="sensation">কেমন অনুভূতি? (Sensation)</label><input id="sensation" name="sensation" placeholder="যেমন: জ্বালা, চাপ, ব্যথা"></div>
+          <div class="field full" id="specificFields"></div>
+        </div></fieldset>
+        <fieldset><legend>২. কখন বাড়ে বা কমে? (Modalities)</legend><div class="form-grid">
+          <div class="field"><label for="aggravation" id="aggravationLabel">কীসে বাড়ে?</label><input id="aggravation" name="aggravation" placeholder="যেমন: ঠান্ডা, হাঁটা, রাতে"></div><div class="field"><label for="relief" id="reliefLabel">কীসে কমে?</label><input id="relief" name="relief" placeholder="যেমন: বিশ্রাম, গরমে"></div>
+          <div class="field full"><label for="time">কোন সময় বেশি হয়?</label><select id="time" name="time"><option value="">নির্বাচন করুন (ঐচ্ছিক)</option><option>সকাল</option><option>দুপুর</option><option>বিকেল</option><option>রাত</option><option>সারাদিন</option><option>নির্দিষ্ট সময় নেই</option></select></div>
+        </div></fieldset>
+        <fieldset><legend>৩. সঙ্গে অন্য কী সমস্যা আছে?</legend><div class="form-grid">
+          <div class="field full"><label for="concomitants" id="concomitantsLabel">Concomitants (সহযোগী উপসর্গ)</label><textarea id="concomitants" name="concomitants" placeholder="যেমন: মাথা ঘোরা, বমি ভাব, দুর্বলতা"></textarea></div>
+          <div class="field full"><label for="causation" id="causationLabel">কী কারণে শুরু হতে পারে? (Causation)</label><textarea id="causation" name="causation" placeholder="যেমন: আঘাত, মানসিক চাপ, খাবার, আবহাওয়া"></textarea></div>
+          <div class="field full"><label for="notes">অতিরিক্ত তথ্য</label><textarea id="notes" name="notes" placeholder="রোগী নিজের ভাষায় লিখতে পারবেন"></textarea></div>
+        </div></fieldset>
+        <div class="form-actions"><button type="button" class="secondary" id="clearForm">ফর্ম পরিষ্কার করুন</button><button class="primary" type="submit">কেসের সারাংশ দেখুন →</button></div>
+        </form><div class="summary" id="summary"><h3>📋 কেস টেকিং সারাংশ</h3><pre id="summaryText"></pre><div class="form-actions"><small class="tagline">এটি শুধু এই ডিভাইসে দেখানো হচ্ছে।</small><button type="button" class="secondary" id="copySummary">সারাংশ কপি করুন</button></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="./condition-questions.js?v=1010"></script>
+  <script src="./catalog-bootstrap.js"></script>
+  <script src="./original-107-data.js?v=1010"></script>
+  <script src="./complaint-facets.js?v=1010"></script>
+  <script data-rl-admin-only src="./draft-storage.js?v=1010"></script>
+  <script src="./hybrid-ai.js?v=1010"></script>
+  <script src="./conversation-ai.js?v=1010"></script>
+  <script src="./v6-clinical.js?v=1010"></script>
+  <script src="./smart-capture.js?v=1010"></script>
+  <script src="./condition-catalog-v62.js?v=1010"></script>
+  <script src="./v6-2-condition-engine.js?v=1010"></script>
+  <script src="./v6-6-190-question-bank.js?v=1010"></script>
+  <script src="./v6-2-capture.js?v=1010"></script>
+  <script src="./symptom-intelligence.js?v=1050"></script>
+  <script src="./v6-3-capture.js?v=1050"></script>
+  <script src="./expanded-generals-v65.js?v=1010"></script>
+  <script src="./v7-condition-blueprints.js?v=1010"></script>
+  <script src="./v8-question-engine.js?v=1010"></script>
+  <script data-rl-admin-only src="../assets/v9-patient-master.js?v=1021"></script>
+  <script data-rl-admin-only src="../assets/v10-24-patient-search.js?v=10240"></script>
+  <script src="./v10-question-policy.js?v=1010"></script>
+  <script src="../assets/v10-clinical-display.js?v=1200"></script>
+  <script data-rl-admin-only src="../assets/gemini-handoff.js?v=10250"></script>
+  <script src="./case-engine.js?v=submit4"></script>
+<script src="../assets/suite-nav.js?v=shared2" defer></script>
+<script data-rl-admin-only src="../master-engine/offline.js" defer></script>
+</body>
+</html>

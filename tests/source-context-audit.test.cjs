@@ -1,0 +1,11 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs');
+const u=require('../site/master-engine/universal.js');
+const base='site/master-engine/';const read=f=>JSON.parse(fs.readFileSync(base+f));
+const fact=(v,ctx='কাশি')=>({field:'ownWords',label:'নিজের ভাষায় বিবরণ',value:v,context:ctx});
+const prep=v=>u.prepare([v],[]).flatMap(g=>g.features);
+test('explicit current subject retained in free text',()=>{let x=prep(fact('কাশি রাইতে বাড়ে'))[0];a.equal(x.kind,'worse');a(x.terms.includes('night'));});
+test('direction-first regional phrase recognized',()=>{let x=prep(fact('কমে শুইয়া থাকলে'))[0];a.equal(x.kind,'better');a(x.terms.includes('lying down'));});
+test('modality followed by explicit same subject recognized',()=>{let x=prep(fact('হাঁটলে কাশি বাড়ে'))[0];a.equal(x.kind,'worse');a(x.terms.includes('walking'));});
+test('different subject is not attached to current complaint',()=>{let x=prep(fact('হাঁটলে মাথাব্যথা বাড়ে'))[0];a.notEqual(x.kind,'worse');});
+test('coordinated subjects cannot share a direction by word coincidence',()=>{let x=u.prepare([{label:'কীসে বাড়ে',value:'হাঁটলে',context:'মাথাব্যথা'}],[])[0].features[0];a.equal(u.classify(u.n('Headache and cough worse from walking'),x),null);a.equal(u.classify(u.n('Headache worse from walking'),x),'text_match');});
+test('every existing reference is audited; page hashes trace to source; no relation silently promoted',()=>{const c=read('corpus.json'),p=read('all-book-pages.json'),audit=read('structured-source-audit.json');a.equal(audit.rows.length,c.references.length);a.equal(Object.keys(audit.counts).length,10);const map=new Map(p.pages.map(x=>[x.book_id+':'+x.pdf_page,x]));for(let i=0;i<audit.rows.length;i++){const r=audit.rows[i],s=c.references[i];a.equal(r.id,s.id);a.equal(r.book_id,s.book_id);a.equal(r.pdf_page,s.pdf_page);a.equal(r.relation_verified,false);a.equal(r.page_sha256,map.get(r.book_id+':'+r.pdf_page)?.sha256??null);}a.equal(audit.rows.filter(x=>x.status==='excerpt_in_pdf_text').length,5544);});

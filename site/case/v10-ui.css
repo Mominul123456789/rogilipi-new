@@ -1,0 +1,30 @@
+/* V10: compact entry to the preserved V8/V9 colored disease categories. */
+body .hero{display:none!important}
+body .main{margin-top:19px!important}
+.case-mode-picker[hidden]{display:none!important}
+body .wizard-head{background:#0a4635!important;box-shadow:none!important}
+body .wizard-progress{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:7px 10px!important;gap:3px!important;scrollbar-width:thin}
+body .wizard-marker{min-width:100px;flex:0 0 auto;scroll-snap-align:start;flex-direction:row!important;text-align:left;font-size:10px;gap:4px!important}
+body .wizard-marker span{height:21px;width:21px;flex-shrink:0;font-size:11px}
+body .wizard-marker small{font-size:10px!important}
+body .wizard-body{padding:12px 14px 22px!important}
+body .wizard-head small{font-size:10px!important;letter-spacing:0!important}
+body .step-intro{margin-bottom:9px!important}
+body .draft-toolbar{padding:6px 12px!important;justify-content:end;min-height:29px}
+body .draft-toolbar small{color:#0d7050;font-weight:700;font-size:11px}
+body .v10-auto-mode{padding:9px 11px;margin:8px 0;background:#eaf7f2;border-left:3px solid #14866b;border-radius:9px;color:#245f50;font-size:12px}
+body .part,body .v8-general-module{border-radius:13px!important}
+body .part>summary{font-size:14px!important}
+body .v8-focus-questions>summary{background:#e9f3ff!important;color:#174b86!important}
+body .v8-question-block{padding:11px!important;margin:9px 0!important}
+body .v65-question-card{padding:10px!important}
+body .qgroup{margin-bottom:12px!important}
+body .qtitle{line-height:1.55;font-weight:750}
+body .chip{font-size:13px!important;min-height:34px}
+body .wizard-foot{padding:9px 12px!important}
+@media(max-width:520px){body .wizard-marker{min-width:84px}body .wizard-marker small{font-size:9.5px!important}body .wizard-head h2{font-size:18px!important}}
+
+/* Smart Compact category CTA — override legacy v9 theme blue text. */
+body .dept-list-toggle,
+body .dept-list-toggle:hover,
+body .dept-list-toggle:focus-visible{color:#fff!important;text-shadow:0 1px 1px rgba(0,55,30,.5)!important}

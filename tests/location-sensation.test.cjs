@@ -1,0 +1,16 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),u=require('../site/master-engine/universal.js');
+const f=(label,value,context='পেট ব্যথা')=>({label,value,context});
+const prep=(...x)=>u.prepare(x,[]).flatMap(g=>g.features);
+const match=(feature,text)=>u.classify(u.n(text),feature);
+const labels=[['পেটের ডান নিচে','right lower abdomen'],['পেটের বাম উপরে','left hypochondrium'],['বাম হাঁটুর ভেতরের দিকে','medial knee'],['চোখের পেছনে','behind the eye'],['মেরুদণ্ড','spine'],['হাতের তালু','palm'],['পায়ের তলা','sole']];
+for(const [v,t] of labels)test('Location: '+v,()=>{const x=prep(f('ঠিক কোথায় সমস্যা হয়? (Location)',v))[0];a.equal(x.kind,'location');a.equal(x.state,'mapped');a(x.terms.includes(t));});
+const senses=[['মোচড়ানো','cramping'],['ছিঁড়ে যাওয়ার মতো','tearing'],['বিদ্যুৎ শকের মতো','electric shock'],['পিষে ফেলার মতো','crushing'],['ছুরিকাঘাতের মতো','stabbing'],['ফেটে যাওয়ার মতো','bursting'],['চাপের মতো ব্যথা','pressing pain']];
+for(const [v,t] of senses)test('Sensation: '+v,()=>{const x=prep(f('ব্যথার ধরন',v))[0];a.equal(x.kind,'sensation');a.equal(x.state,'mapped');a(x.terms.includes(t));});
+test('separate side and location merged without double-counting',()=>{const r=prep(f('সমস্যার স্থান','কপাল','মাথাব্যথা'),f('ডান/বাম পাশ','ডান','মাথাব্যথা'));a.equal(r.length,1);a.equal(match(r[0],'Headache in right forehead'),'text_match');a.equal(match(r[0],'Headache in left forehead'),null);a.equal(match(r[0],'Headache in forehead'),null);});
+test('composite medial knee and side must coexist',()=>{const x=prep(f('অবস্থান','বাম হাঁটুর ভেতরের দিকে','জয়েন্টে ব্যথা'))[0];a.equal(match(x,'Pain in joints with left medial knee tenderness'),'text_match');a.equal(match(x,'Pain in joints with right medial knee tenderness'),null);a.equal(match(x,'Pain in joints with medial knee tenderness'),null);});
+test('contradictory side in same form remains unresolved',()=>{const r=prep(f('অবস্থান','বাম হাঁটুর ভেতরের দিকে'),f('পাশ','ডান'));a(r.every(x=>x.state==='unresolved'));});
+test('uncertain pressure is not made into sensation',()=>a.equal(prep(f('ব্যথার ধরন','চাপ'))[0].state,'unresolved'));
+test('extension keeps direction and origin',()=>{const r=prep(f('যেখান থেকে শুরু','বুক','বুকে ব্যথা'),f('যেখানে ছড়ায়','পিঠ','বুকে ব্যথা'));const x=r.find(x=>x.kind==='extension');a.equal(match(x,'Chest pain radiates from chest to back'),'text_match');a.equal(match(x,'Chest pain radiates from back to chest'),null);a.equal(match(x,'Chest pain in back'),null);});
+test('walking modality respects direction and complaint',()=>{const x=prep(f('কীসে বাড়ে','হাঁটলে'))[0];a.equal(match(x,'Abdominal pain worse from walking'),'text_match');a.equal(match(x,'Abdominal pain better from walking'),'opposite_direction');a.equal(match(x,'Knee pain worse from walking'),null);});
+test('unfamiliar location retains literal text, does not invent translation',()=>{const x=prep(f('অবস্থান','অচেনা জায়গা'))[0];a.equal(x.state,'literal');a.deepEqual(x.terms,[u.n('অচেনা জায়গা')]);a.equal(match(x,'Abdominal pain in lower abdomen'),null);});
+test('multiple conditions retain their own symptom features',()=>{const r=prep(f('ব্যথার ধরন','মোচড়ানো','পেট ব্যথা'),f('ব্যথার ধরন','মোচড়ানো','জয়েন্টে ব্যথা'));a.equal(r.length,2);a.equal(match(r[0],'Pain in joints with cramping'),null);a.equal(match(r[1],'Pain in joints with cramping'),'text_match');});

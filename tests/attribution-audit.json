@@ -1,0 +1,6753 @@
+{
+  "method": "exact running header text, documentary context only",
+  "originalPages": 1337,
+  "confirmedHeaders": 1334,
+  "excludedPages": 3,
+  "bookCounts": {
+    "B01": {
+      "passagesWithName": 25,
+      "distinctNames": 124,
+      "headerPages": 0
+    },
+    "B02": {
+      "passagesWithName": 1050,
+      "distinctNames": 193,
+      "headerPages": 0
+    },
+    "B03": {
+      "passagesWithName": 182,
+      "distinctNames": 95,
+      "headerPages": 0
+    },
+    "B04": {
+      "passagesWithName": 514,
+      "distinctNames": 99,
+      "headerPages": 736
+    },
+    "B05": {
+      "passagesWithName": 121,
+      "distinctNames": 10,
+      "headerPages": 322
+    },
+    "B06": {
+      "passagesWithName": 357,
+      "distinctNames": 138,
+      "headerPages": 174
+    },
+    "B07": {
+      "passagesWithName": 16,
+      "distinctNames": 14,
+      "headerPages": 0
+    },
+    "B08": {
+      "passagesWithName": 0,
+      "distinctNames": 0,
+      "headerPages": 0
+    },
+    "B09": {
+      "passagesWithName": 639,
+      "distinctNames": 418,
+      "headerPages": 102
+    },
+    "B10": {
+      "passagesWithName": 0,
+      "distinctNames": 0,
+      "headerPages": 0
+    }
+  },
+  "nameVocabulary": 457,
+  "passageMentions": 2904,
+  "excludedPageKeys": [
+    "B09:151",
+    "B09:316",
+    "B09:683"
+  ],
+  "originalCandidateMap": {
+    "B06:18": {
+      "name": "Nux Vomica",
+      "headingPage": 17,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:19": {
+      "name": "Nux Vomica",
+      "headingPage": 17,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:20": {
+      "name": "Nux Vomica",
+      "headingPage": 17,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:21": {
+      "name": "Nux Vomica",
+      "headingPage": 17,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:22": {
+      "name": "Nux Vomica",
+      "headingPage": 17,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:23": {
+      "name": "Nux Vomica",
+      "headingPage": 17,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:26": {
+      "name": "Pulsatilla",
+      "headingPage": 24,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:27": {
+      "name": "Pulsatilla",
+      "headingPage": 24,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:29": {
+      "name": "Pulsatilla",
+      "headingPage": 24,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:31": {
+      "name": "Bryonia Alba",
+      "headingPage": 30,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:32": {
+      "name": "Bryonia Alba",
+      "headingPage": 30,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:33": {
+      "name": "Bryonia Alba",
+      "headingPage": 30,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:34": {
+      "name": "Bryonia Alba",
+      "headingPage": 30,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:36": {
+      "name": "Antimonium Crudum",
+      "headingPage": 35,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:37": {
+      "name": "Antimonium Crudum",
+      "headingPage": 35,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:39": {
+      "name": "Mercurius",
+      "headingPage": 38,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:40": {
+      "name": "Mercurius",
+      "headingPage": 38,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:45": {
+      "name": "Cinchona Officinalis",
+      "headingPage": 44,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:46": {
+      "name": "Cinchona Officinalis",
+      "headingPage": 44,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:47": {
+      "name": "Cinchona Officinalis",
+      "headingPage": 44,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:48": {
+      "name": "Cinchona Officinalis",
+      "headingPage": 44,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:51": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 49,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:53": {
+      "name": "Lycopodium",
+      "headingPage": 52,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:54": {
+      "name": "Lycopodium",
+      "headingPage": 52,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:55": {
+      "name": "Lycopodium",
+      "headingPage": 52,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:56": {
+      "name": "Lycopodium",
+      "headingPage": 52,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:57": {
+      "name": "Lycopodium",
+      "headingPage": 52,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:59": {
+      "name": "Sulphur",
+      "headingPage": 58,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:60": {
+      "name": "Sulphur",
+      "headingPage": 58,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:61": {
+      "name": "Sulphur",
+      "headingPage": 58,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:62": {
+      "name": "Sulphur",
+      "headingPage": 58,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:63": {
+      "name": "Sulphur",
+      "headingPage": 58,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:67": {
+      "name": "Calcarea Ostrearum",
+      "headingPage": 64,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:68": {
+      "name": "Calcarea Ostrearum",
+      "headingPage": 64,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:71": {
+      "name": "Silicea",
+      "headingPage": 70,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:76": {
+      "name": "Aconitum Napellus",
+      "headingPage": 73,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:78": {
+      "name": "Arsenicum Album",
+      "headingPage": 77,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:79": {
+      "name": "Arsenicum Album",
+      "headingPage": 77,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:80": {
+      "name": "Arsenicum Album",
+      "headingPage": 77,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:81": {
+      "name": "Arsenicum Album",
+      "headingPage": 77,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:82": {
+      "name": "Arsenicum Album",
+      "headingPage": 77,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:83": {
+      "name": "Arsenicum Album",
+      "headingPage": 77,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:85": {
+      "name": "Rhus Toxicodendron",
+      "headingPage": 84,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:86": {
+      "name": "Rhus Toxicodendron",
+      "headingPage": 84,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:87": {
+      "name": "Rhus Toxicodendron",
+      "headingPage": 84,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:89": {
+      "name": "Belladonna",
+      "headingPage": 88,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:90": {
+      "name": "Belladonna",
+      "headingPage": 88,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:91": {
+      "name": "Belladonna",
+      "headingPage": 88,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:93": {
+      "name": "Hyoscyamus Niger",
+      "headingPage": 92,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:94": {
+      "name": "Hyoscyamus Niger",
+      "headingPage": 92,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:97": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:98": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:99": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:101": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:102": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:103": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:104": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:105": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:106": {
+      "name": "Lachesis Trigonocephalus",
+      "headingPage": 95,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:110": {
+      "name": "Kali Carbonica",
+      "headingPage": 109,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:111": {
+      "name": "Kali Carbonica",
+      "headingPage": 109,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:112": {
+      "name": "Kali Carbonica",
+      "headingPage": 109,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:114": {
+      "name": "Kali Bichromicum",
+      "headingPage": 113,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:115": {
+      "name": "Kali Bichromicum",
+      "headingPage": 113,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:116": {
+      "name": "Kali Bichromicum",
+      "headingPage": 113,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:118": {
+      "name": "Kali Hydriodicum",
+      "headingPage": 117,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:119": {
+      "name": "Kali Hydriodicum",
+      "headingPage": 117,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:120": {
+      "name": "Kali Hydriodicum",
+      "headingPage": 117,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:121": {
+      "name": "Kali Hydriodicum",
+      "headingPage": 117,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:126": {
+      "name": "Cantharis Vesicatoria",
+      "headingPage": 125,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:127": {
+      "name": "Cantharis Vesicatoria",
+      "headingPage": 125,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:128": {
+      "name": "Cantharis Vesicatoria",
+      "headingPage": 125,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:134": {
+      "name": "Chamomilla Matricaria",
+      "headingPage": 133,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:135": {
+      "name": "Chamomilla Matricaria",
+      "headingPage": 133,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:136": {
+      "name": "Chamomilla Matricaria",
+      "headingPage": 133,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:138": {
+      "name": "Coffea Cruda",
+      "headingPage": 137,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:140": {
+      "name": "Ignatia",
+      "headingPage": 139,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:141": {
+      "name": "Ignatia",
+      "headingPage": 139,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:142": {
+      "name": "Ignatia",
+      "headingPage": 139,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:143": {
+      "name": "Ignatia",
+      "headingPage": 139,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:144": {
+      "name": "Ignatia",
+      "headingPage": 139,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:146": {
+      "name": "Cocculus Indicus",
+      "headingPage": 145,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:147": {
+      "name": "Cocculus Indicus",
+      "headingPage": 145,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:148": {
+      "name": "Cocculus Indicus",
+      "headingPage": 145,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:150": {
+      "name": "Conium Maculatum",
+      "headingPage": 149,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:151": {
+      "name": "Conium Maculatum",
+      "headingPage": 149,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:154": {
+      "name": "Zincum Metallicum",
+      "headingPage": 153,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:155": {
+      "name": "Zincum Metallicum",
+      "headingPage": 153,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:158": {
+      "name": "Platina",
+      "headingPage": 157,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:161": {
+      "name": "Phosphorus",
+      "headingPage": 160,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:162": {
+      "name": "Phosphorus",
+      "headingPage": 160,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:163": {
+      "name": "Phosphorus",
+      "headingPage": 160,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:164": {
+      "name": "Phosphorus",
+      "headingPage": 160,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:165": {
+      "name": "Phosphorus",
+      "headingPage": 160,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:166": {
+      "name": "Phosphorus",
+      "headingPage": 160,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:167": {
+      "name": "Phosphorus",
+      "headingPage": 160,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:169": {
+      "name": "Sepia",
+      "headingPage": 168,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:170": {
+      "name": "Sepia",
+      "headingPage": 168,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:171": {
+      "name": "Sepia",
+      "headingPage": 168,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:172": {
+      "name": "Sepia",
+      "headingPage": 168,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:173": {
+      "name": "Sepia",
+      "headingPage": 168,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:177": {
+      "name": "Secale Cornutum",
+      "headingPage": 175,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:183": {
+      "name": "Digitalis Purpurea",
+      "headingPage": 182,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:184": {
+      "name": "Digitalis Purpurea",
+      "headingPage": 182,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:189": {
+      "name": "Ipecacuanha",
+      "headingPage": 188,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:190": {
+      "name": "Ipecacuanha",
+      "headingPage": 188,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:191": {
+      "name": "Ipecacuanha",
+      "headingPage": 188,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:192": {
+      "name": "Ipecacuanha",
+      "headingPage": 188,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:193": {
+      "name": "Ipecacuanha",
+      "headingPage": 188,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:195": {
+      "name": "Antimonium Tartaricum",
+      "headingPage": 194,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:199": {
+      "name": "Phosphoric Acid",
+      "headingPage": 198,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:200": {
+      "name": "Phosphoric Acid",
+      "headingPage": 198,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:202": {
+      "name": "Muriatic Acid",
+      "headingPage": 201,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:207": {
+      "name": "Gelsemium Nitidum",
+      "headingPage": 206,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:208": {
+      "name": "Gelsemium Nitidum",
+      "headingPage": 206,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:209": {
+      "name": "Gelsemium Nitidum",
+      "headingPage": 206,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:213": {
+      "name": "Veratrum viride",
+      "headingPage": 212,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:215": {
+      "name": "Veratrum Album",
+      "headingPage": 214,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:220": {
+      "name": "Causticum",
+      "headingPage": 219,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:221": {
+      "name": "Causticum",
+      "headingPage": 219,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:222": {
+      "name": "Causticum",
+      "headingPage": 219,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:223": {
+      "name": "Causticum",
+      "headingPage": 219,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:224": {
+      "name": "Causticum",
+      "headingPage": 219,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:225": {
+      "name": "Causticum",
+      "headingPage": 219,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:227": {
+      "name": "Hepar sulphuris calcareum",
+      "headingPage": 226,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:228": {
+      "name": "Hepar sulphuris calcareum",
+      "headingPage": 226,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:229": {
+      "name": "Hepar sulphuris calcareum",
+      "headingPage": 226,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:230": {
+      "name": "Hepar sulphuris calcareum",
+      "headingPage": 226,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:234": {
+      "name": "Graphites",
+      "headingPage": 233,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:235": {
+      "name": "Graphites",
+      "headingPage": 233,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:237": {
+      "name": "Psorinum",
+      "headingPage": 236,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:238": {
+      "name": "Psorinum",
+      "headingPage": 236,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:240": {
+      "name": "Aurum Metallicum",
+      "headingPage": 239,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:242": {
+      "name": "Argentum Nitricum",
+      "headingPage": 241,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:243": {
+      "name": "Argentum Nitricum",
+      "headingPage": 241,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:244": {
+      "name": "Argentum Nitricum",
+      "headingPage": 241,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:245": {
+      "name": "Argentum Nitricum",
+      "headingPage": 241,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:249": {
+      "name": "Ferrum Metallicum Or Aceticum",
+      "headingPage": 246,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:253": {
+      "name": "Chelidonium Majus",
+      "headingPage": 252,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:269": {
+      "name": "Natrum Muriaticum",
+      "headingPage": 268,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:270": {
+      "name": "Natrum Muriaticum",
+      "headingPage": 268,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:271": {
+      "name": "Natrum Muriaticum",
+      "headingPage": 268,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:272": {
+      "name": "Natrum Muriaticum",
+      "headingPage": 268,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:273": {
+      "name": "Natrum Muriaticum",
+      "headingPage": 268,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:274": {
+      "name": "Natrum Muriaticum",
+      "headingPage": 268,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:275": {
+      "name": "Natrum Muriaticum",
+      "headingPage": 268,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:276": {
+      "name": "Natrum Muriaticum",
+      "headingPage": 268,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:280": {
+      "name": "Magnesia Muriatica",
+      "headingPage": 279,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:283": {
+      "name": "Opium",
+      "headingPage": 282,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:284": {
+      "name": "Opium",
+      "headingPage": 282,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:285": {
+      "name": "Opium",
+      "headingPage": 282,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:287": {
+      "name": "Nux Moschata",
+      "headingPage": 286,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:288": {
+      "name": "Nux Moschata",
+      "headingPage": 286,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:290": {
+      "name": "Baryta Carbonica",
+      "headingPage": 289,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:294": {
+      "name": "Cina",
+      "headingPage": 293,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:297": {
+      "name": "Rhododendron",
+      "headingPage": 296,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:299": {
+      "name": "Ledum Palustre",
+      "headingPage": 298,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:303": {
+      "name": "Kreosotum",
+      "headingPage": 302,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:305": {
+      "name": "Lac Caninum",
+      "headingPage": 304,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:313": {
+      "name": "Rumex Crispus",
+      "headingPage": 312,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:316": {
+      "name": "Arnica Montana",
+      "headingPage": 315,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:317": {
+      "name": "Arnica Montana",
+      "headingPage": 315,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:318": {
+      "name": "Arnica Montana",
+      "headingPage": 315,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:321": {
+      "name": "Colocynthis",
+      "headingPage": 320,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:329": {
+      "name": "Staphisagria",
+      "headingPage": 328,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:330": {
+      "name": "Staphisagria",
+      "headingPage": 328,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:334": {
+      "name": "Colchicum Autumnale",
+      "headingPage": 331,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:337": {
+      "name": "Borax Veneta",
+      "headingPage": 336,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:339": {
+      "name": "Eupatorium Perfoliatum",
+      "headingPage": 338,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:347": {
+      "name": "Chenopodium",
+      "headingPage": 346,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:359": {
+      "name": "Phytolacca Decandra",
+      "headingPage": 358,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:360": {
+      "name": "Phytolacca Decandra",
+      "headingPage": 358,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:362": {
+      "name": "Glonoine",
+      "headingPage": 361,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B06:363": {
+      "name": "Glonoine",
+      "headingPage": 361,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:22": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 21,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:23": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 21,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:28": {
+      "name": "ADRENALIN",
+      "headingPage": 27,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:30": {
+      "name": "AESCULUS HIPPOCASTANUM",
+      "headingPage": 29,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:42": {
+      "name": "ALLIUM CEPA",
+      "headingPage": 41,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:49": {
+      "name": "ALUMINA",
+      "headingPage": 48,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:59": {
+      "name": "AMMONIUM MURIATICUM",
+      "headingPage": 58,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:63": {
+      "name": "ANACARDIUM",
+      "headingPage": 62,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:76": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 75,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:77": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 75,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:88": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 86,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:91": {
+      "name": "ARNICA",
+      "headingPage": 90,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:92": {
+      "name": "ARNICA",
+      "headingPage": 90,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:94": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 93,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:95": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 93,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:96": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 93,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:111": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 110,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:112": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 110,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:125": {
+      "name": "BELLADONNA",
+      "headingPage": 124,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:126": {
+      "name": "BELLADONNA",
+      "headingPage": 124,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:127": {
+      "name": "BELLADONNA",
+      "headingPage": 124,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:128": {
+      "name": "BELLADONNA",
+      "headingPage": 124,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:132": {
+      "name": "BENZOICUM ACIDUM",
+      "headingPage": 131,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:140": {
+      "name": "BORAX",
+      "headingPage": 139,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:147": {
+      "name": "BRYONIA",
+      "headingPage": 146,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:148": {
+      "name": "BRYONIA",
+      "headingPage": 146,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:151": {
+      "name": "BUTYRIC ACID",
+      "headingPage": 150,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:167": {
+      "name": "CALCAREA PHOSPHORICA",
+      "headingPage": 166,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:173": {
+      "name": "CAMPHORA",
+      "headingPage": 172,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:178": {
+      "name": "CANTHARIS",
+      "headingPage": 177,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:179": {
+      "name": "CANTHARIS",
+      "headingPage": 177,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:181": {
+      "name": "CAPSICUM",
+      "headingPage": 180,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:183": {
+      "name": "CARBO ANIMALIS",
+      "headingPage": 182,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:191": {
+      "name": "CARDUUS MARIANUS",
+      "headingPage": 190,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:220": {
+      "name": "CINA",
+      "headingPage": 219,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:222": {
+      "name": "CINCHONA OFFICINALIS",
+      "headingPage": 221,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:223": {
+      "name": "CINCHONA OFFICINALIS",
+      "headingPage": 221,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:233": {
+      "name": "COCCULUS",
+      "headingPage": 232,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:239": {
+      "name": "COLCHICUM",
+      "headingPage": 238,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:247": {
+      "name": "CONVALLARIA MAJALIS",
+      "headingPage": 246,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:255": {
+      "name": "CROTALUS HORRIDUS",
+      "headingPage": 254,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:261": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 260,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:264": {
+      "name": "CYCLAMEN",
+      "headingPage": 263,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:267": {
+      "name": "DIGITALIS",
+      "headingPage": 266,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:268": {
+      "name": "DIGITALIS",
+      "headingPage": 266,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:275": {
+      "name": "DULCAMARA",
+      "headingPage": 274,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:276": {
+      "name": "DULCAMARA",
+      "headingPage": 274,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:292": {
+      "name": "EUPHORBIUM",
+      "headingPage": 291,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:314": {
+      "name": "GELSEMIUM",
+      "headingPage": 313,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:315": {
+      "name": "GELSEMIUM",
+      "headingPage": 313,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:316": {
+      "name": "GELSEMIUM",
+      "headingPage": 313,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:340": {
+      "name": "HEPAR SULPHURIS CALCAREUM",
+      "headingPage": 339,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:341": {
+      "name": "HEPAR SULPHURIS CALCAREUM",
+      "headingPage": 339,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:347": {
+      "name": "HYDRASTIS",
+      "headingPage": 346,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:351": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 350,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:353": {
+      "name": "HYPERICUM",
+      "headingPage": 352,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:357": {
+      "name": "IGNATIA",
+      "headingPage": 356,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:364": {
+      "name": "IODUM",
+      "headingPage": 363,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:365": {
+      "name": "IODUM",
+      "headingPage": 363,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:367": {
+      "name": "IPECACUANHA",
+      "headingPage": 366,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:385": {
+      "name": "KALI HYDRIODICUM",
+      "headingPage": 384,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:386": {
+      "name": "KALI HYDRIODICUM",
+      "headingPage": 384,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:392": {
+      "name": "KALI PHOSPHORICUM",
+      "headingPage": 391,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:395": {
+      "name": "KALMIA LATIFOLIA",
+      "headingPage": 394,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:420": {
+      "name": "LOBELIA INFLATA",
+      "headingPage": 419,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:424": {
+      "name": "LYCOPODIUM",
+      "headingPage": 423,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:425": {
+      "name": "LYCOPODIUM",
+      "headingPage": 423,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:426": {
+      "name": "LYCOPODIUM",
+      "headingPage": 423,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:430": {
+      "name": "MAGNESIA MURIATICA",
+      "headingPage": 429,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:433": {
+      "name": "MAGNESIA SULPHURICA",
+      "headingPage": 432,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:437": {
+      "name": "MANGANUM ACETICUM",
+      "headingPage": 436,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:451": {
+      "name": "MERCURIUS CORROSIVUS",
+      "headingPage": 450,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:474": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 473,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:475": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 473,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:476": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 473,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:481": {
+      "name": "NATRUM SULPHURICUM",
+      "headingPage": 480,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:490": {
+      "name": "NUX VOMICA",
+      "headingPage": 489,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:491": {
+      "name": "NUX VOMICA",
+      "headingPage": 489,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:492": {
+      "name": "NUX VOMICA",
+      "headingPage": 489,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:522": {
+      "name": "PHOSPHORUS",
+      "headingPage": 521,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:523": {
+      "name": "PHOSPHORUS",
+      "headingPage": 521,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:524": {
+      "name": "PHOSPHORUS",
+      "headingPage": 521,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:527": {
+      "name": "PHYSOSTIGMA",
+      "headingPage": 526,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:529": {
+      "name": "PHYTOLACCA",
+      "headingPage": 528,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:532": {
+      "name": "PILOCARPUS MICROPHYLLUS",
+      "headingPage": 531,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:539": {
+      "name": "PLUMBUM METALLICUM",
+      "headingPage": 538,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:541": {
+      "name": "PODOPHYLLUM",
+      "headingPage": 540,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:548": {
+      "name": "PSORINUM",
+      "headingPage": 547,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:551": {
+      "name": "PULSATILLA",
+      "headingPage": 550,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:553": {
+      "name": "PULSATILLA",
+      "headingPage": 550,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:575": {
+      "name": "SABADILLA",
+      "headingPage": 574,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:584": {
+      "name": "SANGUINARIA",
+      "headingPage": 583,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:601": {
+      "name": "SEPIA",
+      "headingPage": 600,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:602": {
+      "name": "SEPIA",
+      "headingPage": 600,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:605": {
+      "name": "SILICEA",
+      "headingPage": 604,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:606": {
+      "name": "SILICEA",
+      "headingPage": 604,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:615": {
+      "name": "SPIGELIA",
+      "headingPage": 614,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:620": {
+      "name": "STANNUM",
+      "headingPage": 619,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:628": {
+      "name": "STRONTIA",
+      "headingPage": 627,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:631": {
+      "name": "STRYCHNINUM",
+      "headingPage": 630,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:635": {
+      "name": "SULPHUR",
+      "headingPage": 634,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:636": {
+      "name": "SULPHUR",
+      "headingPage": 634,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:651": {
+      "name": "TEREBINTHINA",
+      "headingPage": 650,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:659": {
+      "name": "THUJA OCCIDENTALIS",
+      "headingPage": 657,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B09:683": {
+      "name": "VERATRUM ALBUM",
+      "headingPage": 681,
+      "method": "indexed_interior_page_and_running_header"
+    },
+    "B04:12": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 12,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:14": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 14,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:15": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 15,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:16": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 16,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:17": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 17,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:18": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 18,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:19": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 19,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:20": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 20,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:21": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 21,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:22": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 22,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:23": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 23,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:24": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 24,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:25": {
+      "name": "ACONITUM NAPELLUS",
+      "headingPage": 25,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:26": {
+      "name": "Actea Racemosa",
+      "headingPage": 26,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:27": {
+      "name": "Actea Racemosa",
+      "headingPage": 27,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:28": {
+      "name": "Actea Racemosa",
+      "headingPage": 28,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:29": {
+      "name": "Actea Racemosa",
+      "headingPage": 29,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:30": {
+      "name": "Actea Racemosa",
+      "headingPage": 30,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:31": {
+      "name": "Actea Racemosa",
+      "headingPage": 31,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:40": {
+      "name": "Agaricus",
+      "headingPage": 40,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:42": {
+      "name": "Agaricus",
+      "headingPage": 42,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:44": {
+      "name": "Agaricus",
+      "headingPage": 44,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:46": {
+      "name": "Agaricus",
+      "headingPage": 46,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:48": {
+      "name": "AILANTHUS GLANDULOSA",
+      "headingPage": 48,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:49": {
+      "name": "AILANTHUS GLANDULOSA",
+      "headingPage": 49,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:50": {
+      "name": "AILANTHUS GLANDULOSA",
+      "headingPage": 50,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:51": {
+      "name": "AILANTHUS GLANDULOSA",
+      "headingPage": 51,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:52": {
+      "name": "AILANTHUS GLANDULOSA",
+      "headingPage": 52,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:53": {
+      "name": "ALLIUM CEPA",
+      "headingPage": 53,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:54": {
+      "name": "ALLIUM CEPA",
+      "headingPage": 54,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:55": {
+      "name": "ALLIUM CEPA",
+      "headingPage": 55,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:56": {
+      "name": "ALLIUM CEPA",
+      "headingPage": 56,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:62": {
+      "name": "ALUMEN",
+      "headingPage": 62,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:63": {
+      "name": "ALUMEN",
+      "headingPage": 63,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:64": {
+      "name": "ALUMEN",
+      "headingPage": 64,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:65": {
+      "name": "ALUMEN",
+      "headingPage": 65,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:66": {
+      "name": "ALUMEN",
+      "headingPage": 66,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:67": {
+      "name": "ALUMEN",
+      "headingPage": 67,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:68": {
+      "name": "ALUMINA",
+      "headingPage": 68,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:69": {
+      "name": "ALUMINA",
+      "headingPage": 69,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:70": {
+      "name": "ALUMINA",
+      "headingPage": 70,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:71": {
+      "name": "ALUMINA",
+      "headingPage": 71,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:72": {
+      "name": "ALUMINA",
+      "headingPage": 72,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:73": {
+      "name": "ALUMINA",
+      "headingPage": 73,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:74": {
+      "name": "ALUMINA",
+      "headingPage": 74,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:75": {
+      "name": "ALUMINA",
+      "headingPage": 75,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:76": {
+      "name": "ALUMINA",
+      "headingPage": 76,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:77": {
+      "name": "ALUMINA",
+      "headingPage": 77,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:78": {
+      "name": "ALUMINA",
+      "headingPage": 78,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:79": {
+      "name": "ALUMINA",
+      "headingPage": 79,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:80": {
+      "name": "ALUMINA",
+      "headingPage": 80,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:81": {
+      "name": "ALUMINA",
+      "headingPage": 81,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:82": {
+      "name": "ALUMINA",
+      "headingPage": 82,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:83": {
+      "name": "ALUMINA",
+      "headingPage": 83,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:84": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 84,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:85": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 85,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:86": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 86,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:87": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 87,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:88": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 88,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:89": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 89,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:90": {
+      "name": "Ammonium Carbonicum",
+      "headingPage": 90,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:91": {
+      "name": "Ammonium Carbonicum",
+      "headingPage": 91,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:92": {
+      "name": "Ammonium Carbonicum",
+      "headingPage": 92,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:93": {
+      "name": "Ammonium Carbonicum",
+      "headingPage": 93,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:94": {
+      "name": "Ammonium Carbonicum",
+      "headingPage": 94,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:95": {
+      "name": "Ammonium Carbonicum",
+      "headingPage": 95,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:96": {
+      "name": "ANACARDIUM",
+      "headingPage": 96,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:98": {
+      "name": "ANACARDIUM",
+      "headingPage": 98,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:99": {
+      "name": "ANTIMONIUM CRUDUM",
+      "headingPage": 99,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:100": {
+      "name": "ANTIMONIUM CRUDUM",
+      "headingPage": 100,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:101": {
+      "name": "ANTIMONIUM CRUDUM",
+      "headingPage": 101,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:102": {
+      "name": "ANTIMONIUM CRUDUM",
+      "headingPage": 102,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:103": {
+      "name": "ANTIMONIUM CRUDUM",
+      "headingPage": 103,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:104": {
+      "name": "ANTIMONIUM CRUDUM",
+      "headingPage": 104,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:105": {
+      "name": "ANTIMONIUM TARTARICUM",
+      "headingPage": 105,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:106": {
+      "name": "ANTIMONIUM TARTARICUM",
+      "headingPage": 106,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:107": {
+      "name": "ANTIMONIUM TARTARICUM",
+      "headingPage": 107,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:108": {
+      "name": "ANTIMONIUM TARTARICUM",
+      "headingPage": 108,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:109": {
+      "name": "ANTIMONIUM TARTARICUM",
+      "headingPage": 109,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:110": {
+      "name": "ANTIMONIUM TARTARICUM",
+      "headingPage": 110,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:111": {
+      "name": "ANTIMONIUM TARTARICUM",
+      "headingPage": 111,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:112": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 112,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:113": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 113,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:114": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 114,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:115": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 115,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:116": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 116,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:117": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 117,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:118": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 118,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:119": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 119,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:120": {
+      "name": "APIS MELLIFICA",
+      "headingPage": 120,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:122": {
+      "name": "APOCYNUM CANNABINUM",
+      "headingPage": 122,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:123": {
+      "name": "APOCYNUM CANNABINUM",
+      "headingPage": 123,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:124": {
+      "name": "APOCYNUM CANNABINUM",
+      "headingPage": 124,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:125": {
+      "name": "APOCYNUM CANNABINUM",
+      "headingPage": 125,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:126": {
+      "name": "APOCYNUM CANNABINUM",
+      "headingPage": 126,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:127": {
+      "name": "APOCYNUM CANNABINUM",
+      "headingPage": 127,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:128": {
+      "name": "APOCYNUM CANNABINUM",
+      "headingPage": 128,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:129": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 129,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:130": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 130,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:131": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 131,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:132": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 132,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:133": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 133,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:134": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 134,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:135": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 135,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:136": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 136,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:137": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 137,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:138": {
+      "name": "ARGENTUM METALLICUM",
+      "headingPage": 138,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:139": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 139,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:140": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 140,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:141": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 141,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:142": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 142,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:143": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 143,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:144": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 144,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:145": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 145,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:146": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 146,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:147": {
+      "name": "ARGENTUM NITRICUM",
+      "headingPage": 147,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:148": {
+      "name": "ARNICA",
+      "headingPage": 148,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:149": {
+      "name": "Arnica Montana",
+      "headingPage": 149,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:150": {
+      "name": "ARNICA",
+      "headingPage": 150,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:151": {
+      "name": "Arnica Montana",
+      "headingPage": 151,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:152": {
+      "name": "ARNICA",
+      "headingPage": 152,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:153": {
+      "name": "Arnica Montana",
+      "headingPage": 153,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:154": {
+      "name": "ARNICA",
+      "headingPage": 154,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:156": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 156,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:157": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 157,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:158": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 158,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:159": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 159,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:160": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 160,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:161": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 161,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:162": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 162,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:163": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 163,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:164": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 164,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:165": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 165,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:166": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 166,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:167": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 167,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:168": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 168,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:169": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 169,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:170": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 170,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:171": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 171,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:172": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 172,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:173": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 173,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:174": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 174,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:175": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 175,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:176": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 176,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:177": {
+      "name": "ARSENICUM ALBUM",
+      "headingPage": 177,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:178": {
+      "name": "ARUM TRIPHYLLUM",
+      "headingPage": 178,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:179": {
+      "name": "ARUM TRIPHYLLUM",
+      "headingPage": 179,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:180": {
+      "name": "ARUM TRIPHYLLUM",
+      "headingPage": 180,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:181": {
+      "name": "ARUM TRIPHYLLUM",
+      "headingPage": 181,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:182": {
+      "name": "ARUM TRIPHYLLUM",
+      "headingPage": 182,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:183": {
+      "name": "ARUM TRIPHYLLUM",
+      "headingPage": 183,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:189": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 189,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:190": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 190,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:191": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 191,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:192": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 192,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:193": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 193,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:194": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 194,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:195": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 195,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:196": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 196,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:197": {
+      "name": "AURUM METALLICUM",
+      "headingPage": 197,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:201": {
+      "name": "BAPTISTA",
+      "headingPage": 201,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:205": {
+      "name": "Baryta Carbonica",
+      "headingPage": 205,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:206": {
+      "name": "Baryta Carbonica",
+      "headingPage": 206,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:207": {
+      "name": "Baryta Carbonica",
+      "headingPage": 207,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:208": {
+      "name": "Baryta Carbonica",
+      "headingPage": 208,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:209": {
+      "name": "Baryta Carbonica",
+      "headingPage": 209,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:210": {
+      "name": "Baryta Carbonica",
+      "headingPage": 210,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:211": {
+      "name": "Baryta Carbonica",
+      "headingPage": 211,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:212": {
+      "name": "Baryta Carbonica",
+      "headingPage": 212,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:213": {
+      "name": "Baryta Carbonica",
+      "headingPage": 213,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:214": {
+      "name": "Baryta Carbonica",
+      "headingPage": 214,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:215": {
+      "name": "Baryta Carbonica",
+      "headingPage": 215,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:216": {
+      "name": "BELLADONNA",
+      "headingPage": 216,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:217": {
+      "name": "BELLADONNA",
+      "headingPage": 217,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:218": {
+      "name": "BELLADONNA",
+      "headingPage": 218,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:219": {
+      "name": "BELLADONNA",
+      "headingPage": 219,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:220": {
+      "name": "BELLADONNA",
+      "headingPage": 220,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:221": {
+      "name": "BELLADONNA",
+      "headingPage": 221,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:222": {
+      "name": "BELLADONNA",
+      "headingPage": 222,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:223": {
+      "name": "BELLADONNA",
+      "headingPage": 223,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:224": {
+      "name": "BELLADONNA",
+      "headingPage": 224,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:225": {
+      "name": "BELLADONNA",
+      "headingPage": 225,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:226": {
+      "name": "BELLADONNA",
+      "headingPage": 226,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:227": {
+      "name": "BELLADONNA",
+      "headingPage": 227,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:228": {
+      "name": "BELLADONNA",
+      "headingPage": 228,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:229": {
+      "name": "BELLADONNA",
+      "headingPage": 229,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:230": {
+      "name": "BELLADONNA",
+      "headingPage": 230,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:231": {
+      "name": "BELLADONNA",
+      "headingPage": 231,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:232": {
+      "name": "BELLADONNA",
+      "headingPage": 232,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:233": {
+      "name": "BELLADONNA",
+      "headingPage": 233,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:234": {
+      "name": "BELLADONNA",
+      "headingPage": 234,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:235": {
+      "name": "BELLADONNA",
+      "headingPage": 235,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:236": {
+      "name": "BELLADONNA",
+      "headingPage": 236,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:237": {
+      "name": "BELLADONNA",
+      "headingPage": 237,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:238": {
+      "name": "BELLADONNA",
+      "headingPage": 238,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:239": {
+      "name": "BELLADONNA",
+      "headingPage": 239,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:240": {
+      "name": "BELLADONNA",
+      "headingPage": 240,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:241": {
+      "name": "BELLADONNA",
+      "headingPage": 241,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:242": {
+      "name": "BELLADONNA",
+      "headingPage": 242,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:243": {
+      "name": "BELLADONNA",
+      "headingPage": 243,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:244": {
+      "name": "BELLADONNA",
+      "headingPage": 244,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:245": {
+      "name": "BELLADONNA",
+      "headingPage": 245,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:246": {
+      "name": "Benzoic Acid",
+      "headingPage": 246,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:247": {
+      "name": "Benzoic Acid",
+      "headingPage": 247,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:248": {
+      "name": "Benzoic Acid",
+      "headingPage": 248,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:249": {
+      "name": "Benzoic Acid",
+      "headingPage": 249,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:250": {
+      "name": "Benzoic Acid",
+      "headingPage": 250,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:251": {
+      "name": "Benzoic Acid",
+      "headingPage": 251,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:258": {
+      "name": "BORAX",
+      "headingPage": 258,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:259": {
+      "name": "BORAX",
+      "headingPage": 259,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:260": {
+      "name": "BORAX",
+      "headingPage": 260,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:261": {
+      "name": "BORAX",
+      "headingPage": 261,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:262": {
+      "name": "BORAX",
+      "headingPage": 262,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:263": {
+      "name": "BORAX",
+      "headingPage": 263,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:271": {
+      "name": "BRYONIA",
+      "headingPage": 271,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:272": {
+      "name": "BRYONIA",
+      "headingPage": 272,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:273": {
+      "name": "BRYONIA",
+      "headingPage": 273,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:274": {
+      "name": "BRYONIA",
+      "headingPage": 274,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:275": {
+      "name": "BRYONIA",
+      "headingPage": 275,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:276": {
+      "name": "BRYONIA",
+      "headingPage": 276,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:277": {
+      "name": "BRYONIA",
+      "headingPage": 277,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:278": {
+      "name": "BRYONIA",
+      "headingPage": 278,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:279": {
+      "name": "BRYONIA",
+      "headingPage": 279,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:280": {
+      "name": "BRYONIA",
+      "headingPage": 280,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:281": {
+      "name": "BRYONIA",
+      "headingPage": 281,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:282": {
+      "name": "BRYONIA",
+      "headingPage": 282,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:283": {
+      "name": "BRYONIA",
+      "headingPage": 283,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:284": {
+      "name": "BRYONIA",
+      "headingPage": 284,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:285": {
+      "name": "BRYONIA",
+      "headingPage": 285,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:286": {
+      "name": "BRYONIA",
+      "headingPage": 286,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:287": {
+      "name": "BRYONIA",
+      "headingPage": 287,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:288": {
+      "name": "BRYONIA",
+      "headingPage": 288,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:289": {
+      "name": "BRYONIA",
+      "headingPage": 289,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:290": {
+      "name": "BRYONIA",
+      "headingPage": 290,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:291": {
+      "name": "BRYONIA",
+      "headingPage": 291,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:300": {
+      "name": "Cactus Grandiflorus",
+      "headingPage": 300,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:301": {
+      "name": "Cactus Grandiflorus",
+      "headingPage": 301,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:302": {
+      "name": "Cactus Grandiflorus",
+      "headingPage": 302,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:303": {
+      "name": "Cactus Grandiflorus",
+      "headingPage": 303,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:304": {
+      "name": "Cactus Grandiflorus",
+      "headingPage": 304,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:305": {
+      "name": "Cactus Grandiflorus",
+      "headingPage": 305,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:306": {
+      "name": "Cactus Grandiflorus",
+      "headingPage": 306,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:307": {
+      "name": "Cactus Grandiflorus",
+      "headingPage": 307,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:339": {
+      "name": "Camphor",
+      "headingPage": 339,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:340": {
+      "name": "Camphor",
+      "headingPage": 340,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:341": {
+      "name": "Camphor",
+      "headingPage": 341,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:342": {
+      "name": "Camphor",
+      "headingPage": 342,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:343": {
+      "name": "CANTHARIS",
+      "headingPage": 343,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:344": {
+      "name": "CANTHARIS",
+      "headingPage": 344,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:345": {
+      "name": "CANTHARIS",
+      "headingPage": 345,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:346": {
+      "name": "CANTHARIS",
+      "headingPage": 346,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:347": {
+      "name": "CAPSICUM",
+      "headingPage": 347,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:348": {
+      "name": "CAPSICUM",
+      "headingPage": 348,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:349": {
+      "name": "CAPSICUM",
+      "headingPage": 349,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:350": {
+      "name": "CAPSICUM",
+      "headingPage": 350,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:351": {
+      "name": "CAPSICUM",
+      "headingPage": 351,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:352": {
+      "name": "CAPSICUM",
+      "headingPage": 352,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:353": {
+      "name": "CARBO ANIMALIS",
+      "headingPage": 353,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:354": {
+      "name": "CARBO ANIMALIS",
+      "headingPage": 354,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:355": {
+      "name": "CARBO ANIMALIS",
+      "headingPage": 355,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:356": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 356,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:357": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 357,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:358": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 358,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:359": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 359,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:360": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 360,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:362": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 362,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:363": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 363,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:364": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 364,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:365": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 365,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:366": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 366,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:367": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 367,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:368": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 368,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:369": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 369,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:370": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 370,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:371": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 371,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:372": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 372,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:373": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 373,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:374": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 374,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:376": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 376,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:377": {
+      "name": "Carbo Vegetabilis",
+      "headingPage": 377,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:378": {
+      "name": "CAUSTICUM",
+      "headingPage": 378,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:379": {
+      "name": "CAUSTICUM",
+      "headingPage": 379,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:380": {
+      "name": "CAUSTICUM",
+      "headingPage": 380,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:381": {
+      "name": "CAUSTICUM",
+      "headingPage": 381,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:382": {
+      "name": "CAUSTICUM",
+      "headingPage": 382,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:383": {
+      "name": "CAUSTICUM",
+      "headingPage": 383,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:384": {
+      "name": "CAUSTICUM",
+      "headingPage": 384,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:385": {
+      "name": "CHAMOMILLA",
+      "headingPage": 385,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:386": {
+      "name": "CHAMOMILLA",
+      "headingPage": 386,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:387": {
+      "name": "CHAMOMILLA",
+      "headingPage": 387,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:388": {
+      "name": "CHAMOMILLA",
+      "headingPage": 388,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:389": {
+      "name": "CHAMOMILLA",
+      "headingPage": 389,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:390": {
+      "name": "CHAMOMILLA",
+      "headingPage": 390,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:391": {
+      "name": "CHAMOMILLA",
+      "headingPage": 391,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:392": {
+      "name": "CHAMOMILLA",
+      "headingPage": 392,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:393": {
+      "name": "CHAMOMILLA",
+      "headingPage": 393,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:394": {
+      "name": "CHAMOMILLA",
+      "headingPage": 394,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:395": {
+      "name": "CHAMOMILLA",
+      "headingPage": 395,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:396": {
+      "name": "CHAMOMILLA",
+      "headingPage": 396,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:397": {
+      "name": "CHAMOMILLA",
+      "headingPage": 397,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:403": {
+      "name": "CICUTA VIROSA",
+      "headingPage": 403,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:404": {
+      "name": "CICUTA VIROSA",
+      "headingPage": 404,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:405": {
+      "name": "CICUTA VIROSA",
+      "headingPage": 405,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:406": {
+      "name": "CICUTA VIROSA",
+      "headingPage": 406,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:416": {
+      "name": "CISTUS CANADENSIS",
+      "headingPage": 416,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:417": {
+      "name": "CISTUS CANADENSIS",
+      "headingPage": 417,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:418": {
+      "name": "CISTUS CANADENSIS",
+      "headingPage": 418,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:419": {
+      "name": "CISTUS CANADENSIS",
+      "headingPage": 419,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:420": {
+      "name": "Clematis Erecta",
+      "headingPage": 420,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:421": {
+      "name": "Clematis Erecta",
+      "headingPage": 421,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:422": {
+      "name": "Clematis Erecta",
+      "headingPage": 422,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:423": {
+      "name": "Cocculus Indicus",
+      "headingPage": 423,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:424": {
+      "name": "Cocculus Indicus",
+      "headingPage": 424,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:425": {
+      "name": "Cocculus Indicus",
+      "headingPage": 425,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:426": {
+      "name": "Cocculus Indicus",
+      "headingPage": 426,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:427": {
+      "name": "Cocculus Indicus",
+      "headingPage": 427,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:428": {
+      "name": "Cocculus Indicus",
+      "headingPage": 428,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:429": {
+      "name": "COCCUS CACTI",
+      "headingPage": 429,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:430": {
+      "name": "COCCUS CACTI",
+      "headingPage": 430,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:431": {
+      "name": "COCCUS CACTI",
+      "headingPage": 431,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:432": {
+      "name": "COCCUS CACTI",
+      "headingPage": 432,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:438": {
+      "name": "COLCHICUM",
+      "headingPage": 438,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:439": {
+      "name": "COLCHICUM",
+      "headingPage": 439,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:440": {
+      "name": "COLCHICUM",
+      "headingPage": 440,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:441": {
+      "name": "COLCHICUM",
+      "headingPage": 441,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:442": {
+      "name": "COLCHICUM",
+      "headingPage": 442,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:443": {
+      "name": "COLCHICUM",
+      "headingPage": 443,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:444": {
+      "name": "COLCHICUM",
+      "headingPage": 444,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:449": {
+      "name": "Conium Maculatum",
+      "headingPage": 449,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:450": {
+      "name": "Conium Maculatum",
+      "headingPage": 450,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:451": {
+      "name": "Conium Maculatum",
+      "headingPage": 451,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:452": {
+      "name": "CONIUM",
+      "headingPage": 452,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:453": {
+      "name": "Conium Maculatum",
+      "headingPage": 453,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:454": {
+      "name": "Conium Maculatum",
+      "headingPage": 454,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:455": {
+      "name": "Conium Maculatum",
+      "headingPage": 455,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:463": {
+      "name": "CROTON TIGLIUM",
+      "headingPage": 463,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:464": {
+      "name": "CROTON TIGLIUM",
+      "headingPage": 464,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:465": {
+      "name": "CROTON TIGLIUM",
+      "headingPage": 465,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:466": {
+      "name": "CROTON TIGLIUM",
+      "headingPage": 466,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:468": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 468,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:469": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 469,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:470": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 470,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:471": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 471,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:472": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 472,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:473": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 473,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:474": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 474,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:475": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 475,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:476": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 476,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:477": {
+      "name": "CUPRUM METALLICUM",
+      "headingPage": 477,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:478": {
+      "name": "DIGITALIS",
+      "headingPage": 478,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:479": {
+      "name": "DIGITALIS",
+      "headingPage": 479,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:480": {
+      "name": "DIGITALIS",
+      "headingPage": 480,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:481": {
+      "name": "DIGITALIS",
+      "headingPage": 481,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:482": {
+      "name": "DROSERA",
+      "headingPage": 482,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:483": {
+      "name": "Drosera rotundifolia",
+      "headingPage": 483,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:484": {
+      "name": "DROSERA",
+      "headingPage": 484,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:501": {
+      "name": "EUPHRASIA",
+      "headingPage": 501,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:502": {
+      "name": "EUPHRASIA",
+      "headingPage": 502,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:503": {
+      "name": "EUPHRASIA",
+      "headingPage": 503,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:504": {
+      "name": "FERRUM METALLICUM",
+      "headingPage": 504,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:505": {
+      "name": "FERRUM METALLICUM",
+      "headingPage": 505,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:506": {
+      "name": "FERRUM METALLICUM",
+      "headingPage": 506,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:507": {
+      "name": "FERRUM METALLICUM",
+      "headingPage": 507,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:508": {
+      "name": "FERRUM METALLICUM",
+      "headingPage": 508,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:509": {
+      "name": "FERRUM METALLICUM",
+      "headingPage": 509,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:518": {
+      "name": "GELSEMIUM",
+      "headingPage": 518,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:519": {
+      "name": "GELSEMIUM",
+      "headingPage": 519,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:520": {
+      "name": "GELSEMIUM",
+      "headingPage": 520,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:521": {
+      "name": "GELSEMIUM",
+      "headingPage": 521,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:522": {
+      "name": "GELSEMIUM",
+      "headingPage": 522,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:523": {
+      "name": "GELSEMIUM",
+      "headingPage": 523,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:530": {
+      "name": "GRAPHITES",
+      "headingPage": 530,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:531": {
+      "name": "GRAPHITES",
+      "headingPage": 531,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:532": {
+      "name": "GRAPHITES",
+      "headingPage": 532,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:533": {
+      "name": "GRAPHITES",
+      "headingPage": 533,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:534": {
+      "name": "GRAPHITES",
+      "headingPage": 534,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:535": {
+      "name": "GRAPHITES",
+      "headingPage": 535,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:536": {
+      "name": "HELLEBORUS",
+      "headingPage": 536,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:540": {
+      "name": "HELLEBORUS",
+      "headingPage": 540,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:552": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 552,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:553": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 553,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:554": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 554,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:555": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 555,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:556": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 556,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:557": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 557,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:558": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 558,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:559": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 559,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:560": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 560,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:561": {
+      "name": "HYOSCYAMUS",
+      "headingPage": 561,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:562": {
+      "name": "HYPERICUM",
+      "headingPage": 562,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:563": {
+      "name": "HYPERICUM",
+      "headingPage": 563,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:564": {
+      "name": "HYPERICUM",
+      "headingPage": 564,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:565": {
+      "name": "HYPERICUM",
+      "headingPage": 565,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:566": {
+      "name": "HYPERICUM",
+      "headingPage": 566,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:567": {
+      "name": "HYPERICUM",
+      "headingPage": 567,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:568": {
+      "name": "IGNATIA",
+      "headingPage": 568,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:569": {
+      "name": "IGNATIA",
+      "headingPage": 569,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:570": {
+      "name": "IGNATIA",
+      "headingPage": 570,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:571": {
+      "name": "IGNATIA",
+      "headingPage": 571,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:572": {
+      "name": "IGNATIA",
+      "headingPage": 572,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:573": {
+      "name": "IGNATIA",
+      "headingPage": 573,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:583": {
+      "name": "IPECACUANHA",
+      "headingPage": 583,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:584": {
+      "name": "IPECACUANHA",
+      "headingPage": 584,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:585": {
+      "name": "IPECACUANHA",
+      "headingPage": 585,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:586": {
+      "name": "IPECACUANHA",
+      "headingPage": 586,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:587": {
+      "name": "IPECACUANHA",
+      "headingPage": 587,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:588": {
+      "name": "IPECACUANHA",
+      "headingPage": 588,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:589": {
+      "name": "IPECACUANHA",
+      "headingPage": 589,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:590": {
+      "name": "KALI BICHROMICUM",
+      "headingPage": 590,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:591": {
+      "name": "KALI BICHROMICUM",
+      "headingPage": 591,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:592": {
+      "name": "KALI BICHROMICUM",
+      "headingPage": 592,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:593": {
+      "name": "KALI BICHROMICUM",
+      "headingPage": 593,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:594": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 594,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:595": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 595,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:596": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 596,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:597": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 597,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:598": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 598,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:599": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 599,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:600": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 600,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:601": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 601,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:602": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 602,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:604": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 604,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:605": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 605,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:606": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 606,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:607": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 607,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:608": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 608,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:609": {
+      "name": "KALI CARBONICUM",
+      "headingPage": 609,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:616": {
+      "name": "KALMIA LATIFOLIA",
+      "headingPage": 616,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:618": {
+      "name": "KALMIA LATIFOLIA",
+      "headingPage": 618,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:619": {
+      "name": "KALMIA LATIFOLIA",
+      "headingPage": 619,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:620": {
+      "name": "KALMIA LATIFOLIA",
+      "headingPage": 620,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:621": {
+      "name": "Kreosotum",
+      "headingPage": 621,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:622": {
+      "name": "Kreosotum",
+      "headingPage": 622,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:623": {
+      "name": "Kreosotum",
+      "headingPage": 623,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:624": {
+      "name": "Kreosotum",
+      "headingPage": 624,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:625": {
+      "name": "LAC CANINUM",
+      "headingPage": 625,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:626": {
+      "name": "LAC CANINUM",
+      "headingPage": 626,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:627": {
+      "name": "LAC CANINUM",
+      "headingPage": 627,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:628": {
+      "name": "LAC CANINUM",
+      "headingPage": 628,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:629": {
+      "name": "LAC CANINUM",
+      "headingPage": 629,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:630": {
+      "name": "LACHESIS",
+      "headingPage": 630,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:631": {
+      "name": "LACHESIS",
+      "headingPage": 631,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:632": {
+      "name": "LACHESIS",
+      "headingPage": 632,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:633": {
+      "name": "LACHESIS",
+      "headingPage": 633,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:634": {
+      "name": "LACHESIS",
+      "headingPage": 634,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:635": {
+      "name": "LACHESIS",
+      "headingPage": 635,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:636": {
+      "name": "LACHESIS",
+      "headingPage": 636,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:637": {
+      "name": "LACHESIS",
+      "headingPage": 637,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:638": {
+      "name": "LACHESIS",
+      "headingPage": 638,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:639": {
+      "name": "LACHESIS",
+      "headingPage": 639,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:640": {
+      "name": "LACHESIS",
+      "headingPage": 640,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:641": {
+      "name": "LACHESIS",
+      "headingPage": 641,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:642": {
+      "name": "LACHESIS",
+      "headingPage": 642,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:643": {
+      "name": "LACHESIS",
+      "headingPage": 643,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:644": {
+      "name": "LACHESIS",
+      "headingPage": 644,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:645": {
+      "name": "Ledum Palustre",
+      "headingPage": 645,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:646": {
+      "name": "LEDUM",
+      "headingPage": 646,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:648": {
+      "name": "LEDUM",
+      "headingPage": 648,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:649": {
+      "name": "Ledum Palustre",
+      "headingPage": 649,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:650": {
+      "name": "LILIUM TIGRINUM",
+      "headingPage": 650,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:651": {
+      "name": "LILIUM TIGRINUM",
+      "headingPage": 651,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:652": {
+      "name": "LILIUM TIGRINUM",
+      "headingPage": 652,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:653": {
+      "name": "LILIUM TIGRINUM",
+      "headingPage": 653,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:654": {
+      "name": "LILIUM TIGRINUM",
+      "headingPage": 654,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:655": {
+      "name": "LYCOPODIUM",
+      "headingPage": 655,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:656": {
+      "name": "LYCOPODIUM",
+      "headingPage": 656,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:657": {
+      "name": "LYCOPODIUM",
+      "headingPage": 657,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:658": {
+      "name": "LYCOPODIUM",
+      "headingPage": 658,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:659": {
+      "name": "LYCOPODIUM",
+      "headingPage": 659,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:660": {
+      "name": "LYCOPODIUM",
+      "headingPage": 660,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:661": {
+      "name": "LYCOPODIUM",
+      "headingPage": 661,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:662": {
+      "name": "LYCOPODIUM",
+      "headingPage": 662,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:663": {
+      "name": "LYCOPODIUM",
+      "headingPage": 663,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:664": {
+      "name": "LYCOPODIUM",
+      "headingPage": 664,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:665": {
+      "name": "LYCOPODIUM",
+      "headingPage": 665,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:666": {
+      "name": "LYCOPODIUM",
+      "headingPage": 666,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:667": {
+      "name": "LYCOPODIUM",
+      "headingPage": 667,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:668": {
+      "name": "LYCOPODIUM",
+      "headingPage": 668,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:669": {
+      "name": "MAGNESIA CARBONICA",
+      "headingPage": 669,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:670": {
+      "name": "MAGNESIA CARBONICA",
+      "headingPage": 670,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:671": {
+      "name": "MAGNESIA CARBONICA",
+      "headingPage": 671,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:672": {
+      "name": "MAGNESIA CARBONICA",
+      "headingPage": 672,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:673": {
+      "name": "MAGNESIA MURIATICA",
+      "headingPage": 673,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:674": {
+      "name": "MAGNESIA MURIATICA",
+      "headingPage": 674,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:676": {
+      "name": "MAGNESIA PHOSPHORICA",
+      "headingPage": 676,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:677": {
+      "name": "MAGNESIA PHOSPHORICA",
+      "headingPage": 677,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:678": {
+      "name": "MAGNESIA PHOSPHORICA",
+      "headingPage": 678,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:685": {
+      "name": "Mercurius",
+      "headingPage": 685,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:686": {
+      "name": "Mercurius",
+      "headingPage": 686,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:687": {
+      "name": "Mercurius",
+      "headingPage": 687,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:688": {
+      "name": "Mercurius",
+      "headingPage": 688,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:689": {
+      "name": "Mercurius",
+      "headingPage": 689,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:690": {
+      "name": "Mercurius",
+      "headingPage": 690,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:691": {
+      "name": "Mercurius",
+      "headingPage": 691,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:692": {
+      "name": "Mercurius",
+      "headingPage": 692,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:693": {
+      "name": "Mercurius",
+      "headingPage": 693,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:694": {
+      "name": "Mercurius",
+      "headingPage": 694,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:696": {
+      "name": "Mercurius",
+      "headingPage": 696,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:697": {
+      "name": "Mercurius",
+      "headingPage": 697,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:698": {
+      "name": "Mercurius",
+      "headingPage": 698,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:699": {
+      "name": "Mercurius",
+      "headingPage": 699,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:700": {
+      "name": "Mercurius",
+      "headingPage": 700,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:701": {
+      "name": "Mercurius",
+      "headingPage": 701,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:702": {
+      "name": "Mercurius",
+      "headingPage": 702,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:703": {
+      "name": "Mercurius",
+      "headingPage": 703,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:704": {
+      "name": "MEZEREUM",
+      "headingPage": 704,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:705": {
+      "name": "MEZEREUM",
+      "headingPage": 705,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:706": {
+      "name": "MEZEREUM",
+      "headingPage": 706,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:711": {
+      "name": "NATRUM CARBONICUM",
+      "headingPage": 711,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:712": {
+      "name": "NATRUM CARBONICUM",
+      "headingPage": 712,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:713": {
+      "name": "NATRUM CARBONICUM",
+      "headingPage": 713,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:714": {
+      "name": "NATRUM CARBONICUM",
+      "headingPage": 714,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:715": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 715,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:716": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 716,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:718": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 718,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:719": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 719,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:720": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 720,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:721": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 721,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:722": {
+      "name": "NATRUM MURIATICUM",
+      "headingPage": 722,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:723": {
+      "name": "NATRUM SULPHURICUM",
+      "headingPage": 723,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:724": {
+      "name": "NATRUM SULPHURICUM",
+      "headingPage": 724,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:725": {
+      "name": "NATRUM SULPHURICUM",
+      "headingPage": 725,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:726": {
+      "name": "NATRUM SULPHURICUM",
+      "headingPage": 726,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:727": {
+      "name": "NATRUM SULPHURICUM",
+      "headingPage": 727,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:728": {
+      "name": "NUX MOSCHATA",
+      "headingPage": 728,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:729": {
+      "name": "NUX MOSCHATA",
+      "headingPage": 729,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:730": {
+      "name": "NUX VOMICA",
+      "headingPage": 730,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:731": {
+      "name": "NUX VOMICA",
+      "headingPage": 731,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:732": {
+      "name": "NUX VOMICA",
+      "headingPage": 732,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:733": {
+      "name": "NUX VOMICA",
+      "headingPage": 733,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:734": {
+      "name": "NUX VOMICA",
+      "headingPage": 734,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:735": {
+      "name": "NUX VOMICA",
+      "headingPage": 735,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:736": {
+      "name": "NUX VOMICA",
+      "headingPage": 736,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:737": {
+      "name": "NUX VOMICA",
+      "headingPage": 737,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:738": {
+      "name": "Opium",
+      "headingPage": 738,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:739": {
+      "name": "Opium",
+      "headingPage": 739,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:740": {
+      "name": "Opium",
+      "headingPage": 740,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:741": {
+      "name": "Opium",
+      "headingPage": 741,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:742": {
+      "name": "PETROLEUM",
+      "headingPage": 742,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:743": {
+      "name": "PETROLEUM",
+      "headingPage": 743,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:744": {
+      "name": "PETROLEUM",
+      "headingPage": 744,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:745": {
+      "name": "PETROLEUM",
+      "headingPage": 745,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:746": {
+      "name": "PETROLEUM",
+      "headingPage": 746,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:747": {
+      "name": "PHOSPHORUS",
+      "headingPage": 747,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:748": {
+      "name": "PHOSPHORUS",
+      "headingPage": 748,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:749": {
+      "name": "PHOSPHORUS",
+      "headingPage": 749,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:750": {
+      "name": "PHOSPHORUS",
+      "headingPage": 750,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:751": {
+      "name": "PHOSPHORUS",
+      "headingPage": 751,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:752": {
+      "name": "PHOSPHORUS",
+      "headingPage": 752,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:753": {
+      "name": "PHOSPHORUS",
+      "headingPage": 753,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:754": {
+      "name": "PHOSPHORUS",
+      "headingPage": 754,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:755": {
+      "name": "PHOSPHORUS",
+      "headingPage": 755,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:756": {
+      "name": "PHOSPHORUS",
+      "headingPage": 756,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:757": {
+      "name": "PHOSPHORUS",
+      "headingPage": 757,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:758": {
+      "name": "PHOSPHORUS",
+      "headingPage": 758,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:759": {
+      "name": "PHOSPHORUS",
+      "headingPage": 759,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:760": {
+      "name": "PHOSPHORUS",
+      "headingPage": 760,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:761": {
+      "name": "PHOSPHORUS",
+      "headingPage": 761,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:762": {
+      "name": "Phosphoric Acid",
+      "headingPage": 762,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:763": {
+      "name": "Phosphoric Acid",
+      "headingPage": 763,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:764": {
+      "name": "Phosphoric Acid",
+      "headingPage": 764,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:765": {
+      "name": "Phosphoric Acid",
+      "headingPage": 765,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:766": {
+      "name": "Phosphoric Acid",
+      "headingPage": 766,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:767": {
+      "name": "Phosphoric Acid",
+      "headingPage": 767,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:768": {
+      "name": "PHYTOLACCA",
+      "headingPage": 768,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:769": {
+      "name": "PHYTOLACCA",
+      "headingPage": 769,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:770": {
+      "name": "PHYTOLACCA",
+      "headingPage": 770,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:771": {
+      "name": "PHYTOLACCA",
+      "headingPage": 771,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:775": {
+      "name": "PLUMBUM METALLICUM",
+      "headingPage": 775,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:776": {
+      "name": "PLUMBUM METALLICUM",
+      "headingPage": 776,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:777": {
+      "name": "PLUMBUM METALLICUM",
+      "headingPage": 777,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:778": {
+      "name": "PLUMBUM METALLICUM",
+      "headingPage": 778,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:779": {
+      "name": "PLUMBUM METALLICUM",
+      "headingPage": 779,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:780": {
+      "name": "PODOPHYLLUM",
+      "headingPage": 780,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:781": {
+      "name": "PODOPHYLLUM",
+      "headingPage": 781,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:782": {
+      "name": "PODOPHYLLUM",
+      "headingPage": 782,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:783": {
+      "name": "PODOPHYLLUM",
+      "headingPage": 783,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:784": {
+      "name": "PODOPHYLLUM",
+      "headingPage": 784,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:785": {
+      "name": "PSORINUM",
+      "headingPage": 785,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:786": {
+      "name": "PSORINUM",
+      "headingPage": 786,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:787": {
+      "name": "PSORINUM",
+      "headingPage": 787,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:788": {
+      "name": "PSORINUM",
+      "headingPage": 788,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:789": {
+      "name": "PSORINUM",
+      "headingPage": 789,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:790": {
+      "name": "PSORINUM",
+      "headingPage": 790,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:791": {
+      "name": "PULSATILLA",
+      "headingPage": 791,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:792": {
+      "name": "PULSATILLA",
+      "headingPage": 792,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:793": {
+      "name": "PULSATILLA",
+      "headingPage": 793,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:794": {
+      "name": "PULSATILLA",
+      "headingPage": 794,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:795": {
+      "name": "PULSATILLA",
+      "headingPage": 795,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:796": {
+      "name": "PULSATILLA",
+      "headingPage": 796,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:797": {
+      "name": "PULSATILLA",
+      "headingPage": 797,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:798": {
+      "name": "PULSATILLA",
+      "headingPage": 798,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:799": {
+      "name": "PULSATILLA",
+      "headingPage": 799,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:800": {
+      "name": "PULSATILLA",
+      "headingPage": 800,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:801": {
+      "name": "PULSATILLA",
+      "headingPage": 801,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:802": {
+      "name": "PULSATILLA",
+      "headingPage": 802,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:803": {
+      "name": "PULSATILLA",
+      "headingPage": 803,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:804": {
+      "name": "PULSATILLA",
+      "headingPage": 804,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:805": {
+      "name": "PULSATILLA",
+      "headingPage": 805,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:806": {
+      "name": "PULSATILLA",
+      "headingPage": 806,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:807": {
+      "name": "PULSATILLA",
+      "headingPage": 807,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:808": {
+      "name": "PULSATILLA",
+      "headingPage": 808,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:809": {
+      "name": "PULSATILLA",
+      "headingPage": 809,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:810": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 810,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:811": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 811,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:812": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 812,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:813": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 813,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:814": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 814,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:815": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 815,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:816": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 816,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:817": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 817,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:818": {
+      "name": "RHUS TOXICODENDRON",
+      "headingPage": 818,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:819": {
+      "name": "RUMEX CRISPUS",
+      "headingPage": 819,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:820": {
+      "name": "RUMEX CRISPUS",
+      "headingPage": 820,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:821": {
+      "name": "RUMEX CRISPUS",
+      "headingPage": 821,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:822": {
+      "name": "RUMEX CRISPUS",
+      "headingPage": 822,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:823": {
+      "name": "RUMEX CRISPUS",
+      "headingPage": 823,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:824": {
+      "name": "RUTA GRAVEOLENS",
+      "headingPage": 824,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:825": {
+      "name": "RUTA GRAVEOLENS",
+      "headingPage": 825,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:826": {
+      "name": "RUTA GRAVEOLENS",
+      "headingPage": 826,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:827": {
+      "name": "RUTA GRAVEOLENS",
+      "headingPage": 827,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:828": {
+      "name": "SABADILLA",
+      "headingPage": 828,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:829": {
+      "name": "SABADILLA",
+      "headingPage": 829,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:830": {
+      "name": "SABADILLA",
+      "headingPage": 830,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:831": {
+      "name": "SABADILLA",
+      "headingPage": 831,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:832": {
+      "name": "SABADILLA",
+      "headingPage": 832,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:833": {
+      "name": "SABINA",
+      "headingPage": 833,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:834": {
+      "name": "SABINA",
+      "headingPage": 834,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:835": {
+      "name": "SABINA",
+      "headingPage": 835,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:836": {
+      "name": "SABINA",
+      "headingPage": 836,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:837": {
+      "name": "SANGUINARIA",
+      "headingPage": 837,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:838": {
+      "name": "SANGUINARIA",
+      "headingPage": 838,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:839": {
+      "name": "SANGUINARIA",
+      "headingPage": 839,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:840": {
+      "name": "SANGUINARIA",
+      "headingPage": 840,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:841": {
+      "name": "SANGUINARIA",
+      "headingPage": 841,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:842": {
+      "name": "SANGUINARIA",
+      "headingPage": 842,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:843": {
+      "name": "SARSAPARILLA",
+      "headingPage": 843,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:844": {
+      "name": "SARSAPARILLA",
+      "headingPage": 844,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:845": {
+      "name": "SARSAPARILLA",
+      "headingPage": 845,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:846": {
+      "name": "SARSAPARILLA",
+      "headingPage": 846,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:847": {
+      "name": "Secale Cornutum",
+      "headingPage": 847,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:848": {
+      "name": "Secale Cornutum",
+      "headingPage": 848,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:849": {
+      "name": "Secale Cornutum",
+      "headingPage": 849,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:850": {
+      "name": "Secale Cornutum",
+      "headingPage": 850,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:851": {
+      "name": "SENECIO AUREUS",
+      "headingPage": 851,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:852": {
+      "name": "SENECIO AUREUS",
+      "headingPage": 852,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:853": {
+      "name": "SENEGA",
+      "headingPage": 853,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:854": {
+      "name": "SENEGA",
+      "headingPage": 854,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:855": {
+      "name": "SENEGA",
+      "headingPage": 855,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:856": {
+      "name": "SEPIA",
+      "headingPage": 856,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:857": {
+      "name": "SEPIA",
+      "headingPage": 857,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:858": {
+      "name": "SEPIA",
+      "headingPage": 858,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:859": {
+      "name": "SEPIA",
+      "headingPage": 859,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:860": {
+      "name": "SEPIA",
+      "headingPage": 860,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:861": {
+      "name": "SEPIA",
+      "headingPage": 861,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:862": {
+      "name": "SEPIA",
+      "headingPage": 862,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:863": {
+      "name": "SEPIA",
+      "headingPage": 863,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:864": {
+      "name": "SEPIA",
+      "headingPage": 864,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:865": {
+      "name": "SEPIA",
+      "headingPage": 865,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:866": {
+      "name": "SEPIA",
+      "headingPage": 866,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:867": {
+      "name": "SEPIA",
+      "headingPage": 867,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:880": {
+      "name": "SPIGELIA",
+      "headingPage": 880,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:881": {
+      "name": "Spigelia Anthelmintica",
+      "headingPage": 881,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:882": {
+      "name": "SPIGELIA",
+      "headingPage": 882,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:883": {
+      "name": "SPONGIA TOSTA",
+      "headingPage": 883,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:884": {
+      "name": "SPONGIA TOSTA",
+      "headingPage": 884,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:885": {
+      "name": "SPONGIA TOSTA",
+      "headingPage": 885,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:886": {
+      "name": "SPONGIA TOSTA",
+      "headingPage": 886,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:887": {
+      "name": "Squilla",
+      "headingPage": 887,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:888": {
+      "name": "Squilla",
+      "headingPage": 888,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:889": {
+      "name": "Stannum Metallicum",
+      "headingPage": 889,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:890": {
+      "name": "Stannum Metallicum",
+      "headingPage": 890,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:891": {
+      "name": "Stannum Metallicum",
+      "headingPage": 891,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:892": {
+      "name": "Staphisagria",
+      "headingPage": 892,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:893": {
+      "name": "Staphisagria",
+      "headingPage": 893,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:894": {
+      "name": "Staphisagria",
+      "headingPage": 894,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:895": {
+      "name": "Staphisagria",
+      "headingPage": 895,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:896": {
+      "name": "Staphisagria",
+      "headingPage": 896,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:897": {
+      "name": "STRAMONIUM",
+      "headingPage": 897,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:898": {
+      "name": "STRAMONIUM",
+      "headingPage": 898,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:899": {
+      "name": "STRAMONIUM",
+      "headingPage": 899,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:900": {
+      "name": "SULPHUR",
+      "headingPage": 900,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:901": {
+      "name": "SULPHUR",
+      "headingPage": 901,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:902": {
+      "name": "SULPHUR",
+      "headingPage": 902,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:903": {
+      "name": "SULPHUR",
+      "headingPage": 903,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:904": {
+      "name": "SULPHUR",
+      "headingPage": 904,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:905": {
+      "name": "SULPHUR",
+      "headingPage": 905,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:906": {
+      "name": "SULPHUR",
+      "headingPage": 906,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:907": {
+      "name": "SULPHUR",
+      "headingPage": 907,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:908": {
+      "name": "SULPHUR",
+      "headingPage": 908,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:909": {
+      "name": "SULPHUR",
+      "headingPage": 909,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:910": {
+      "name": "SULPHUR",
+      "headingPage": 910,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:911": {
+      "name": "SULPHUR",
+      "headingPage": 911,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:912": {
+      "name": "SULPHUR",
+      "headingPage": 912,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:913": {
+      "name": "SULPHUR",
+      "headingPage": 913,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:914": {
+      "name": "SULPHUR",
+      "headingPage": 914,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:915": {
+      "name": "SULPHUR",
+      "headingPage": 915,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:916": {
+      "name": "SULPHUR",
+      "headingPage": 916,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:917": {
+      "name": "SULPHUR",
+      "headingPage": 917,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:918": {
+      "name": "SULPHUR",
+      "headingPage": 918,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:919": {
+      "name": "SULPHUR",
+      "headingPage": 919,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:920": {
+      "name": "SULPHUR",
+      "headingPage": 920,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:921": {
+      "name": "SULPHUR",
+      "headingPage": 921,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:922": {
+      "name": "SULPHUR",
+      "headingPage": 922,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:923": {
+      "name": "SULPHUR",
+      "headingPage": 923,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:924": {
+      "name": "SULPHUR",
+      "headingPage": 924,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:925": {
+      "name": "SULPHUR",
+      "headingPage": 925,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:926": {
+      "name": "SULPHUR",
+      "headingPage": 926,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:927": {
+      "name": "SULPHUR",
+      "headingPage": 927,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:928": {
+      "name": "SULPHUR",
+      "headingPage": 928,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:929": {
+      "name": "SULPHUR",
+      "headingPage": 929,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:930": {
+      "name": "SULPHUR",
+      "headingPage": 930,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:931": {
+      "name": "SULPHUR",
+      "headingPage": 931,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:932": {
+      "name": "THUJA OCCIDENTALIS",
+      "headingPage": 932,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:933": {
+      "name": "THUJA OCCIDENTALIS",
+      "headingPage": 933,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:934": {
+      "name": "THUJA OCCIDENTALIS",
+      "headingPage": 934,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:935": {
+      "name": "THUJA OCCIDENTALIS",
+      "headingPage": 935,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:936": {
+      "name": "THUJA OCCIDENTALIS",
+      "headingPage": 936,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:937": {
+      "name": "THUJA OCCIDENTALIS",
+      "headingPage": 937,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:938": {
+      "name": "TUBERCULINUM",
+      "headingPage": 938,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:939": {
+      "name": "TUBERCULINUM",
+      "headingPage": 939,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:940": {
+      "name": "TUBERCULINUM",
+      "headingPage": 940,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:941": {
+      "name": "TUBERCULINUM",
+      "headingPage": 941,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:942": {
+      "name": "TUBERCULINUM",
+      "headingPage": 942,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:943": {
+      "name": "TUBERCULINUM",
+      "headingPage": 943,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:944": {
+      "name": "TUBERCULINUM",
+      "headingPage": 944,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:945": {
+      "name": "TUBERCULINUM",
+      "headingPage": 945,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:946": {
+      "name": "TUBERCULINUM",
+      "headingPage": 946,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:947": {
+      "name": "VERATRUM ALBUM",
+      "headingPage": 947,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:948": {
+      "name": "VERATRUM ALBUM",
+      "headingPage": 948,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:949": {
+      "name": "VERATRUM ALBUM",
+      "headingPage": 949,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:950": {
+      "name": "ZINCUM METALLICUM",
+      "headingPage": 950,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:951": {
+      "name": "ZINCUM METALLICUM",
+      "headingPage": 951,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:952": {
+      "name": "ZINCUM METALLICUM",
+      "headingPage": 952,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:953": {
+      "name": "ZINCUM METALLICUM",
+      "headingPage": 953,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B04:954": {
+      "name": "ZINCUM METALLICUM",
+      "headingPage": 954,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:18": {
+      "name": "ADRENALIN",
+      "headingPage": 18,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:21": {
+      "name": "ADRENALIN",
+      "headingPage": 21,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:22": {
+      "name": "ADRENALIN",
+      "headingPage": 22,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:23": {
+      "name": "ADRENALIN",
+      "headingPage": 23,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:24": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 24,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:27": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 27,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:28": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 28,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:29": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 29,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:30": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 30,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:31": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 31,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:32": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 32,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:33": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 33,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:34": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 34,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:35": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 35,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:36": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 36,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:37": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 37,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:38": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 38,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:39": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 39,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:40": {
+      "name": "AMBRA GRISEA",
+      "headingPage": 40,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:41": {
+      "name": "ANTHRACINUM",
+      "headingPage": 41,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:42": {
+      "name": "ANTHRACINUM",
+      "headingPage": 42,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:43": {
+      "name": "ANTHRACINUM",
+      "headingPage": 43,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:44": {
+      "name": "ANTHRACINUM",
+      "headingPage": 44,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:45": {
+      "name": "ANTHRACINUM",
+      "headingPage": 45,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:46": {
+      "name": "ANTHRACINUM",
+      "headingPage": 46,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:47": {
+      "name": "ANTHRACINUM",
+      "headingPage": 47,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:48": {
+      "name": "ANTHRACINUM",
+      "headingPage": 48,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:49": {
+      "name": "ANTHRACINUM",
+      "headingPage": 49,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:50": {
+      "name": "ANTHRACINUM",
+      "headingPage": 50,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:51": {
+      "name": "ANTHRACINUM",
+      "headingPage": 51,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:52": {
+      "name": "ANTHRACINUM",
+      "headingPage": 52,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:53": {
+      "name": "ANTHRACINUM",
+      "headingPage": 53,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:54": {
+      "name": "BACILLINUM",
+      "headingPage": 54,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:55": {
+      "name": "BACILLINUM",
+      "headingPage": 55,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:56": {
+      "name": "CHOLESTERINUM",
+      "headingPage": 56,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:57": {
+      "name": "CHOLESTERINUM",
+      "headingPage": 57,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:58": {
+      "name": "DIPHTHERINUM",
+      "headingPage": 58,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:59": {
+      "name": "DIPHTHERINUM",
+      "headingPage": 59,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:60": {
+      "name": "DIPHTHERINUM",
+      "headingPage": 60,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:68": {
+      "name": "LAC CANINUM",
+      "headingPage": 68,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:69": {
+      "name": "LAC CANINUM",
+      "headingPage": 69,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:70": {
+      "name": "LAC CANINUM",
+      "headingPage": 70,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:71": {
+      "name": "LAC CANINUM",
+      "headingPage": 71,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:72": {
+      "name": "LAC CANINUM",
+      "headingPage": 72,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:73": {
+      "name": "LAC CANINUM",
+      "headingPage": 73,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:74": {
+      "name": "LAC CANINUM",
+      "headingPage": 74,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:75": {
+      "name": "LAC CANINUM",
+      "headingPage": 75,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:76": {
+      "name": "LAC CANINUM",
+      "headingPage": 76,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:77": {
+      "name": "LAC CANINUM",
+      "headingPage": 77,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:78": {
+      "name": "LAC CANINUM",
+      "headingPage": 78,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:79": {
+      "name": "LAC CANINUM",
+      "headingPage": 79,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:80": {
+      "name": "LAC CANINUM",
+      "headingPage": 80,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:81": {
+      "name": "LAC CANINUM",
+      "headingPage": 81,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:82": {
+      "name": "LAC CANINUM",
+      "headingPage": 82,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:83": {
+      "name": "LAC CANINUM",
+      "headingPage": 83,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:84": {
+      "name": "LAC CANINUM",
+      "headingPage": 84,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:85": {
+      "name": "LAC CANINUM",
+      "headingPage": 85,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:86": {
+      "name": "LAC CANINUM",
+      "headingPage": 86,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:87": {
+      "name": "LAC CANINUM",
+      "headingPage": 87,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:88": {
+      "name": "LAC CANINUM",
+      "headingPage": 88,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:89": {
+      "name": "LAC CANINUM",
+      "headingPage": 89,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:90": {
+      "name": "LAC CANINUM",
+      "headingPage": 90,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:91": {
+      "name": "LAC CANINUM",
+      "headingPage": 91,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:92": {
+      "name": "LAC CANINUM",
+      "headingPage": 92,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:93": {
+      "name": "LAC CANINUM",
+      "headingPage": 93,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:94": {
+      "name": "LAC CANINUM",
+      "headingPage": 94,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:95": {
+      "name": "LAC CANINUM",
+      "headingPage": 95,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:96": {
+      "name": "LAC CANINUM",
+      "headingPage": 96,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:97": {
+      "name": "LAC CANINUM",
+      "headingPage": 97,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:98": {
+      "name": "LAC CANINUM",
+      "headingPage": 98,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:99": {
+      "name": "LAC CANINUM",
+      "headingPage": 99,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:100": {
+      "name": "LAC CANINUM",
+      "headingPage": 100,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:101": {
+      "name": "LAC CANINUM",
+      "headingPage": 101,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:102": {
+      "name": "LAC CANINUM",
+      "headingPage": 102,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:103": {
+      "name": "LAC CANINUM",
+      "headingPage": 103,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:104": {
+      "name": "LAC CANINUM",
+      "headingPage": 104,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:105": {
+      "name": "LAC CANINUM",
+      "headingPage": 105,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:106": {
+      "name": "LAC CANINUM",
+      "headingPage": 106,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:107": {
+      "name": "LAC CANINUM",
+      "headingPage": 107,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:109": {
+      "name": "LAC CANINUM",
+      "headingPage": 109,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:110": {
+      "name": "LAC CANINUM",
+      "headingPage": 110,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:111": {
+      "name": "LAC CANINUM",
+      "headingPage": 111,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:112": {
+      "name": "LAC CANINUM",
+      "headingPage": 112,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:113": {
+      "name": "LAC DEFLORATUM",
+      "headingPage": 113,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:114": {
+      "name": "LAC DEFLORATUM",
+      "headingPage": 114,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:277": {
+      "name": "MALANDRINUM",
+      "headingPage": 277,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:278": {
+      "name": "MALANDRINUM",
+      "headingPage": 278,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:279": {
+      "name": "MALANDRINUM",
+      "headingPage": 279,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:280": {
+      "name": "MALANDRINUM",
+      "headingPage": 280,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:281": {
+      "name": "MALANDRINUM",
+      "headingPage": 281,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:282": {
+      "name": "MALANDRINUM",
+      "headingPage": 282,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:283": {
+      "name": "MALANDRINUM",
+      "headingPage": 283,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:284": {
+      "name": "MALANDRINUM",
+      "headingPage": 284,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:285": {
+      "name": "MALANDRINUM",
+      "headingPage": 285,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:286": {
+      "name": "MALANDRINUM",
+      "headingPage": 286,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:287": {
+      "name": "MALANDRINUM",
+      "headingPage": 287,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:288": {
+      "name": "MALANDRINUM",
+      "headingPage": 288,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:289": {
+      "name": "MALANDRINUM",
+      "headingPage": 289,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:290": {
+      "name": "MALANDRINUM",
+      "headingPage": 290,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:291": {
+      "name": "MALANDRINUM",
+      "headingPage": 291,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:292": {
+      "name": "MALANDRINUM",
+      "headingPage": 292,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:293": {
+      "name": "MALANDRINUM",
+      "headingPage": 293,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:294": {
+      "name": "MALANDRINUM",
+      "headingPage": 294,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:295": {
+      "name": "MALANDRINUM",
+      "headingPage": 295,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:296": {
+      "name": "MALANDRINUM",
+      "headingPage": 296,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:315": {
+      "name": "MEDORRHINUM",
+      "headingPage": 315,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:316": {
+      "name": "MEDORRHINUM",
+      "headingPage": 316,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:317": {
+      "name": "MEDORRHINUM",
+      "headingPage": 317,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:318": {
+      "name": "MEDORRHINUM",
+      "headingPage": 318,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:319": {
+      "name": "MEDORRHINUM",
+      "headingPage": 319,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:320": {
+      "name": "MEDORRHINUM",
+      "headingPage": 320,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:321": {
+      "name": "MEDORRHINUM",
+      "headingPage": 321,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:322": {
+      "name": "MEDORRHINUM",
+      "headingPage": 322,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:323": {
+      "name": "MEDORRHINUM",
+      "headingPage": 323,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:324": {
+      "name": "MEDORRHINUM",
+      "headingPage": 324,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:325": {
+      "name": "MEDORRHINUM",
+      "headingPage": 325,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:326": {
+      "name": "MEDORRHINUM",
+      "headingPage": 326,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:327": {
+      "name": "MEDORRHINUM",
+      "headingPage": 327,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:328": {
+      "name": "MEDORRHINUM",
+      "headingPage": 328,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:329": {
+      "name": "MEDORRHINUM",
+      "headingPage": 329,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:330": {
+      "name": "MEDORRHINUM",
+      "headingPage": 330,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:331": {
+      "name": "MEDORRHINUM",
+      "headingPage": 331,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:332": {
+      "name": "MEDORRHINUM",
+      "headingPage": 332,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:333": {
+      "name": "MEDORRHINUM",
+      "headingPage": 333,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:334": {
+      "name": "MEDORRHINUM",
+      "headingPage": 334,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:335": {
+      "name": "MEDORRHINUM",
+      "headingPage": 335,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:336": {
+      "name": "MEDORRHINUM",
+      "headingPage": 336,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:337": {
+      "name": "MEDORRHINUM",
+      "headingPage": 337,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:338": {
+      "name": "MEDORRHINUM",
+      "headingPage": 338,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:339": {
+      "name": "MEDORRHINUM",
+      "headingPage": 339,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:340": {
+      "name": "MEDORRHINUM",
+      "headingPage": 340,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:341": {
+      "name": "MEDORRHINUM",
+      "headingPage": 341,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:342": {
+      "name": "MEDORRHINUM",
+      "headingPage": 342,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:343": {
+      "name": "MEDORRHINUM",
+      "headingPage": 343,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:344": {
+      "name": "MEDORRHINUM",
+      "headingPage": 344,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:345": {
+      "name": "MEDORRHINUM",
+      "headingPage": 345,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:346": {
+      "name": "MEDORRHINUM",
+      "headingPage": 346,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:347": {
+      "name": "MEDORRHINUM",
+      "headingPage": 347,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:348": {
+      "name": "MEDORRHINUM",
+      "headingPage": 348,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:349": {
+      "name": "MEDORRHINUM",
+      "headingPage": 349,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:350": {
+      "name": "MEDORRHINUM",
+      "headingPage": 350,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:351": {
+      "name": "MEDORRHINUM",
+      "headingPage": 351,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:352": {
+      "name": "MEDORRHINUM",
+      "headingPage": 352,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:353": {
+      "name": "MEDORRHINUM",
+      "headingPage": 353,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:354": {
+      "name": "MEDORRHINUM",
+      "headingPage": 354,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:355": {
+      "name": "MEDORRHINUM",
+      "headingPage": 355,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:356": {
+      "name": "MEDORRHINUM",
+      "headingPage": 356,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:357": {
+      "name": "MEDORRHINUM",
+      "headingPage": 357,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:358": {
+      "name": "MEDORRHINUM",
+      "headingPage": 358,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:359": {
+      "name": "MEDORRHINUM",
+      "headingPage": 359,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:360": {
+      "name": "MEDORRHINUM",
+      "headingPage": 360,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:361": {
+      "name": "MEDORRHINUM",
+      "headingPage": 361,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:362": {
+      "name": "MEDORRHINUM",
+      "headingPage": 362,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:363": {
+      "name": "MEDORRHINUM",
+      "headingPage": 363,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:364": {
+      "name": "PSORINUM",
+      "headingPage": 364,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:365": {
+      "name": "PSORINUM",
+      "headingPage": 365,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:366": {
+      "name": "PSORINUM",
+      "headingPage": 366,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:367": {
+      "name": "PSORINUM",
+      "headingPage": 367,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:368": {
+      "name": "PSORINUM",
+      "headingPage": 368,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:369": {
+      "name": "PSORINUM",
+      "headingPage": 369,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:370": {
+      "name": "PSORINUM",
+      "headingPage": 370,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:371": {
+      "name": "PSORINUM",
+      "headingPage": 371,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:372": {
+      "name": "PSORINUM",
+      "headingPage": 372,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:373": {
+      "name": "PSORINUM",
+      "headingPage": 373,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:374": {
+      "name": "PSORINUM",
+      "headingPage": 374,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:375": {
+      "name": "PSORINUM",
+      "headingPage": 375,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:376": {
+      "name": "PSORINUM",
+      "headingPage": 376,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:377": {
+      "name": "PSORINUM",
+      "headingPage": 377,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:378": {
+      "name": "PSORINUM",
+      "headingPage": 378,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:379": {
+      "name": "PSORINUM",
+      "headingPage": 379,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:380": {
+      "name": "PSORINUM",
+      "headingPage": 380,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:381": {
+      "name": "PSORINUM",
+      "headingPage": 381,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:382": {
+      "name": "PSORINUM",
+      "headingPage": 382,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:383": {
+      "name": "PSORINUM",
+      "headingPage": 383,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:384": {
+      "name": "PSORINUM",
+      "headingPage": 384,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:385": {
+      "name": "PSORINUM",
+      "headingPage": 385,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:386": {
+      "name": "PSORINUM",
+      "headingPage": 386,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:387": {
+      "name": "PSORINUM",
+      "headingPage": 387,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:388": {
+      "name": "PSORINUM",
+      "headingPage": 388,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:389": {
+      "name": "PSORINUM",
+      "headingPage": 389,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:390": {
+      "name": "PSORINUM",
+      "headingPage": 390,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:391": {
+      "name": "PSORINUM",
+      "headingPage": 391,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:392": {
+      "name": "PSORINUM",
+      "headingPage": 392,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:393": {
+      "name": "PSORINUM",
+      "headingPage": 393,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:394": {
+      "name": "PSORINUM",
+      "headingPage": 394,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:395": {
+      "name": "PSORINUM",
+      "headingPage": 395,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:396": {
+      "name": "PSORINUM",
+      "headingPage": 396,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:397": {
+      "name": "PSORINUM",
+      "headingPage": 397,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:398": {
+      "name": "PSORINUM",
+      "headingPage": 398,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:399": {
+      "name": "PSORINUM",
+      "headingPage": 399,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:400": {
+      "name": "PSORINUM",
+      "headingPage": 400,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:401": {
+      "name": "PSORINUM",
+      "headingPage": 401,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:402": {
+      "name": "PSORINUM",
+      "headingPage": 402,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:403": {
+      "name": "PSORINUM",
+      "headingPage": 403,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:404": {
+      "name": "PSORINUM",
+      "headingPage": 404,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:405": {
+      "name": "PSORINUM",
+      "headingPage": 405,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:406": {
+      "name": "PSORINUM",
+      "headingPage": 406,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:407": {
+      "name": "PSORINUM",
+      "headingPage": 407,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:408": {
+      "name": "PSORINUM",
+      "headingPage": 408,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:409": {
+      "name": "PSORINUM",
+      "headingPage": 409,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:410": {
+      "name": "PSORINUM",
+      "headingPage": 410,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:411": {
+      "name": "PSORINUM",
+      "headingPage": 411,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:412": {
+      "name": "PSORINUM",
+      "headingPage": 412,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:413": {
+      "name": "PSORINUM",
+      "headingPage": 413,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:414": {
+      "name": "PSORINUM",
+      "headingPage": 414,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:415": {
+      "name": "PSORINUM",
+      "headingPage": 415,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:416": {
+      "name": "PSORINUM",
+      "headingPage": 416,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:417": {
+      "name": "PSORINUM",
+      "headingPage": 417,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:418": {
+      "name": "PSORINUM",
+      "headingPage": 418,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:419": {
+      "name": "PSORINUM",
+      "headingPage": 419,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:420": {
+      "name": "PSORINUM",
+      "headingPage": 420,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:421": {
+      "name": "PSORINUM",
+      "headingPage": 421,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:422": {
+      "name": "PSORINUM",
+      "headingPage": 422,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:423": {
+      "name": "PSORINUM",
+      "headingPage": 423,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:424": {
+      "name": "PSORINUM",
+      "headingPage": 424,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:425": {
+      "name": "PSORINUM",
+      "headingPage": 425,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:426": {
+      "name": "PSORINUM",
+      "headingPage": 426,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:427": {
+      "name": "PSORINUM",
+      "headingPage": 427,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:428": {
+      "name": "PSORINUM",
+      "headingPage": 428,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:447": {
+      "name": "Secale Cornutum",
+      "headingPage": 447,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:448": {
+      "name": "Secale Cornutum",
+      "headingPage": 448,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:449": {
+      "name": "Secale Cornutum",
+      "headingPage": 449,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:450": {
+      "name": "Secale Cornutum",
+      "headingPage": 450,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:451": {
+      "name": "Secale Cornutum",
+      "headingPage": 451,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:452": {
+      "name": "Secale Cornutum",
+      "headingPage": 452,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:453": {
+      "name": "Secale Cornutum",
+      "headingPage": 453,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:454": {
+      "name": "Secale Cornutum",
+      "headingPage": 454,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:455": {
+      "name": "Secale Cornutum",
+      "headingPage": 455,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:456": {
+      "name": "Secale Cornutum",
+      "headingPage": 456,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:457": {
+      "name": "Secale Cornutum",
+      "headingPage": 457,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:458": {
+      "name": "Secale Cornutum",
+      "headingPage": 458,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:459": {
+      "name": "Secale Cornutum",
+      "headingPage": 459,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:460": {
+      "name": "Secale Cornutum",
+      "headingPage": 460,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:461": {
+      "name": "Secale Cornutum",
+      "headingPage": 461,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:462": {
+      "name": "Secale Cornutum",
+      "headingPage": 462,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:463": {
+      "name": "Secale Cornutum",
+      "headingPage": 463,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:464": {
+      "name": "Secale Cornutum",
+      "headingPage": 464,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:465": {
+      "name": "Secale Cornutum",
+      "headingPage": 465,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:466": {
+      "name": "Secale Cornutum",
+      "headingPage": 466,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:467": {
+      "name": "Secale Cornutum",
+      "headingPage": 467,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:468": {
+      "name": "Secale Cornutum",
+      "headingPage": 468,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:469": {
+      "name": "Secale Cornutum",
+      "headingPage": 469,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:470": {
+      "name": "Secale Cornutum",
+      "headingPage": 470,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:471": {
+      "name": "Secale Cornutum",
+      "headingPage": 471,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:472": {
+      "name": "Secale Cornutum",
+      "headingPage": 472,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:473": {
+      "name": "Secale Cornutum",
+      "headingPage": 473,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:474": {
+      "name": "Secale Cornutum",
+      "headingPage": 474,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:475": {
+      "name": "Secale Cornutum",
+      "headingPage": 475,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:476": {
+      "name": "Secale Cornutum",
+      "headingPage": 476,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:477": {
+      "name": "Secale Cornutum",
+      "headingPage": 477,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:478": {
+      "name": "Secale Cornutum",
+      "headingPage": 478,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:479": {
+      "name": "Secale Cornutum",
+      "headingPage": 479,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:480": {
+      "name": "Secale Cornutum",
+      "headingPage": 480,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:481": {
+      "name": "Secale Cornutum",
+      "headingPage": 481,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:482": {
+      "name": "Secale Cornutum",
+      "headingPage": 482,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:483": {
+      "name": "Secale Cornutum",
+      "headingPage": 483,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:484": {
+      "name": "Secale Cornutum",
+      "headingPage": 484,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:485": {
+      "name": "Secale Cornutum",
+      "headingPage": 485,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:486": {
+      "name": "Secale Cornutum",
+      "headingPage": 486,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:487": {
+      "name": "Secale Cornutum",
+      "headingPage": 487,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:488": {
+      "name": "Secale Cornutum",
+      "headingPage": 488,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:489": {
+      "name": "Secale Cornutum",
+      "headingPage": 489,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:490": {
+      "name": "Secale Cornutum",
+      "headingPage": 490,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:491": {
+      "name": "SYPHILINUM",
+      "headingPage": 491,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:492": {
+      "name": "SYPHILINUM",
+      "headingPage": 492,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:493": {
+      "name": "SYPHILINUM",
+      "headingPage": 493,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:494": {
+      "name": "SYPHILINUM",
+      "headingPage": 494,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:495": {
+      "name": "SYPHILINUM",
+      "headingPage": 495,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:496": {
+      "name": "SYPHILINUM",
+      "headingPage": 496,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:497": {
+      "name": "SYPHILINUM",
+      "headingPage": 497,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:498": {
+      "name": "SYPHILINUM",
+      "headingPage": 498,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:499": {
+      "name": "SYPHILINUM",
+      "headingPage": 499,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:500": {
+      "name": "SYPHILINUM",
+      "headingPage": 500,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:501": {
+      "name": "SYPHILINUM",
+      "headingPage": 501,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:502": {
+      "name": "SYPHILINUM",
+      "headingPage": 502,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:503": {
+      "name": "SYPHILINUM",
+      "headingPage": 503,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:504": {
+      "name": "SYPHILINUM",
+      "headingPage": 504,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:505": {
+      "name": "SYPHILINUM",
+      "headingPage": 505,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:506": {
+      "name": "SYPHILINUM",
+      "headingPage": 506,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:507": {
+      "name": "SYPHILINUM",
+      "headingPage": 507,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:508": {
+      "name": "SYPHILINUM",
+      "headingPage": 508,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:509": {
+      "name": "SYPHILINUM",
+      "headingPage": 509,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:510": {
+      "name": "SYPHILINUM",
+      "headingPage": 510,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:511": {
+      "name": "SYPHILINUM",
+      "headingPage": 511,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:512": {
+      "name": "SYPHILINUM",
+      "headingPage": 512,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:513": {
+      "name": "SYPHILINUM",
+      "headingPage": 513,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:522": {
+      "name": "TUBERCULINUM",
+      "headingPage": 522,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:523": {
+      "name": "TUBERCULINUM",
+      "headingPage": 523,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:524": {
+      "name": "TUBERCULINUM",
+      "headingPage": 524,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:525": {
+      "name": "TUBERCULINUM",
+      "headingPage": 525,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:526": {
+      "name": "TUBERCULINUM",
+      "headingPage": 526,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:527": {
+      "name": "TUBERCULINUM",
+      "headingPage": 527,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:528": {
+      "name": "TUBERCULINUM",
+      "headingPage": 528,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:529": {
+      "name": "TUBERCULINUM",
+      "headingPage": 529,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:530": {
+      "name": "TUBERCULINUM",
+      "headingPage": 530,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:531": {
+      "name": "TUBERCULINUM",
+      "headingPage": 531,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:532": {
+      "name": "TUBERCULINUM",
+      "headingPage": 532,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:533": {
+      "name": "TUBERCULINUM",
+      "headingPage": 533,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:534": {
+      "name": "TUBERCULINUM",
+      "headingPage": 534,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:535": {
+      "name": "TUBERCULINUM",
+      "headingPage": 535,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:536": {
+      "name": "TUBERCULINUM",
+      "headingPage": 536,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:537": {
+      "name": "TUBERCULINUM",
+      "headingPage": 537,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:538": {
+      "name": "TUBERCULINUM",
+      "headingPage": 538,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:539": {
+      "name": "TUBERCULINUM",
+      "headingPage": 539,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:540": {
+      "name": "TUBERCULINUM",
+      "headingPage": 540,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:541": {
+      "name": "TUBERCULINUM",
+      "headingPage": 541,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:542": {
+      "name": "TUBERCULINUM",
+      "headingPage": 542,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:543": {
+      "name": "TUBERCULINUM",
+      "headingPage": 543,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:544": {
+      "name": "TUBERCULINUM",
+      "headingPage": 544,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:545": {
+      "name": "TUBERCULINUM",
+      "headingPage": 545,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:546": {
+      "name": "TUBERCULINUM",
+      "headingPage": 546,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:547": {
+      "name": "TUBERCULINUM",
+      "headingPage": 547,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:548": {
+      "name": "TUBERCULINUM",
+      "headingPage": 548,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:549": {
+      "name": "TUBERCULINUM",
+      "headingPage": 549,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:564": {
+      "name": "VARIOLINUM",
+      "headingPage": 564,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:565": {
+      "name": "VARIOLINUM",
+      "headingPage": 565,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:566": {
+      "name": "VARIOLINUM",
+      "headingPage": 566,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:567": {
+      "name": "VARIOLINUM",
+      "headingPage": 567,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:568": {
+      "name": "VACCININUM",
+      "headingPage": 568,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:569": {
+      "name": "VACCININUM",
+      "headingPage": 569,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:570": {
+      "name": "VACCININUM",
+      "headingPage": 570,
+      "method": "exact_running_header_catalog_label"
+    },
+    "B05:571": {
+      "name": "VACCININUM",
+      "headingPage": 571,
+      "method": "exact_running_header_catalog_label"
+    }
+  },
+  "note": "Exact name mentions do not establish symptom attribution, clinical validity or suitability. No new clinically verified relationships."
+}

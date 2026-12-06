@@ -1,0 +1,11 @@
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+[[edge_functions]]
+  path = "/*"
+  function = "gate"
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/secure/:splat"
+  status = 200
+  force = true

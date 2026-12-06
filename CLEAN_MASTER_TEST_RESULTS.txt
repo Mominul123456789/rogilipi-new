@@ -1,0 +1,173 @@
+TAP version 13
+# RL_SUBMIT_DIAG {"status":401,"result":"object","code":"42501","keyType":"secret"}
+# Subtest: new server key only in apikey header; distinguish denial and rate limit
+ok 1 - new server key only in apikey header; distinguish denial and rate limit
+  ---
+  duration_ms: 29.467103
+  type: 'test'
+  ...
+# Subtest: publishable key with password login; signed-in user JWT remains bearer for protected calls
+ok 2 - publishable key with password login; signed-in user JWT remains bearer for protected calls
+  ---
+  duration_ms: 3.140766
+  type: 'test'
+  ...
+# Subtest: one original page for both roles; public response strips private scripts
+ok 3 - one original page for both roles; public response strips private scripts
+  ---
+  duration_ms: 26.331375
+  type: 'test'
+  ...
+# Subtest: legacy intake and anonymous home redirect to same original case
+ok 4 - legacy intake and anonymous home redirect to same original case
+  ---
+  duration_ms: 1.324447
+  type: 'test'
+  ...
+# Subtest: every shared script and stylesheet in original public page is allowlisted
+ok 5 - every shared script and stylesheet in original public page is allowlisted
+  ---
+  duration_ms: 6.282464
+  type: 'test'
+  ...
+# Subtest: anonymous cannot access admin routes, data, private scripts or old alternate intake
+ok 6 - anonymous cannot access admin routes, data, private scripts or old alternate intake
+  ---
+  duration_ms: 2.687583
+  type: 'test'
+  ...
+# Subtest: owner and only owner gets full admin page
+ok 7 - owner and only owner gets full admin page
+  ---
+  duration_ms: 6.1874
+  type: 'test'
+  ...
+# Subtest: full structured answers and multiple conditions survive; forged admin fields discarded
+ok 8 - full structured answers and multiple conditions survive; forged admin fields discarded
+  ---
+  duration_ms: 1.429866
+  type: 'test'
+  ...
+# Subtest: reject malformed input, invalid keys, invalid IDs and empty symptoms
+ok 9 - reject malformed input, invalid keys, invalid IDs and empty symptoms
+  ---
+  duration_ms: 0.306031
+  type: 'test'
+  ...
+# Subtest: consent and same-origin enforced; no anonymous reads
+ok 10 - consent and same-origin enforced; no anonymous reads
+  ---
+  duration_ms: 0.759305
+  type: 'test'
+  ...
+# Subtest: public submit sends structured case to existing rate-limited RPC
+ok 11 - public submit sends structured case to existing rate-limited RPC
+  ---
+  duration_ms: 1.393161
+  type: 'test'
+  ...
+# Subtest: legacy intake records are still accepted for compatibility
+ok 12 - legacy intake records are still accepted for compatibility
+  ---
+  duration_ms: 0.446243
+  type: 'test'
+  ...
+# Subtest: owner password login and case retrieval continue to work
+ok 13 - owner password login and case retrieval continue to work
+  ---
+  duration_ms: 1.281903
+  type: 'test'
+  ...
+# Subtest: online inbox imports original condition IDs and answers without flattening
+ok 14 - online inbox imports original condition IDs and answers without flattening
+  ---
+  duration_ms: 1.794055
+  type: 'test'
+  ...
+# Subtest: public: consent required; no save or false success
+ok 15 - public: consent required; no save or false success
+  ---
+  duration_ms: 4.604548
+  type: 'test'
+  ...
+# Subtest: public: failed API preserves form and permits retry
+ok 16 - public: failed API preserves form and permits retry
+  ---
+  duration_ms: 1.124746
+  type: 'test'
+  ...
+# Subtest: public: acknowledged API save displays success, prevents duplicate, opens new blank form
+ok 17 - public: acknowledged API save displays success, prevents duplicate, opens new blank form
+  ---
+  duration_ms: 0.940368
+  type: 'test'
+  ...
+# Subtest: admin: save to master before success, existing handoff and automatic prescription route
+ok 18 - admin: save to master before success, existing handoff and automatic prescription route
+  ---
+  duration_ms: 1.825403
+  type: 'test'
+  ...
+# Subtest: admin: storage error preserves form, no success or handoff
+ok 19 - admin: storage error preserves form, no success or handoff
+  ---
+  duration_ms: 0.851213
+  type: 'test'
+  ...
+# Subtest: admin: edit uses old patient and edit handoff, not new submit
+ok 20 - admin: edit uses old patient and edit handoff, not new submit
+  ---
+  duration_ms: 0.697192
+  type: 'test'
+  ...
+# Subtest: public intake and login are accessible; other routes deny by default
+ok 21 - public intake and login are accessible; other routes deny by default
+  ---
+  duration_ms: 21.061028
+  type: 'test'
+  ...
+# Subtest: authenticated owner password or MFA accepted, other account denied, failed auth denied
+ok 22 - authenticated owner password or MFA accepted, other account denied, failed auth denied
+  ---
+  duration_ms: 2.208791
+  type: 'test'
+  ...
+# Subtest: cases API direct call requires admin, cross-origin submit rejected
+ok 23 - cases API direct call requires admin, cross-origin submit rejected
+  ---
+  duration_ms: 0.735139
+  type: 'test'
+  ...
+# Subtest: public submission requires consent and actual symptom; strips arbitrary keys
+ok 24 - public submission requires consent and actual symptom; strips arbitrary keys
+  ---
+  duration_ms: 0.62334
+  type: 'test'
+  ...
+# Subtest: public submit sends only validated payload to rate-limited server RPC
+ok 25 - public submit sends only validated payload to rate-limited server RPC
+  ---
+  duration_ms: 1.47271
+  type: 'test'
+  ...
+# Subtest: password login issues secure owner cookie, rejects non-owner
+ok 26 - password login issues secure owner cookie, rejects non-owner
+  ---
+  duration_ms: 1.809007
+  type: 'test'
+  ...
+# Subtest: password owner can read cases, invalid AAL denied
+ok 27 - password owner can read cases, invalid AAL denied
+  ---
+  duration_ms: 0.984804
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 161.120225

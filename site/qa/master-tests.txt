@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: ten book corpus and reference coverage
+ok 1 - ten book corpus and reference coverage
+  ---
+  duration_ms: 4.470007
+  type: 'test'
+  ...
+# Subtest: Bengali lexical alias and source references
+ok 2 - Bengali lexical alias and source references
+  ---
+  duration_ms: 13.119886
+  type: 'test'
+  ...
+# Subtest: negative or uncertain statements not searched
+ok 3 - negative or uncertain statements not searched
+  ---
+  duration_ms: 1.051455
+  type: 'test'
+  ...
+# Subtest: personal identifiers excluded
+ok 4 - personal identifiers excluded
+  ---
+  duration_ms: 0.188915
+  type: 'test'
+  ...
+# Subtest: unknown word no fabricated matches
+ok 5 - unknown word no fabricated matches
+  ---
+  duration_ms: 0.344149
+  type: 'test'
+  ...
+# Subtest: new library pages included on next analysis
+ok 6 - new library pages included on next analysis
+  ---
+  duration_ms: 2287.501848
+  type: 'test'
+  ...
+# Subtest: rejected page excluded
+ok 7 - rejected page excluded
+  ---
+  duration_ms: 0.643851
+  type: 'test'
+  ...
+# Subtest: one Analyze control and no old Gemini button or auto-transfer UI
+ok 8 - one Analyze control and no old Gemini button or auto-transfer UI
+  ---
+  duration_ms: 4.14686
+  type: 'test'
+  ...
+# Subtest: bundled static cache files present
+ok 9 - bundled static cache files present
+  ---
+  duration_ms: 1.322924
+  type: 'test'
+  ...
+# Subtest: no prescription action in new report renderer
+ok 10 - no prescription action in new report renderer
+  ---
+  duration_ms: 0.567145
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5205.901482

@@ -1,0 +1,95 @@
+/* Rogilipi V4.1 hybrid AI / doctor reviewed repertory worksheet */
+.hybrid-panel{border:1px solid #b8d9c8;border-radius:14px;padding:15px;background:#f7fcf9;margin:10px 0 16px;color:#164632}
+.hybrid-panel h3{font-size:18px;color:#07583c;margin:0 0 8px}.hybrid-panel p{font-size:13px;line-height:1.65;margin:5px 0 10px}
+.hybrid-pill{display:inline-block;font-size:11px;color:#155d44;border:1px solid #93c8aa;border-radius:20px;padding:3px 9px;background:white;margin:0 5px 7px 0}
+.hybrid-q{margin:12px 0;padding:13px;background:#fff;border:1px solid #d1e4d7;border-radius:12px}
+.hybrid-q strong{display:block;font-size:14px;line-height:1.6;color:#204d35}
+.hybrid-q small{display:block;color:#688576;font-size:11px;margin:4px 0 9px}
+.hybrid-q textarea{width:100%;border:1px solid #b4d0bf;border-radius:9px;padding:11px;font:inherit;min-height:70px;resize:vertical;color:#194b35}
+.hybrid-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hybrid-btn-row button,.hybrid-add button{padding:10px 12px;background:#126443;color:#fff;border:0;border-radius:9px;cursor:pointer;font-weight:700;font-size:12px}
+.hybrid-btn-row .secondary{background:#fff;color:#176445;border:1px solid #93c5a4}
+.hybrid-consent{display:flex;align-items:start;gap:8px;font-size:12px;line-height:1.6;margin:12px 0}.hybrid-consent input{margin-top:4px}
+.hybrid-error{background:#fff2df;border:1px solid #e9ca91;border-radius:8px;color:#75460e;padding:10px;font-size:12px;margin:12px 0}
+.hybrid-urgent{border-left:4px solid #ae4d33;background:#fff0e9;color:#803320;padding:11px 13px;font-size:13px;line-height:1.7;border-radius:7px;margin:10px 0}
+.hybrid-rubric{background:#fff;padding:11px;border:1px solid #d2e5d8;border-radius:10px;margin:8px 0}
+.hybrid-rubric label{display:flex;gap:9px;align-items:start;line-height:1.55;font-size:13px}.hybrid-rubric input{margin-top:4px}.hybrid-rubric small{display:block;color:#6b8174;padding-left:24px;font-size:11px}
+.hybrid-add{display:grid;gap:7px;margin:15px 0}.hybrid-add input,.hybrid-add textarea{width:100%;border:1px solid #b4d0bf;border-radius:9px;padding:10px;font:inherit}
+.hybrid-note{border:1px solid #b7ceb9;padding:10px;border-radius:10px;background:#eef8f1;font-size:12px;line-height:1.7}
+.hybrid-panel [disabled]{cursor:not-allowed;opacity:.6}
+@media(max-width:650px){.hybrid-panel{padding:11px}.hybrid-q{padding:10px}.wizard-progress{overflow-x:auto;justify-content:flex-start}.wizard-marker{flex:0 0 73px;min-width:73px}}
+@media print{.hybrid-btn-row,.hybrid-consent,.hybrid-add{display:none!important}}
+
+/* V5 one-question conversational clinical intake */
+.conversation-launch{margin:13px 0;padding:14px;border:1px solid #a1d4bd;border-radius:15px;background:#effaf4}
+.conversation-launch label{display:block;font-weight:800;font-size:15px;color:#11583c;margin-bottom:7px}
+.conversation-launch>div{display:flex;gap:9px;flex-wrap:wrap}.conversation-launch input{flex:1;min-width:210px;padding:12px;border:1px solid #9abdab;border-radius:10px;font:inherit}
+.conversation-launch button,.chat-login button{border:0;border-radius:10px;background:#126443;color:white;padding:12px 15px;font-weight:700;cursor:pointer}
+.conversation-launch small{display:block;font-size:12px;line-height:1.6;margin-top:8px;color:#345b46}
+.conversation-card{border:1px solid #a4ccb6;border-radius:17px;background:#fff;overflow:hidden;margin:12px 0 20px;color:#173e2e}
+.conversation-heading{display:flex;align-items:center;justify-content:space-between;background:#edf8f1;padding:15px;gap:8px}
+.conversation-heading h3{margin:0;color:#10573b}.conversation-heading small{font-size:12px;color:#507967}
+.conversation-thread{background:#f9fcfa;padding:13px;max-height:385px;overflow-y:auto;display:flex;flex-direction:column;gap:11px}
+.chat-bubble{max-width:88%;border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.chat-bubble small{display:block;opacity:.8;font-size:11px;margin-bottom:4px}
+.chat-ai{background:#e6f2ea;border:1px solid #c8e2ce;align-self:flex-start}
+.chat-user{background:#d7eafa;border:1px solid #b9d7f0;align-self:flex-end}
+.chat-compose{padding:13px}.chat-compose label{display:block;font-size:13px;font-weight:700;margin:8px 0}
+.chat-compose textarea,.hybrid-panel #chatChiefInWizard{border:1px solid #a8ccb8;border-radius:10px;padding:11px;min-height:70px;width:100%;font:inherit;resize:vertical}
+.chat-quick{display:flex;flex-wrap:wrap;gap:7px;padding:3px 0 7px}.chat-quick-btn{border:1px solid #9ccbb1;color:#105b3c;background:#fff;border-radius:20px;padding:8px 11px;font-size:13px;cursor:pointer}
+.chat-quick-btn:hover{background:#ddf5e7}.conversation-settings{padding:14px;border-top:1px solid #c8e4d5;background:#f6fbf8}
+.conversation-settings h4{margin:0 0 6px;color:#195d41}.conversation-settings p{font-size:12px;line-height:1.7;margin:8px 0}
+.chat-login{display:flex;flex-wrap:wrap;gap:7px}.chat-login input{min-width:180px;flex:1;border:1px solid #afd3ba;padding:10px;border-radius:9px;font:inherit}
+.chat-logged{color:#075c3b;font-weight:700}.chat-logout{background:transparent;color:#9c3c1d;border:1px solid #cc9f8f;border-radius:8px;padding:7px 10px;cursor:pointer}
+.chat-loading{padding:10px 13px;color:#28634c}.conversation-old>summary{cursor:pointer;color:#255d45;padding:11px;border:1px solid #c5e1d0;border-radius:10px}
+.conversation-card>.hybrid-note,.conversation-card>.hybrid-urgent,.conversation-card>.hybrid-error{margin:11px}
+@media(max-width:600px){.conversation-heading{padding:10px}.conversation-thread{max-height:45vh}.conversation-launch button{width:100%}.chat-bubble{max-width:95%}}
+@media print{.conversation-settings,.chat-compose,.chat-quick,.conversation-launch{display:none!important}}
+/* V5.1 selectable quick replies + dedicated Other field; touch friendly. */
+.chat-answer-help{font-size:12px;line-height:1.65;color:#426c57;margin:4px 0 9px}
+.chat-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:9px;margin:8px 0 13px}
+.chat-quick-btn{border-radius:12px;text-align:left;line-height:1.45;min-height:46px;white-space:normal}
+.chat-quick-btn.is-selected{background:#136548;color:#fff;border-color:#136548;box-shadow:0 0 0 2px #c0e8d2}
+.chat-quick-btn:focus-visible{outline:3px solid #2d7fbd;outline-offset:2px}
+.chat-missing{background:#fffaf0;border-top:1px solid #efd4aa;padding:12px;color:#704522}
+.chat-missing summary{font-size:13px;font-weight:700;cursor:pointer}.chat-missing li{font-size:12px;line-height:1.7;margin:7px 0}
+.chat-compose textarea:focus{outline:2px solid #257858}
+@media(max-width:600px){.chat-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-quick-btn{font-size:12px;padding:9px}}
+
+/* V6: patient-friendly selections, persistent safety and transparent doctor answers */
+.v6-alert{border:2px solid #a32121;border-radius:12px;background:#fff0ef;color:#781c1c;padding:14px;margin:14px 0;line-height:1.6}
+.v6-alert p{margin:6px 0}.v6-doctor-panel,.v6-modules{margin:14px 0;border:1px solid #bfcec7;border-radius:14px;padding:12px;background:#f8faf9;color:#173b32}
+.v6-doctor-panel>summary,.v6-modules>summary{font-size:15px;font-weight:700;cursor:pointer;line-height:1.55}
+.v6-report-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.v6-report-tabs button{flex:1 1 110px!important;font-size:13px!important;padding:9px 5px!important}
+.v6-tab-selected{background:#176e57!important;color:white!important}.v6-report-body{max-height:440px;overflow:auto;background:white;padding:12px;border-radius:12px;line-height:1.6}
+.v6-report-body section{margin:12px 0;border-bottom:1px solid #ddd;padding-bottom:9px}.v6-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid #ecf0ec;font-size:13px}
+.v6-row span{color:#4c6059}.v6-row strong{font-weight:600;word-break:break-word}.v6-group{margin:7px 0;padding:9px;border-radius:10px;background:#fafdfb;border:1px solid #d8e2da}.v6-group summary{cursor:pointer;font-weight:700}
+.v6-qa{padding:11px 0;border-bottom:1px solid #ddd;font-size:13px;overflow-wrap:anywhere}.v6-qa small{color:#66766f}.v6-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px}.v6-module{font-size:13px;line-height:1.5;padding:9px;background:white;border-radius:8px;border:1px solid #e1e7e3}
+@media(max-width:520px){.v6-row{grid-template-columns:1fr;gap:1px}.v6-module-grid{grid-template-columns:1fr}.v6-report-body{max-height:390px}}
+
+/* V6.1: patient-confirmed symptom extraction and traceable clinical report */
+.v61-confirm{margin:12px;border:1px solid #93c7aa;border-radius:14px;padding:13px;background:#f0faf5;color:#164630;line-height:1.6}
+.v61-confirm>p{font-size:13px;margin:5px 0 12px}
+.v61-suggest-list{display:grid;gap:8px;margin-bottom:12px}
+.v61-suggest{padding:10px;border:1px solid #d0e3d8;border-radius:10px;background:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.v61-suggest small{display:block;margin-top:3px;color:#5b7364}
+.v61-suggest>div:last-child{display:flex;gap:5px;flex-shrink:0}
+.v61-suggest button,.v61-confirm>button{border-radius:8px;border:1px solid #9fc8af;padding:8px 10px;min-height:40px;cursor:pointer}
+.v61-confirm>button{background:#155f43;color:white;border-color:#155f43;width:100%;font-weight:bold}
+.v61-suggest button.secondary{background:#fff;color:#255e42}
+.v61-confirmed-row,.v61-pending{padding:9px 0;border-bottom:1px solid #e0e6e1;font-size:13px}
+.v61-confirmed-row small{display:block;color:#536c60}
+.v61-pending b{color:#91551d}
+.v61-source-link{background:none!important;border:0!important;color:#175f86!important;text-decoration:underline;cursor:pointer;text-align:left;font-size:12px!important;padding:1px 0!important;grid-column:2}
+@media(max-width:600px){.v61-suggest{flex-direction:column;align-items:stretch}.v61-suggest>div:last-child{width:100%}.v61-suggest button{flex:1}.v61-source-link{grid-column:1}}
+@media print{.v61-confirm{display:none!important}.v61-source-link{display:none!important}}
+/* Rogilipi V6.2: full clinician review draft, mobile-friendly, original answers immutable. */
+.v62-review-row{border:1px solid #cbd5d1;border-radius:13px;padding:13px;margin:10px 0;background:#fff;color:#153a33;display:grid;gap:10px;overflow-wrap:anywhere}
+.v62-review-row p{margin:4px 0;line-height:1.5;font-size:14px}
+.v62-review-row small{color:#53766d;font-size:11px}
+.v62-review-actions{display:flex;flex-wrap:wrap;gap:7px}
+.v62-review-actions button{font-size:12px;min-height:36px;padding:7px 10px;border-radius:9px}
+.v62-review-row label{font-size:12px;font-weight:700;display:grid;gap:4px}
+.v62-review-row textarea{box-sizing:border-box;width:100%;min-height:65px;max-width:100%;padding:9px;border:1px solid #bccbc7;border-radius:9px;background:#fff;color:#142f29;font:14px/1.6 inherit;resize:vertical}
+.v62-review-row textarea:focus{outline:2px solid #057969;outline-offset:2px}
+.v6-row strong small{font-size:10px;font-weight:400;color:#53766d}
+@media(max-width:600px){.v62-review-row{padding:10px}.v62-review-actions{display:grid;grid-template-columns:1fr 1fr}.v62-review-actions button:last-child{grid-column:span 2}.v62-review-row textarea{font-size:16px}}

@@ -1,0 +1,1 @@
+Browser E2E attempt: BLOCKED at first navigation to localhost by Chromium policy (net::ERR_BLOCKED_BY_ADMINISTRATOR). No E2E assertions ran. Node tests passed; no Netlify deployment or actual-device test was performed.

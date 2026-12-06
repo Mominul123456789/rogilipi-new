@@ -1,0 +1,521 @@
+TAP version 13
+# Subtest: full catalogue scope and original heading inventory are available
+ok 1 - full catalogue scope and original heading inventory are available
+  ---
+  duration_ms: 11.656981
+  type: 'test'
+  ...
+# Subtest: literal references use complete words and preserve independent features
+ok 2 - literal references use complete words and preserve independent features
+  ---
+  duration_ms: 1.285368
+  type: 'test'
+  ...
+# Subtest: heading contexts are not labeled as literal remedy assertions
+ok 3 - heading contexts are not labeled as literal remedy assertions
+  ---
+  duration_ms: 212.666586
+  type: 'test'
+  ...
+# Subtest: all ten source IDs and imported text can reach catalogue observer without old page map
+ok 4 - all ten source IDs and imported text can reach catalogue observer without old page map
+  ---
+  duration_ms: 3.314516
+  type: 'test'
+  ...
+# Subtest: single consolidated section replaces old isolated heading and chapter report
+ok 5 - single consolidated section replaces old isolated heading and chapter report
+  ---
+  duration_ms: 0.209345
+  type: 'test'
+  ...
+# Subtest: reviewed imported source label not in base catalogue stays visible with provenance
+ok 6 - reviewed imported source label not in base catalogue stays visible with provenance
+  ---
+  duration_ms: 0.17899
+  type: 'test'
+  ...
+# Subtest: requires same complaint and correct direction in the same sentence
+ok 7 - requires same complaint and correct direction in the same sentence
+  ---
+  duration_ms: 6.472887
+  type: 'test'
+  ...
+# Subtest: unmapped complaint does not generate a generic modifier match
+ok 8 - unmapped complaint does not generate a generic modifier match
+  ---
+  duration_ms: 1.038776
+  type: 'test'
+  ...
+# Subtest: same text associated with different complaints is not silently merged
+ok 9 - same text associated with different complaints is not silently merged
+  ---
+  duration_ms: 0.294013
+  type: 'test'
+  ...
+# Subtest: all 658 Boericke headings link to nonempty original spans
+ok 10 - all 658 Boericke headings link to nonempty original spans
+  ---
+  duration_ms: 3.160574
+  type: 'test'
+  ...
+# Subtest: same-page boundaries do not cross into next detected heading
+ok 11 - same-page boundaries do not cross into next detected heading
+  ---
+  duration_ms: 0.602077
+  type: 'test'
+  ...
+# Subtest: generic documentary search reaches sections beyond previous chapter page map
+ok 12 - generic documentary search reaches sections beyond previous chapter page map
+  ---
+  duration_ms: 197.720047
+  type: 'test'
+  ...
+# Subtest: feature lookup returns independent alphabetical heading contexts, not a ranked remedy score
+ok 13 - feature lookup returns independent alphabetical heading contexts, not a ranked remedy score
+  ---
+  duration_ms: 215.974136
+  type: 'test'
+  ...
+# Subtest: Location: পেটের ডান নিচে
+ok 14 - Location: পেটের ডান নিচে
+  ---
+  duration_ms: 5.454121
+  type: 'test'
+  ...
+# Subtest: Location: পেটের বাম উপরে
+ok 15 - Location: পেটের বাম উপরে
+  ---
+  duration_ms: 2.385776
+  type: 'test'
+  ...
+# Subtest: Location: বাম হাঁটুর ভেতরের দিকে
+ok 16 - Location: বাম হাঁটুর ভেতরের দিকে
+  ---
+  duration_ms: 1.573542
+  type: 'test'
+  ...
+# Subtest: Location: চোখের পেছনে
+ok 17 - Location: চোখের পেছনে
+  ---
+  duration_ms: 1.456907
+  type: 'test'
+  ...
+# Subtest: Location: মেরুদণ্ড
+ok 18 - Location: মেরুদণ্ড
+  ---
+  duration_ms: 2.021066
+  type: 'test'
+  ...
+# Subtest: Location: হাতের তালু
+ok 19 - Location: হাতের তালু
+  ---
+  duration_ms: 1.482295
+  type: 'test'
+  ...
+# Subtest: Location: পায়ের তলা
+ok 20 - Location: পায়ের তলা
+  ---
+  duration_ms: 2.210613
+  type: 'test'
+  ...
+# Subtest: Sensation: মোচড়ানো
+ok 21 - Sensation: মোচড়ানো
+  ---
+  duration_ms: 3.080894
+  type: 'test'
+  ...
+# Subtest: Sensation: ছিঁড়ে যাওয়ার মতো
+ok 22 - Sensation: ছিঁড়ে যাওয়ার মতো
+  ---
+  duration_ms: 3.007804
+  type: 'test'
+  ...
+# Subtest: Sensation: বিদ্যুৎ শকের মতো
+ok 23 - Sensation: বিদ্যুৎ শকের মতো
+  ---
+  duration_ms: 1.730048
+  type: 'test'
+  ...
+# Subtest: Sensation: পিষে ফেলার মতো
+ok 24 - Sensation: পিষে ফেলার মতো
+  ---
+  duration_ms: 1.192707
+  type: 'test'
+  ...
+# Subtest: Sensation: ছুরিকাঘাতের মতো
+ok 25 - Sensation: ছুরিকাঘাতের মতো
+  ---
+  duration_ms: 1.654023
+  type: 'test'
+  ...
+# Subtest: Sensation: ফেটে যাওয়ার মতো
+ok 26 - Sensation: ফেটে যাওয়ার মতো
+  ---
+  duration_ms: 1.025235
+  type: 'test'
+  ...
+# Subtest: Sensation: চাপের মতো ব্যথা
+ok 27 - Sensation: চাপের মতো ব্যথা
+  ---
+  duration_ms: 1.20102
+  type: 'test'
+  ...
+# Subtest: separate side and location merged without double-counting
+ok 28 - separate side and location merged without double-counting
+  ---
+  duration_ms: 2.224012
+  type: 'test'
+  ...
+# Subtest: composite medial knee and side must coexist
+ok 29 - composite medial knee and side must coexist
+  ---
+  duration_ms: 1.620303
+  type: 'test'
+  ...
+# Subtest: contradictory side in same form remains unresolved
+ok 30 - contradictory side in same form remains unresolved
+  ---
+  duration_ms: 1.104265
+  type: 'test'
+  ...
+# Subtest: uncertain pressure is not made into sensation
+ok 31 - uncertain pressure is not made into sensation
+  ---
+  duration_ms: 1.064184
+  type: 'test'
+  ...
+# Subtest: extension keeps direction and origin
+ok 32 - extension keeps direction and origin
+  ---
+  duration_ms: 1.642105
+  type: 'test'
+  ...
+# Subtest: walking modality respects direction and complaint
+ok 33 - walking modality respects direction and complaint
+  ---
+  duration_ms: 2.305736
+  type: 'test'
+  ...
+# Subtest: unfamiliar location retains literal text, does not invent translation
+ok 34 - unfamiliar location retains literal text, does not invent translation
+  ---
+  duration_ms: 3.030869
+  type: 'test'
+  ...
+# Subtest: multiple conditions retain their own symptom features
+ok 35 - multiple conditions retain their own symptom features
+  ---
+  duration_ms: 2.00303
+  type: 'test'
+  ...
+# Subtest: Boericke heading inventory has all 658 literal source labels
+ok 36 - Boericke heading inventory has all 658 literal source labels
+  ---
+  duration_ms: 5.47283
+  type: 'test'
+  ...
+# Subtest: source catalog references original master book IDs, page bounds and separate index type
+ok 37 - source catalog references original master book IDs, page bounds and separate index type
+  ---
+  duration_ms: 4.944534
+  type: 'test'
+  ...
+# Subtest: same-page multiple headings remain separate
+ok 38 - same-page multiple headings remain separate
+  ---
+  duration_ms: 0.300764
+  type: 'test'
+  ...
+# Subtest: catalog is in existing protected Book Library and not public intake
+ok 39 - catalog is in existing protected Book Library and not public intake
+  ---
+  duration_ms: 0.976903
+  type: 'test'
+  ...
+# Subtest: regional free text separates explicitly expressed worsening and relief
+ok 40 - regional free text separates explicitly expressed worsening and relief
+  ---
+  duration_ms: 7.826348
+  type: 'test'
+  ...
+# Subtest: regional lying posture maps without inferring disease
+ok 41 - regional lying posture maps without inferring disease
+  ---
+  duration_ms: 3.76183
+  type: 'test'
+  ...
+# Subtest: regional sensation is separate from modality
+ok 42 - regional sensation is separate from modality
+  ---
+  duration_ms: 1.868596
+  type: 'test'
+  ...
+# Subtest: unrecognized negative free text is unresolved
+ok 43 - unrecognized negative free text is unresolved
+  ---
+  duration_ms: 1.791039
+  type: 'test'
+  ...
+# Subtest: explicit absence retains mapped meaning
+ok 44 - explicit absence retains mapped meaning
+  ---
+  duration_ms: 2.630976
+  type: 'test'
+  ...
+# Subtest: thirst opposite is documentary contrast not missing information
+ok 45 - thirst opposite is documentary contrast not missing information
+  ---
+  duration_ms: 1.979574
+  type: 'test'
+  ...
+# Subtest: opposite general appetite expressions
+ok 46 - opposite general appetite expressions
+  ---
+  duration_ms: 1.417036
+  type: 'test'
+  ...
+# Subtest: opposite source candidate is retrieved even if query literal is absent
+ok 47 - opposite source candidate is retrieved even if query literal is absent
+  ---
+  duration_ms: 2.910548
+  type: 'test'
+  ...
+# Subtest: other explicit name in chapter clause prevents chapter attribution
+ok 48 - other explicit name in chapter clause prevents chapter attribution
+  ---
+  duration_ms: 2.200477
+  type: 'test'
+  ...
+# Subtest: all books included in audited corpus and name mentions trace to passage
+ok 49 - all books included in audited corpus and name mentions trace to passage
+  ---
+  duration_ms: 461.945518
+  type: 'test'
+  ...
+# Subtest: actual form field thirst বেশি — Increased
+ok 50 - actual form field thirst বেশি — Increased
+  ---
+  duration_ms: 6.423583
+  type: 'test'
+  ...
+# Subtest: actual form field thirst বারবার অল্প অল্প পানি খাই
+ok 51 - actual form field thirst বারবার অল্প অল্প পানি খাই
+  ---
+  duration_ms: 3.070478
+  type: 'test'
+  ...
+# Subtest: actual form field appetite কম
+ok 52 - actual form field appetite কম
+  ---
+  duration_ms: 1.5854
+  type: 'test'
+  ...
+# Subtest: actual form field sleep রাতে বারবার ভাঙে
+ok 53 - actual form field sleep রাতে বারবার ভাঙে
+  ---
+  duration_ms: 1.838281
+  type: 'test'
+  ...
+# Subtest: actual form field sweat বেশি হয়
+ok 54 - actual form field sweat বেশি হয়
+  ---
+  duration_ms: 2.066084
+  type: 'test'
+  ...
+# Subtest: actual form field thermal ঠান্ডায় অস্বস্তি
+ok 55 - actual form field thermal ঠান্ডায় অস্বস্তি
+  ---
+  duration_ms: 1.595775
+  type: 'test'
+  ...
+# Subtest: actual form field genSkinQuality শুষ্ক
+ok 56 - actual form field genSkinQuality শুষ্ক
+  ---
+  duration_ms: 2.152514
+  type: 'test'
+  ...
+# Subtest: actual form field genDreamType পড়ে যাওয়া
+ok 57 - actual form field genDreamType পড়ে যাওয়া
+  ---
+  duration_ms: 1.851261
+  type: 'test'
+  ...
+# Subtest: actual form field mental ব্যর্থতার ভয়
+ok 58 - actual form field mental ব্যর্থতার ভয়
+  ---
+  duration_ms: 2.564556
+  type: 'test'
+  ...
+# Subtest: actual form field stoolNature শক্ত — Hard
+ok 59 - actual form field stoolNature শক্ত — Hard
+  ---
+  duration_ms: 2.283262
+  type: 'test'
+  ...
+# Subtest: food desire and aversion remain distinct
+ok 60 - food desire and aversion remain distinct
+  ---
+  duration_ms: 3.022867
+  type: 'test'
+  ...
+# Subtest: normal answer does not create a positive finding
+ok 61 - normal answer does not create a positive finding
+  ---
+  duration_ms: 1.596337
+  type: 'test'
+  ...
+# Subtest: historical conditions not treated as current symptom
+ok 62 - historical conditions not treated as current symptom
+  ---
+  duration_ms: 2.188469
+  type: 'test'
+  ...
+# Subtest: actual raw key preserves location despite generic label
+ok 63 - actual raw key preserves location despite generic label
+  ---
+  duration_ms: 2.277864
+  type: 'test'
+  ...
+# Subtest: known contextual free text separates modalities
+ok 64 - known contextual free text separates modalities
+  ---
+  duration_ms: 4.687486
+  type: 'test'
+  ...
+# Subtest: free text with new modality supported
+ok 65 - free text with new modality supported
+  ---
+  duration_ms: 2.511335
+  type: 'test'
+  ...
+# Subtest: unknown detail remains literal not guessed
+ok 66 - unknown detail remains literal not guessed
+  ---
+  duration_ms: 1.76458
+  type: 'test'
+  ...
+# Subtest: same label but different complaint id not merged
+ok 67 - same label but different complaint id not merged
+  ---
+  duration_ms: 1.3208
+  type: 'test'
+  ...
+# Subtest: clinical display preserves raw keys and legacy AI records safely
+ok 68 - clinical display preserves raw keys and legacy AI records safely
+  ---
+  duration_ms: 2.862615
+  type: 'test'
+  ...
+# Subtest: audit uncertainty visible at source page level
+ok 69 - audit uncertainty visible at source page level
+  ---
+  duration_ms: 2.465016
+  type: 'test'
+  ...
+# Subtest: public intake and login are accessible; other routes deny by default
+ok 70 - public intake and login are accessible; other routes deny by default
+  ---
+  duration_ms: 25.313136
+  type: 'test'
+  ...
+# Subtest: authenticated owner AAL2 required, other account denied, failed auth denied
+ok 71 - authenticated owner AAL2 required, other account denied, failed auth denied
+  ---
+  duration_ms: 3.044139
+  type: 'test'
+  ...
+# Subtest: cases API direct call requires admin, cross-origin submit rejected
+ok 72 - cases API direct call requires admin, cross-origin submit rejected
+  ---
+  duration_ms: 0.98799
+  type: 'test'
+  ...
+# Subtest: public submission requires consent and actual symptom; strips arbitrary keys
+ok 73 - public submission requires consent and actual symptom; strips arbitrary keys
+  ---
+  duration_ms: 0.804482
+  type: 'test'
+  ...
+# Subtest: public submit sends only validated payload to rate-limited server RPC
+ok 74 - public submit sends only validated payload to rate-limited server RPC
+  ---
+  duration_ms: 1.73148
+  type: 'test'
+  ...
+# {"elapsedMs":1991,"clauses":302623,"books":10,"attributedPages":1334,"evidenceCount":112,"coverageByBook":{"B01":16429,"B02":56673,"B03":9927,"B04":59623,"B05":36616,"B06":16103,"B07":9467,"B08":441,"B09":96899,"B10":445}}
+# Subtest: same complaint modifiers, explicit direction and opposite
+ok 75 - same complaint modifiers, explicit direction and opposite
+  ---
+  duration_ms: 16.954738
+  type: 'test'
+  ...
+# Subtest: unattributed book text searchable without assigning medicine
+ok 76 - unattributed book text searchable without assigning medicine
+  ---
+  duration_ms: 3.584192
+  type: 'test'
+  ...
+# Subtest: unknown condition supports literal search without fixed catalog
+ok 77 - unknown condition supports literal search without fixed catalog
+  ---
+  duration_ms: 2.458661
+  type: 'test'
+  ...
+# Subtest: bangla aliases and group identity, duplicate within context removed
+ok 78 - bangla aliases and group identity, duplicate within context removed
+  ---
+  duration_ms: 2.277162
+  type: 'test'
+  ...
+# Subtest: bare pressure and unknown responses not assumed
+ok 79 - bare pressure and unknown responses not assumed
+  ---
+  duration_ms: 1.957901
+  type: 'test'
+  ...
+# Subtest: negation not positive
+ok 80 - negation not positive
+  ---
+  duration_ms: 1.951482
+  type: 'test'
+  ...
+# Subtest: general answers tied to field label
+ok 81 - general answers tied to field label
+  ---
+  duration_ms: 1.651389
+  type: 'test'
+  ...
+# Subtest: imported plain text added and rejected ignored
+ok 82 - imported plain text added and rejected ignored
+  ---
+  duration_ms: 2.420639
+  type: 'test'
+  ...
+# Subtest: accepted imported relation must have matching source version and quote
+ok 83 - accepted imported relation must have matching source version and quote
+  ---
+  duration_ms: 2.794963
+  type: 'test'
+  ...
+# Subtest: actual corpus all available books searched and source quotes traceable
+ok 84 - actual corpus all available books searched and source quotes traceable
+  ---
+  duration_ms: 2200.201665
+  type: 'test'
+  ...
+# Subtest: separate comma-delimited complaints cannot lend modifiers
+ok 85 - separate comma-delimited complaints cannot lend modifiers
+  ---
+  duration_ms: 1.509846
+  type: 'test'
+  ...
+1..85
+# tests 85
+# suites 0
+# pass 85
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2979.457324

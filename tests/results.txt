@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: Analyze starts closed, runs once, reopens cached report, delete clears only analysis
+ok 1 - Analyze starts closed, runs once, reopens cached report, delete clears only analysis
+  ---
+  duration_ms: 3.413395
+  type: 'test'
+  ...
+# Subtest: delete while running prevents delayed result from returning
+ok 2 - delete while running prevents delayed result from returning
+  ---
+  duration_ms: 2.002819
+  type: 'test'
+  ...
+# Subtest: changed case never displays old result
+ok 3 - changed case never displays old result
+  ---
+  duration_ms: 1.50607
+  type: 'test'
+  ...
+# Subtest: custom names are escaped and have stable restoration ID, not appended to catalog
+ok 4 - custom names are escaped and have stable restoration ID, not appended to catalog
+  ---
+  duration_ms: 2.037521
+  type: 'test'
+  ...
+# Subtest: only five intake sections and no obsolete panels in rendered templates
+ok 5 - only five intake sections and no obsolete panels in rendered templates
+  ---
+  duration_ms: 2.698788
+  type: 'test'
+  ...
+# Subtest: same corpus retained and only comparison render
+ok 6 - same corpus retained and only comparison render
+  ---
+  duration_ms: 0.453643
+  type: 'test'
+  ...
+# Subtest: matrix distinguishes unmatched and unmapped, unique facts and sources
+ok 7 - matrix distinguishes unmatched and unmapped, unique facts and sources
+  ---
+  duration_ms: 14.136246
+  type: 'test'
+  ...
+# Subtest: absence not converted to presence; full phrase not broad token
+ok 8 - absence not converted to presence; full phrase not broad token
+  ---
+  duration_ms: 0.796791
+  type: 'test'
+  ...
+# Subtest: compound modifier not silently reduced to thirst
+ok 9 - compound modifier not silently reduced to thirst
+  ---
+  duration_ms: 0.606674
+  type: 'test'
+  ...
+# Subtest: new accepted book relation included; rejected or invented quote excluded
+ok 10 - new accepted book relation included; rejected or invented quote excluded
+  ---
+  duration_ms: 10.029167
+  type: 'test'
+  ...
+# Subtest: actual corpus passage citations and coverage
+ok 11 - actual corpus passage citations and coverage
+  ---
+  duration_ms: 907.375687
+  type: 'test'
+  ...
+# Subtest: requires same complaint and correct direction in the same sentence
+ok 12 - requires same complaint and correct direction in the same sentence
+  ---
+  duration_ms: 5.444476
+  type: 'test'
+  ...
+# Subtest: unmapped complaint does not generate a generic modifier match
+ok 13 - unmapped complaint does not generate a generic modifier match
+  ---
+  duration_ms: 0.811173
+  type: 'test'
+  ...
+# Subtest: same text associated with different complaints is not silently merged
+ok 14 - same text associated with different complaints is not silently merged
+  ---
+  duration_ms: 0.337038
+  type: 'test'
+  ...
+# Subtest: public intake and login are accessible; other routes deny by default
+ok 15 - public intake and login are accessible; other routes deny by default
+  ---
+  duration_ms: 30.92425
+  type: 'test'
+  ...
+# Subtest: authenticated owner AAL2 required, other account denied, failed auth denied
+ok 16 - authenticated owner AAL2 required, other account denied, failed auth denied
+  ---
+  duration_ms: 3.675039
+  type: 'test'
+  ...
+# Subtest: cases API direct call requires admin, cross-origin submit rejected
+ok 17 - cases API direct call requires admin, cross-origin submit rejected
+  ---
+  duration_ms: 1.157975
+  type: 'test'
+  ...
+# Subtest: public submission requires consent and actual symptom; strips arbitrary keys
+ok 18 - public submission requires consent and actual symptom; strips arbitrary keys
+  ---
+  duration_ms: 1.096433
+  type: 'test'
+  ...
+# Subtest: public submit sends only validated payload to rate-limited server RPC
+ok 19 - public submit sends only validated payload to rate-limited server RPC
+  ---
+  duration_ms: 2.314509
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1000.301688

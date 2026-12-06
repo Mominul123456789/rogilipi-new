@@ -1,0 +1,1 @@
+PASS Chromium renderer-only test: mobile viewport, horizontal scroll, collapsed/expanded comparison, evidence and missing information. No live authentication, Worker, deployment, or clinical test.

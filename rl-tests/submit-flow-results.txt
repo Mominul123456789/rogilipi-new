@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: one original page for both roles; public response strips private scripts
+ok 1 - one original page for both roles; public response strips private scripts
+  ---
+  duration_ms: 36.331908
+  type: 'test'
+  ...
+# Subtest: legacy intake and anonymous home redirect to same original case
+ok 2 - legacy intake and anonymous home redirect to same original case
+  ---
+  duration_ms: 1.650376
+  type: 'test'
+  ...
+# Subtest: every shared script and stylesheet in original public page is allowlisted
+ok 3 - every shared script and stylesheet in original public page is allowlisted
+  ---
+  duration_ms: 6.346246
+  type: 'test'
+  ...
+# Subtest: anonymous cannot access admin routes, data, private scripts or old alternate intake
+ok 4 - anonymous cannot access admin routes, data, private scripts or old alternate intake
+  ---
+  duration_ms: 2.731879
+  type: 'test'
+  ...
+# Subtest: owner and only owner gets full admin page
+ok 5 - owner and only owner gets full admin page
+  ---
+  duration_ms: 6.759769
+  type: 'test'
+  ...
+# Subtest: full structured answers and multiple conditions survive; forged admin fields discarded
+ok 6 - full structured answers and multiple conditions survive; forged admin fields discarded
+  ---
+  duration_ms: 1.689714
+  type: 'test'
+  ...
+# Subtest: reject malformed input, invalid keys, invalid IDs and empty symptoms
+ok 7 - reject malformed input, invalid keys, invalid IDs and empty symptoms
+  ---
+  duration_ms: 0.356699
+  type: 'test'
+  ...
+# Subtest: consent and same-origin enforced; no anonymous reads
+ok 8 - consent and same-origin enforced; no anonymous reads
+  ---
+  duration_ms: 1.280388
+  type: 'test'
+  ...
+# Subtest: public submit sends structured case to existing rate-limited RPC
+ok 9 - public submit sends structured case to existing rate-limited RPC
+  ---
+  duration_ms: 1.816482
+  type: 'test'
+  ...
+# Subtest: legacy intake records are still accepted for compatibility
+ok 10 - legacy intake records are still accepted for compatibility
+  ---
+  duration_ms: 0.633479
+  type: 'test'
+  ...
+# Subtest: owner password login and case retrieval continue to work
+ok 11 - owner password login and case retrieval continue to work
+  ---
+  duration_ms: 1.877663
+  type: 'test'
+  ...
+# Subtest: online inbox imports original condition IDs and answers without flattening
+ok 12 - online inbox imports original condition IDs and answers without flattening
+  ---
+  duration_ms: 2.801192
+  type: 'test'
+  ...
+# Subtest: public: consent required; no save or false success
+ok 13 - public: consent required; no save or false success
+  ---
+  duration_ms: 6.238206
+  type: 'test'
+  ...
+# Subtest: public: failed API preserves form and permits retry
+ok 14 - public: failed API preserves form and permits retry
+  ---
+  duration_ms: 2.747432
+  type: 'test'
+  ...
+# Subtest: public: acknowledged API save displays success, prevents duplicate, opens new blank form
+ok 15 - public: acknowledged API save displays success, prevents duplicate, opens new blank form
+  ---
+  duration_ms: 2.272418
+  type: 'test'
+  ...
+# Subtest: admin: save to master before success, existing handoff and automatic prescription route
+ok 16 - admin: save to master before success, existing handoff and automatic prescription route
+  ---
+  duration_ms: 4.278251
+  type: 'test'
+  ...
+# Subtest: admin: storage error preserves form, no success or handoff
+ok 17 - admin: storage error preserves form, no success or handoff
+  ---
+  duration_ms: 1.911754
+  type: 'test'
+  ...
+# Subtest: admin: edit uses old patient and edit handoff, not new submit
+ok 18 - admin: edit uses old patient and edit handoff, not new submit
+  ---
+  duration_ms: 1.854308
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 172.371986
