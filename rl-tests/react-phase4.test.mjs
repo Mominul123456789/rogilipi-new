@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {countMeaningfulAnswers,toggleSelection,normalizeMedicineField,followUpPatch} from '../src/controllers/business.ts';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('typed answer count is equivalent to original nested answer rules',()=>{assert.equal(countMeaningfulAnswers('QA',[{a:['', 'x'],b:{a:''},c:' ',d:0},null,{a:false}]),4);assert.equal(countMeaningfulAnswers('',[{},null]),0);});
+test('typed rubric selection retains order, deduplicates, and removes',()=>{assert.deepEqual(toggleSelection(['a','b'],'a',true),['a','b']);assert.deepEqual(toggleSelection(['a','b'],'b',false),['a']);assert.deepEqual(toggleSelection(['a'],'c',true),['a','c']);});
+test('typed medicine normalization matches old dose digit rules',()=>{assert.equal(normalizeMedicineField('morning','১/২ ৩ ৪'),'1/2 3 ৪');assert.equal(normalizeMedicineField('name','১'),'১');});
+test('typed followup update preserves choice/custom rules',()=>{assert.deepEqual(followUpPatch('followUpChoice','Others'),{followUpMode:'custom',followUp:''});assert.deepEqual(followUpPatch('followUpChoice','7 days'),{followUpMode:'preset',followUp:'7 days'});assert.deepEqual(followUpPatch('followUp','QA'),{followUp:'QA',followUpMode:'custom'});assert.deepEqual(followUpPatch('advice','QA'),{advice:'QA'});});
+test('case direct JSX view is wired before legacy fallback',()=>{const s=read('src/controllers/case-controller.ts'),v=read('src/case-view.tsx');for(const method of ['shell','search','draftShell','drafts','mode'])assert.ok(s.includes('RogilipiCaseView.'+method));for(const component of ['WizardShell','SearchResults','DraftList','ModePicker'])assert.ok(v.includes('function '+component));});
+test('Rx shell and medication menu render direct JSX and preserve gate contract',()=>{const s=read('src/controllers/rx-controller.ts'),v=read('src/rx-shell.tsx');assert.match(s,/RogilipiRxView\.shell\(\)/);assert.match(s,/RogilipiRxView\.menu\(/);for(const id of ['react-nav','caseTab','rxTab','historyTab','pvPatientRow','rxReportUpload','profileDialog','caseImport','backupImport'])assert.ok(v.includes('id={"'+id+'"}'));assert.doesNotMatch(v,/dangerouslySetInnerHTML|FormTemplate/);});

@@ -1,0 +1,1 @@
+Strict standalone vault and fact helper typecheck PASS

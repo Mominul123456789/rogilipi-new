@@ -1,0 +1,9 @@
+Original files: 352
+Changed original files: 4
+Unchanged original files: 348
+Missing: 0
+Changed paths:
+site/service-worker.js
+site/welcome/boot.js
+site/welcome/index.html
+site/welcome/style.css

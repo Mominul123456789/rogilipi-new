@@ -1,0 +1,6 @@
+PASS case-view: default text/textarea, single and multiple selects, checkbox/file attributes, native input events, redraw, escaped text and blocked active markup
+PASS rx-view: default text/textarea, single and multiple selects, checkbox/file attributes, native input events, redraw, escaped text and blocked active markup
+PASS case React fixture: category, custom text escaping, accordion, native click delegation, success and reset
+PASS Rx React fixture: tabs, legacy editor boundary, analysis open/close, action delegation, medicine and advice preview, redraw cleanup
+PASS case direct JSX: consent role, search escaping, drafts/recycle actions, mode and nested root reset
+PASS Rx direct JSX: shell IDs and file attributes, medicine selection and escaping, preview and nested root reset

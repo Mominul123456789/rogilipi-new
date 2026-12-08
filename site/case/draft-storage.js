@@ -1,53 +1,75 @@
-/* Rogilipi V8 device storage: cases, recoverable trash, no remote upload.
-   IMPORTANT: IndexedDB on a shared/compromised device is not an encrypted clinical EHR. */
-(()=>{
- 'use strict';
- const DB_NAME='rogilipi-case-taking-device-drafts';
- let connection;
- function db(){
-  if(!('indexedDB' in window))return Promise.reject(new Error('IndexedDB unavailable'));
-  if(!connection)connection=new Promise((resolve,reject)=>{
-   const req=indexedDB.open(DB_NAME,2);
-   req.onupgradeneeded=()=>{
-    const database=req.result;
-    for(const store of ['cases','trash']){
-     if(!database.objectStoreNames.contains(store)){
-      const s=database.createObjectStore(store,{keyPath:'id'});s.createIndex('updatedAt','updatedAt');
-     }
+"use strict";
+/* Same DB, version, object stores and record format as V8. No network calls. */
+var RogilipiDraftStorage;
+(function (RogilipiDraftStorage) {
+    RogilipiDraftStorage.DB_NAME = 'rogilipi-case-taking-device-drafts';
+    let connection;
+    function db() {
+        if (!('indexedDB' in window))
+            return Promise.reject(new Error('IndexedDB unavailable'));
+        if (!connection) {
+            const attempt = new Promise((resolve, reject) => {
+                const req = indexedDB.open(RogilipiDraftStorage.DB_NAME, 2);
+                req.onupgradeneeded = () => { for (const name of ['cases', 'trash']) {
+                    if (!req.result.objectStoreNames.contains(name)) {
+                        req.result.createObjectStore(name, { keyPath: 'id' }).createIndex('updatedAt', 'updatedAt');
+                    }
+                } };
+                req.onsuccess = () => { const database = req.result; database.onversionchange = () => { database.close(); connection = undefined; }; database.onclose = () => { connection = undefined; }; resolve(database); };
+                req.onerror = () => reject(req.error ?? new Error('Cannot open IndexedDB'));
+                req.onblocked = () => reject(new Error('Draft database is open in another tab'));
+            });
+            connection = attempt;
+            void attempt.catch(() => { if (connection === attempt)
+                connection = undefined; });
+        }
+        return connection;
     }
-   };
-   req.onsuccess=()=>resolve(req.result);
-   req.onerror=()=>reject(req.error||new Error('Cannot open IndexedDB'));
-  });
-  return connection;
- }
- async function transaction(storeNames,mode,operation){
-  const database=await db();
-  return new Promise((resolve,reject)=>{
-   const tx=database.transaction(storeNames,mode);
-   let returned;
-   try{returned=operation(tx);}catch(err){try{tx.abort();}catch{}reject(err);return;}
-   tx.oncomplete=()=>resolve(returned?.result);
-   tx.onerror=()=>reject(tx.error||new Error('Device draft operation failed'));
-   tx.onabort=()=>reject(tx.error||new Error('Device draft operation cancelled'));
-  });
- }
- const op=(name,mode,fn)=>transaction([name],mode,tx=>fn(tx.objectStore(name)));
- const info=({id,patient,selected,updatedAt,mode,deletedAt})=>({id,updatedAt,deletedAt,mode,patientName:patient?.name?.trim()||'নামহীন কেস',selectedCount:selected?.length||0});
- window.RogilipiDrafts={
-  save:data=>op('cases','readwrite',s=>s.put(data)),
-  get:id=>op('cases','readonly',s=>s.get(id)),
-  remove:id=>op('cases','readwrite',s=>s.delete(id)), // backward compatibility; UI uses trash()
-  list:async()=>((await op('cases','readonly',s=>s.getAll()))||[]).map(info).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)),
-  trash:id=>transaction(['cases','trash'],'readwrite',tx=>{
-   const source=tx.objectStore('cases'),bin=tx.objectStore('trash'),req=source.get(id);
-   req.onsuccess=()=>{if(!req.result)return;bin.put({...req.result,deletedAt:new Date().toISOString()});source.delete(id);};
-  }),
-  trashList:async()=>((await op('trash','readonly',s=>s.getAll()))||[]).map(info).sort((a,b)=>b.deletedAt.localeCompare(a.deletedAt)),
-  restore:id=>transaction(['cases','trash'],'readwrite',tx=>{
-   const source=tx.objectStore('trash'),active=tx.objectStore('cases'),req=source.get(id);
-   req.onsuccess=()=>{if(!req.result)return;const {deletedAt,...data}=req.result;active.put({...data,updatedAt:new Date().toISOString()});source.delete(id);};
-  }),
-  permanentlyDelete:id=>op('trash','readwrite',s=>s.delete(id))
- };
-})();
+    async function transaction(names, mode, op) {
+        const database = await db();
+        return new Promise((resolve, reject) => {
+            const tx = database.transaction(names, mode);
+            let request;
+            tx.oncomplete = () => resolve(request?.result);
+            tx.onerror = () => reject(tx.error ?? new Error('Device draft operation failed'));
+            tx.onabort = () => reject(tx.error ?? new Error('Device draft operation cancelled'));
+            try {
+                request = op(tx);
+            }
+            catch (err) {
+                try {
+                    tx.abort();
+                }
+                catch { }
+                reject(err);
+            }
+        });
+    }
+    const op = (name, mode, fn) => transaction([name], mode, tx => fn(tx.objectStore(name)));
+    function info({ id, patient, selected, updatedAt, mode, deletedAt }) { return { id, updatedAt, deletedAt, mode, patientName: patient?.name?.trim() || 'নামহীন কেস', selectedCount: selected?.length || 0 }; }
+    async function list(name) { const rows = (await op(name, 'readonly', s => s.getAll())) ?? []; return rows.map(info).sort((a, b) => name === 'trash' ? String(b.deletedAt ?? '').localeCompare(String(a.deletedAt ?? '')) : b.updatedAt.localeCompare(a.updatedAt)); }
+    function move(id, source, target) {
+        return transaction([source, target], 'readwrite', tx => {
+            const from = tx.objectStore(source), to = tx.objectStore(target);
+            const req = from.get(id);
+            req.onsuccess = () => { if (!req.result)
+                return; const record = req.result; if (target === 'trash') {
+                to.put({ ...record, deletedAt: new Date().toISOString() });
+            }
+            else {
+                const { deletedAt, ...data } = record;
+                to.put({ ...data, updatedAt: new Date().toISOString() });
+            } from.delete(id); };
+        });
+    }
+    RogilipiDraftStorage.api = {
+        save: (data) => op('cases', 'readwrite', s => s.put(data)),
+        get: (id) => op('cases', 'readonly', s => s.get(id)),
+        remove: (id) => op('cases', 'readwrite', s => s.delete(id)),
+        list: () => list('cases'), trash: (id) => move(id, 'cases', 'trash'),
+        trashList: () => list('trash'), restore: (id) => move(id, 'trash', 'cases'),
+        permanentlyDelete: (id) => op('trash', 'readwrite', s => s.delete(id))
+    };
+})(RogilipiDraftStorage || (RogilipiDraftStorage = {}));
+// Server gate still restricts this script to the authenticated doctor page.
+window.RogilipiDrafts = RogilipiDraftStorage.api;

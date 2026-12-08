@@ -1,0 +1,6 @@
+PASS case direct JSX: consent role, search escaping, drafts/recycle actions, mode and nested root reset
+PASS Rx direct JSX: shell IDs and file attributes, medicine selection and escaping, preview and nested root reset
+PASS case-view: default text/textarea, single and multiple selects, checkbox/file attributes, native input events, redraw, escaped text and blocked active markup
+PASS rx-view: default text/textarea, single and multiple selects, checkbox/file attributes, native input events, redraw, escaped text and blocked active markup
+PASS direct dynamic case field/choice JSX, original data keys, selected Other value, escaped text and native events
+PASS Rx direct profile, saved rules, follow-up (custom/preset), native input events and redraw
