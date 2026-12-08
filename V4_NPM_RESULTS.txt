@@ -1,0 +1,4 @@
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/@types%2freact failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-08T03_36_20_778Z-debug-0.log
+Online install exit: 124

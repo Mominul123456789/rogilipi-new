@@ -1,0 +1,13 @@
+Original files: 255
+Byte-identical: 247
+Changed: 8
+netlify.toml
+netlify/edge-functions/gate.js
+site/service-worker.js
+site/admin/index.html
+site/index.html
+site/case/index.html
+site/prescription/index.html
+site/login/index.html
+All other original files byte-identical.
+Original JSON unchanged: 10 / 10

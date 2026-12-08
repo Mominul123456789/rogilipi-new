@@ -1,0 +1,18 @@
+Compared Phase 3 source tree to Phase 4 (excluding local generated React test bundles and node_modules).
+Unchanged original files: 287
+Changed: 9
+Missing: 0
+Unchanged JSON files excluding package.json: 11
+Protected engine, database, knowledge and security files checked unchanged: 40
+Changed files:
+package.json
+src/case-view.tsx
+src/rx-view.tsx
+src/region.tsx
+src/controllers/case-controller.ts
+src/controllers/rx-controller.ts
+src/controllers/business.ts
+site/prescription/rx-controller.js
+site/case/case-engine.js
+Missing files:
+

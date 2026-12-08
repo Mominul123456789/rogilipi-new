@@ -1,0 +1,2 @@
+PASS strict shared business module
+PASS generated controller syntax

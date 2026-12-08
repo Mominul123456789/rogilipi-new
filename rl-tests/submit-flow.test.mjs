@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../site/case/case-engine.js',import.meta.url),'utf8');
-const functions=source.slice(source.indexOf('  function showSubmittedCase(){'),source.indexOf('  function action(name)'));
+const functions=source.slice(source.indexOf('function showSubmittedCase()'),source.indexOf('function action(name)'));
 function fixture(publicCase, {consent=true, apiOk=true, masterFail=false, edit=false}={}){
  const resultHost={innerHTML:''}, footer={hidden:false}, button={disabled:false},heading={focus(){}}, next={addEventListener(_,cb){this.click=cb}}, status={textContent:''};
  const nodes={wizardSteps:resultHost,rlSuccessHeading:heading,rlNewCase:next,rlOnlineConsent:{checked:consent,focus(){}},saveStatus:status};

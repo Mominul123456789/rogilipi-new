@@ -1,0 +1,1 @@
+Strict TypeScript for smart-ai and encrypted outbox: exit code 0

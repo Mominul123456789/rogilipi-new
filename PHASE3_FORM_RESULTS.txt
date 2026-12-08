@@ -1,0 +1,2 @@
+PASS case-view: default text/textarea, single and multiple selects, checkbox/file attributes, native input events, redraw, escaped text and blocked active markup
+PASS rx-view: default text/textarea, single and multiple selects, checkbox/file attributes, native input events, redraw, escaped text and blocked active markup

@@ -1,0 +1,2 @@
+PASS case React fixture: category, custom text escaping, accordion, native click delegation, success and reset
+PASS Rx React fixture: tabs, legacy editor boundary, analysis open/close, action delegation, medicine and advice preview, redraw cleanup

@@ -1,0 +1,14 @@
+Original files: 339
+Missing: 0
+Master engine + site JSON + original SQL unchanged: 21/21
+Changed original files:
+build-react.mjs
+netlify/edge-functions/gate.js
+netlify/functions/secure.mjs
+site/_headers
+site/case/case-engine.js
+site/service-worker.js
+site/welcome/index.html
+src/controllers/case-controller.ts
+src/public.tsx
+tests/name-catalog.test.cjs

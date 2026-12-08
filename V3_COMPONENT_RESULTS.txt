@@ -1,0 +1,2 @@
+PASS direct dynamic case field/choice JSX, original data keys, selected Other value, escaped text and native events
+PASS Rx direct profile, saved rules, follow-up (custom/preset), native input events and redraw
