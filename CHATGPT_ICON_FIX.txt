@@ -1,0 +1,12 @@
+Only the ChatGPT artwork and associated stylesheet cache versions changed. Existing OpenAI Blossom vector geometry from the community Simple Icons archive: https://git.mibew.org/Mibew/simple-icons/blame/commit/867e93290c2479f613fea92732a9f8ae98a13d52/icons/openai.svg . Direct official OpenAI download unavailable; not certified as current official asset. White logo on existing green tile. OpenAI owns the mark. https://openai.com/brand/ . Cache-test fixture updated for new cache version. Node tests 103/103 and existing local Chromium fallback QA 6/6. No production build, live deployment or database access.
+Changed files:
+rl-tests/bookfree.test.mjs
+site/admin/index.html
+site/assets/premium-v6.css
+site/case/index.html
+site/index.html
+site/intake/index.html
+site/login/index.html
+site/offline-doctor/index.html
+site/prescription/index.html
+site/service-worker.js

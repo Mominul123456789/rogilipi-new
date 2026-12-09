@@ -1,0 +1,1 @@
+PASS: synthetic multi-page PDF, pages= 3 bytes= 1016564

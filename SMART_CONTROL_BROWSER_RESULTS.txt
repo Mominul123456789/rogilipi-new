@@ -1,0 +1,3 @@
+PASS 320 px: single View, 2 documents, dated history including stopped medicine, return, alias search, delete confirmation
+PASS 390 px: single View, 2 documents, dated history including stopped medicine, return, alias search, delete confirmation
+PASS 430 px: single View, 2 documents, dated history including stopped medicine, return, alias search, delete confirmation

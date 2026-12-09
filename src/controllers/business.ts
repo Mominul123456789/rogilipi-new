@@ -56,8 +56,8 @@ export type QuestionModel=QuestionField|ChoiceField;
 export function textQuestion(label:string,collection:string,id:string,key:string,value:unknown,options:{placeholder?:string;type?:string;rows?:number;hint?:string}={}):QuestionField {
  return {kind:'field',label,collection,id,key,value:String(value??''),placeholder:options.placeholder??'',type:options.type??'text',rows:options.rows??0,hint:options.hint??''};
 }
-export function choiceQuestion(title:string,collection:string,id:string,key:string,options:string[],current:string[],many:boolean,hint:string,otherValue:unknown):ChoiceField {
- return {kind:'choice',title,collection,id,key,options,current,many,hint,...(current.some(v=>/অন্যান্য|Other/.test(v))?{other:textQuestion('নিজের ভাষায় অন্য উত্তর',collection,id,key+':other',otherValue,{placeholder:'ঐচ্ছিক'})}:{})};
+export function choiceQuestion(title:string,collection:string,id:string,key:string,options:string[],current:string[],many:boolean,hint:string,otherValue:unknown,otherHandled=false):ChoiceField {
+ return {kind:'choice',title,collection,id,key,options,current,many,hint,...(!otherHandled&&current.some(v=>/^(?:অন্যান্য|অন্য|Other)(?:$|[\s/—:(])/i.test(v))?{other:textQuestion('নিজের ভাষায় অন্য উত্তর',collection,id,key+':other',otherValue,{rows:3,placeholder:'রোগীর নিজের ভাষায় বিস্তারিত লিখুন'})}:{})};
 }
 const abstentions=['জানি না','প্রযোজ্য নয়','উত্তর দিতে চাই না','কোনো লক্ষণ নেই','বিশেষ কিছু নেই','বিশেষ পরিবর্তন নেই','বিশেষ অসুবিধা নেই','বিশেষ প্রভাব নেই','উপসর্গ নেই','পূর্বলক্ষণ নেই','স্বাভাবিক'];
 const abstains=(value:string)=>abstentions.some(x=>value===x||value.startsWith(x+' —'));

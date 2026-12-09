@@ -1,0 +1,657 @@
+
+> rogilipi-react-migration@6.0.0-alpha.5 test
+> node --experimental-strip-types --test rl-tests/*.test.mjs tests/security.test.mjs
+
+TAP version 13
+# Subtest: no bundled book modules, no dangling book assets in active app; four AI providers remain
+ok 1 - no bundled book modules, no dangling book assets in active app; four AI providers remain
+  ---
+  duration_ms: 5.716602
+  type: 'test'
+  ...
+# Subtest: activation cleans old book cache but never clears unrelated clinical storage
+ok 2 - activation cleans old book cache but never clears unrelated clinical storage
+  ---
+  duration_ms: 1.717565
+  type: 'test'
+  ...
+# (node:6874) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6874) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/rlclean/src/smart-ai.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/rlclean/package.json.
+# Subtest: AI filter preserves custom conditions and clinical context, excludes identifiers and engine scores
+ok 3 - AI filter preserves custom conditions and clinical context, excludes identifiers and engine scores
+  ---
+  duration_ms: 2.737018
+  type: 'test'
+  ...
+# Subtest: legacy case uses clinical named fields, not raw summary or identity
+ok 4 - legacy case uses clinical named fields, not raw summary or identity
+  ---
+  duration_ms: 0.408324
+  type: 'test'
+  ...
+# Subtest: outbox encrypts complete payload; wrong passphrase, tampered ciphertext or record ID fail
+ok 5 - outbox encrypts complete payload; wrong passphrase, tampered ciphertext or record ID fail
+  ---
+  duration_ms: 961.252634
+  type: 'test'
+  ...
+# Subtest: offline case request is always public even with authenticated cookie, no privileged scripts
+ok 6 - offline case request is always public even with authenticated cookie, no privileged scripts
+  ---
+  duration_ms: 47.461852
+  type: 'test'
+  ...
+# Subtest: all pre-cache assets are publicly permitted by server gate, QR case remains public
+ok 7 - all pre-cache assets are publicly permitted by server gate, QR case remains public
+  ---
+  duration_ms: 7.549709
+  type: 'test'
+  ...
+# Subtest: seven-day refresh cookie is encrypted, owner checked and renewed with original deadline
+ok 8 - seven-day refresh cookie is encrypted, owner checked and renewed with original deadline
+  ---
+  duration_ms: 5.495228
+  type: 'test'
+  ...
+# Subtest: password recovery only changes verified owner account and does not accept arbitrary access token
+ok 9 - password recovery only changes verified owner account and does not accept arbitrary access token
+  ---
+  duration_ms: 1.59482
+  type: 'test'
+  ...
+# Subtest: custom disease entry and original admin submit routing still wired
+ok 10 - custom disease entry and original admin submit routing still wired
+  ---
+  duration_ms: 2.672522
+  type: 'test'
+  ...
+# (node:6880) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6880) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/rlclean/src/storage/doctor-vault.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/rlclean/package.json.
+# Subtest: vault encryption authenticates record ID and data; wrong password and tamper rejected
+ok 11 - vault encryption authenticates record ID and data; wrong password and tamper rejected
+  ---
+  duration_ms: 289.202963
+  type: 'test'
+  ...
+# Subtest: local grant expiry is enforced and bounded
+ok 12 - local grant expiry is enforced and bounded
+  ---
+  duration_ms: 0.31898
+  type: 'test'
+  ...
+# Subtest: new revisions preserve case ID, old prescription, and mark backup pending
+ok 13 - new revisions preserve case ID, old prescription, and mark backup pending
+  ---
+  duration_ms: 177.241438
+  type: 'test'
+  ...
+# Subtest: offline facts include custom complaint, modalities, general, mental, reproductive and user answers, not identity
+ok 14 - offline facts include custom complaint, modalities, general, mental, reproductive and user answers, not identity
+  ---
+  duration_ms: 0.807785
+  type: 'test'
+  ...
+# Subtest: doctor shell is public static only; removed book resources are unavailable even to authenticated owner
+ok 15 - doctor shell is public static only; removed book resources are unavailable even to authenticated owner
+  ---
+  duration_ms: 24.981237
+  type: 'test'
+  ...
+# Subtest: offline grant requires owner; encrypted backup denies unauthenticated and malformed uploads, retries safely
+ok 16 - offline grant requires owner; encrypted backup denies unauthenticated and malformed uploads, retries safely
+  ---
+  duration_ms: 6.250355
+  type: 'test'
+  ...
+# Subtest: offline cache is explicit allowlist and backup RLS is owner-only
+ok 17 - offline cache is explicit allowlist and backup RLS is owner-only
+  ---
+  duration_ms: 0.634024
+  type: 'test'
+  ...
+# RL_SUBMIT_DIAG {"status":401,"result":"object","code":"42501","keyType":"secret"}
+# Subtest: new server key only in apikey header; distinguish denial and rate limit
+ok 18 - new server key only in apikey header; distinguish denial and rate limit
+  ---
+  duration_ms: 20.925896
+  type: 'test'
+  ...
+# Subtest: publishable key with password login; signed-in user JWT remains bearer for protected calls
+ok 19 - publishable key with password login; signed-in user JWT remains bearer for protected calls
+  ---
+  duration_ms: 2.476226
+  type: 'test'
+  ...
+# Subtest: old IndexedDB schema and Blob payload preserved across save, trash and restore (simulation)
+ok 20 - old IndexedDB schema and Blob payload preserved across save, trash and restore (simulation)
+  ---
+  duration_ms: 4.770908
+  type: 'test'
+  ...
+# Subtest: missing IndexedDB reports failure instead of successful save
+ok 21 - missing IndexedDB reports failure instead of successful save
+  ---
+  duration_ms: 0.97089
+  type: 'test'
+  ...
+# Subtest: public role still cannot load draft storage; offline status explicitly distinguishes local and remote
+ok 22 - public role still cannot load draft storage; offline status explicitly distinguishes local and remote
+  ---
+  duration_ms: 0.549798
+  type: 'test'
+  ...
+# Subtest: install button offers browser menu fallback without a native prompt
+ok 23 - install button offers browser menu fallback without a native prompt
+  ---
+  duration_ms: 2.489606
+  type: 'test'
+  ...
+# Subtest: native install prompt runs only on click, one time, then hides on appinstalled
+ok 24 - native install prompt runs only on click, one time, then hides on appinstalled
+  ---
+  duration_ms: 1.31589
+  type: 'test'
+  ...
+# Subtest: dismissed and failed prompts do not falsely report installation
+ok 25 - dismissed and failed prompts do not falsely report installation
+  ---
+  duration_ms: 0.988888
+  type: 'test'
+  ...
+# Subtest: standalone or iOS home-screen app hides install card
+ok 26 - standalone or iOS home-screen app hides install card
+  ---
+  duration_ms: 1.905417
+  type: 'test'
+  ...
+# Subtest: manifest identity and app entry remain unchanged; updated shell files pre-cached
+ok 27 - manifest identity and app entry remain unchanged; updated shell files pre-cached
+  ---
+  duration_ms: 0.488815
+  type: 'test'
+  ...
+# (node:6939) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6939) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/rlclean/src/controllers/business.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/rlclean/package.json.
+# Subtest: question model keeps field address, value, labels and input semantics
+ok 28 - question model keeps field address, value, labels and input semantics
+  ---
+  duration_ms: 1.190942
+  type: 'test'
+  ...
+# Subtest: choice model retains options and the exact existing other-answer key
+ok 29 - choice model retains options and the exact existing other-answer key
+  ---
+  duration_ms: 0.311779
+  type: 'test'
+  ...
+# Subtest: choice state transition matches previous controller including exclusive abstentions
+ok 30 - choice state transition matches previous controller including exclusive abstentions
+  ---
+  duration_ms: 0.694495
+  type: 'test'
+  ...
+# Subtest: followup form selection preserves preset, custom and legacy values
+ok 31 - followup form selection preserves preset, custom and legacy values
+  ---
+  duration_ms: 0.150757
+  type: 'test'
+  ...
+# Subtest: case field descriptors are rendered as React, lazy questions use the same bridge
+ok 32 - case field descriptors are rendered as React, lazy questions use the same bridge
+  ---
+  duration_ms: 1.993159
+  type: 'test'
+  ...
+# Subtest: Clean Rx form uses escaped controller templates, React markup boundary and native field contracts
+ok 33 - Clean Rx form uses escaped controller templates, React markup boundary and native field contracts
+  ---
+  duration_ms: 0.929078
+  type: 'test'
+  ...
+# Subtest: React public bundle and PWA assets allowed; React admin and private engines forbidden
+ok 34 - React public bundle and PWA assets allowed; React admin and private engines forbidden
+  ---
+  duration_ms: 26.47124
+  type: 'test'
+  ...
+# Subtest: server still strips admin scripts on case page and keeps same legacy engine
+ok 35 - server still strips admin scripts on case page and keeps same legacy engine
+  ---
+  duration_ms: 0.598901
+  type: 'test'
+  ...
+# Subtest: React inbox uses exactly original import mapping
+ok 36 - React inbox uses exactly original import mapping
+  ---
+  duration_ms: 0.184287
+  type: 'test'
+  ...
+# Subtest: PWA starts at welcome; only explicitly public assets are offline cached
+ok 37 - PWA starts at welcome; only explicitly public assets are offline cached
+  ---
+  duration_ms: 0.501054
+  type: 'test'
+  ...
+# Subtest: login HTML contains no native credential submit form before React mounts
+ok 38 - login HTML contains no native credential submit form before React mounts
+  ---
+  duration_ms: 0.188013
+  type: 'test'
+  ...
+# Subtest: only Case Taking React bundle is public; Rx bundle remains admin-only
+ok 39 - only Case Taking React bundle is public; Rx bundle remains admin-only
+  ---
+  duration_ms: 26.963411
+  type: 'test'
+  ...
+# Subtest: case view uses React for catalog, accordion and submit success while keeping shared controller
+ok 40 - case view uses React for catalog, accordion and submit success while keeping shared controller
+  ---
+  duration_ms: 1.333446
+  type: 'test'
+  ...
+# Subtest: prescription React layer keeps physician actions and external AI
+ok 41 - prescription React layer keeps physician actions and external AI
+  ---
+  duration_ms: 0.925402
+  type: 'test'
+  ...
+# (node:6972) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6972) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/rlclean/src/controllers/business.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/rlclean/package.json.
+# Subtest: React typed form renderer preserves native input semantics and does not inject raw HTML
+ok 42 - React typed form renderer preserves native input semantics and does not inject raw HTML
+  ---
+  duration_ms: 1.786728
+  type: 'test'
+  ...
+# Subtest: typed case validation preserves public and admin identity conditions and free-text complaint
+ok 43 - typed case validation preserves public and admin identity conditions and free-text complaint
+  ---
+  duration_ms: 0.910019
+  type: 'test'
+  ...
+# Subtest: typed Rx duplicate check and replacement preserves record identity and case-insensitive comparison
+ok 44 - typed Rx duplicate check and replacement preserves record identity and case-insensitive comparison
+  ---
+  duration_ms: 0.296276
+  type: 'test'
+  ...
+# Subtest: typed storage returns fallback for missing or malformed JSON and false on write failure
+ok 45 - typed storage returns fallback for missing or malformed JSON and false on write failure
+  ---
+  duration_ms: 0.449446
+  type: 'test'
+  ...
+# Subtest: typed public payload excludes files and internal conversation metadata, keeps original labels and answers
+ok 46 - typed public payload excludes files and internal conversation metadata, keeps original labels and answers
+  ---
+  duration_ms: 0.225369
+  type: 'test'
+  ...
+# Subtest: controller code is generated and Rx route remains private
+ok 47 - controller code is generated and Rx route remains private
+  ---
+  duration_ms: 30.926462
+  type: 'test'
+  ...
+# (node:6983) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6983) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/rlclean/src/controllers/business.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/rlclean/package.json.
+# Subtest: typed answer count is equivalent to original nested answer rules
+ok 48 - typed answer count is equivalent to original nested answer rules
+  ---
+  duration_ms: 0.701936
+  type: 'test'
+  ...
+# Subtest: typed rubric selection retains order, deduplicates, and removes
+ok 49 - typed rubric selection retains order, deduplicates, and removes
+  ---
+  duration_ms: 0.541645
+  type: 'test'
+  ...
+# Subtest: typed medicine normalization matches old dose digit rules
+ok 50 - typed medicine normalization matches old dose digit rules
+  ---
+  duration_ms: 0.173822
+  type: 'test'
+  ...
+# Subtest: typed followup update preserves choice/custom rules
+ok 51 - typed followup update preserves choice/custom rules
+  ---
+  duration_ms: 0.22609
+  type: 'test'
+  ...
+# Subtest: case direct JSX view is wired before legacy fallback
+ok 52 - case direct JSX view is wired before legacy fallback
+  ---
+  duration_ms: 1.42908
+  type: 'test'
+  ...
+# Subtest: Rx shell and medication menu render direct JSX and preserve gate contract
+ok 53 - Rx shell and medication menu render direct JSX and preserve gate contract
+  ---
+  duration_ms: 0.848337
+  type: 'test'
+  ...
+# Subtest: four local AI artwork selectors use embedded SVG without remote image dependency
+ok 54 - four local AI artwork selectors use embedded SVG without remote image dependency
+  ---
+  duration_ms: 1.685826
+  type: 'test'
+  ...
+# Subtest: landing and case hero embed exact preserved WebP bytes
+ok 55 - landing and case hero embed exact preserved WebP bytes
+  ---
+  duration_ms: 1.335048
+  type: 'test'
+  ...
+# Subtest: royal AI theme uses real new images with explicit offline public asset paths
+ok 56 - royal AI theme uses real new images with explicit offline public asset paths
+  ---
+  duration_ms: 8.384075
+  type: 'test'
+  ...
+# Subtest: AI reports are separate encrypted records, with escaped presentation and confirmed trash
+ok 57 - AI reports are separate encrypted records, with escaped presentation and confirmed trash
+  ---
+  duration_ms: 5.023658
+  type: 'test'
+  ...
+# (node:7011) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7011) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/rlclean/src/storage/rx-backup.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/rlclean/package.json.
+# Subtest: real report controller: encrypted save, lock/unlock, confirmed trash and restore, separate patient and prescription
+ok 58 - real report controller: encrypted save, lock/unlock, confirmed trash and restore, separate patient and prescription
+  ---
+  duration_ms: 862.950826
+  type: 'test'
+  ...
+# Subtest: real report controller: wrong password, corrupted archive, invalid provider and hidden tab do not overwrite
+ok 59 - real report controller: wrong password, corrupted archive, invalid provider and hidden tab do not overwrite
+  ---
+  duration_ms: 450.526264
+  type: 'test'
+  ...
+# General audit: 22 main cards, 18 conditional questions (synthetic selected modules)
+# Subtest: local backup includes patient master, trash, AI encrypted envelope, excludes auth/unrelated data; encrypted restore round trip
+ok 60 - local backup includes patient master, trash, AI encrypted envelope, excludes auth/unrelated data; encrypted restore round trip
+  ---
+  duration_ms: 367.056124
+  type: 'test'
+  ...
+# Subtest: local backup refuses occupied destination and unallowlisted key; rolls back on simulated quota failure
+ok 61 - local backup refuses occupied destination and unallowlisted key; rolls back on simulated quota failure
+  ---
+  duration_ms: 0.716087
+  type: 'test'
+  ...
+# Subtest: General module audit: no duplicate question fields, conditional core details and saved details preserved
+ok 62 - General module audit: no duplicate question fields, conditional core details and saved details preserved
+  ---
+  duration_ms: 6.30743
+  type: 'test'
+  ...
+# Subtest: Other aliases open one text field; fixed options do not; prompt excludes structured private keys and master identity
+ok 63 - Other aliases open one text field; fixed options do not; prompt excludes structured private keys and master identity
+  ---
+  duration_ms: 2.213981
+  type: 'test'
+  ...
+# Subtest: one original page for both roles; public response strips private scripts
+ok 64 - one original page for both roles; public response strips private scripts
+  ---
+  duration_ms: 19.762916
+  type: 'test'
+  ...
+# Subtest: legacy intake preserves case route; anonymous home uses welcome
+ok 65 - legacy intake preserves case route; anonymous home uses welcome
+  ---
+  duration_ms: 0.889679
+  type: 'test'
+  ...
+# Subtest: every shared script and stylesheet in original public page is allowlisted
+ok 66 - every shared script and stylesheet in original public page is allowlisted
+  ---
+  duration_ms: 3.87486
+  type: 'test'
+  ...
+# Subtest: anonymous cannot access admin routes, data, private scripts or old alternate intake
+ok 67 - anonymous cannot access admin routes, data, private scripts or old alternate intake
+  ---
+  duration_ms: 2.157867
+  type: 'test'
+  ...
+# Subtest: owner and only owner gets full admin page
+ok 68 - owner and only owner gets full admin page
+  ---
+  duration_ms: 4.77867
+  type: 'test'
+  ...
+# Subtest: full structured answers and multiple conditions survive; forged admin fields discarded
+ok 69 - full structured answers and multiple conditions survive; forged admin fields discarded
+  ---
+  duration_ms: 1.405585
+  type: 'test'
+  ...
+# Subtest: reject malformed input, invalid keys, invalid IDs and empty symptoms
+ok 70 - reject malformed input, invalid keys, invalid IDs and empty symptoms
+  ---
+  duration_ms: 0.24625
+  type: 'test'
+  ...
+# Subtest: consent and same-origin enforced; no anonymous reads
+ok 71 - consent and same-origin enforced; no anonymous reads
+  ---
+  duration_ms: 0.701596
+  type: 'test'
+  ...
+# Subtest: public submit sends structured case to existing rate-limited RPC
+ok 72 - public submit sends structured case to existing rate-limited RPC
+  ---
+  duration_ms: 1.689953
+  type: 'test'
+  ...
+# Subtest: legacy intake records are still accepted for compatibility
+ok 73 - legacy intake records are still accepted for compatibility
+  ---
+  duration_ms: 0.441194
+  type: 'test'
+  ...
+# Subtest: owner password login and case retrieval continue to work
+ok 74 - owner password login and case retrieval continue to work
+  ---
+  duration_ms: 1.389361
+  type: 'test'
+  ...
+# Subtest: online inbox imports original condition IDs and answers without flattening
+ok 75 - online inbox imports original condition IDs and answers without flattening
+  ---
+  duration_ms: 2.309905
+  type: 'test'
+  ...
+# Subtest: public: consent required; no save or false success
+ok 76 - public: consent required; no save or false success
+  ---
+  duration_ms: 3.057891
+  type: 'test'
+  ...
+# Subtest: public: failed API preserves form and permits retry
+ok 77 - public: failed API preserves form and permits retry
+  ---
+  duration_ms: 1.078382
+  type: 'test'
+  ...
+# Subtest: public: acknowledged API save displays success, prevents duplicate, opens new blank form
+ok 78 - public: acknowledged API save displays success, prevents duplicate, opens new blank form
+  ---
+  duration_ms: 0.968537
+  type: 'test'
+  ...
+# Subtest: admin: save to master before success, existing handoff and explicit prescription route
+ok 79 - admin: save to master before success, existing handoff and explicit prescription route
+  ---
+  duration_ms: 1.134116
+  type: 'test'
+  ...
+# Subtest: admin: storage error preserves form, no success or handoff
+ok 80 - admin: storage error preserves form, no success or handoff
+  ---
+  duration_ms: 0.722046
+  type: 'test'
+  ...
+# Subtest: admin: edit uses old patient and edit handoff, not new submit
+ok 81 - admin: edit uses old patient and edit handoff, not new submit
+  ---
+  duration_ms: 0.919053
+  type: 'test'
+  ...
+# Subtest: public: mismatched server acknowledgement never reports success
+ok 82 - public: mismatched server acknowledgement never reports success
+  ---
+  duration_ms: 0.714234
+  type: 'test'
+  ...
+# (node:7049) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7049) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/rlclean/src/controllers/business.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/rlclean/package.json.
+# Subtest: descriptive choices get one Other option; fixed binary and existing free-text questions do not
+ok 83 - descriptive choices get one Other option; fixed binary and existing free-text questions do not
+  ---
+  duration_ms: 28.390998
+  type: 'test'
+  ...
+# Subtest: routine intensity/priority inputs removed from the structured form, legacy labels preserved
+ok 84 - routine intensity/priority inputs removed from the structured form, legacy labels preserved
+  ---
+  duration_ms: 0.471289
+  type: 'test'
+  ...
+# Subtest: new prompt includes historical sources and actual custom symptoms, not patient name or mobile
+ok 85 - new prompt includes historical sources and actual custom symptoms, not patient name or mobile
+  ---
+  duration_ms: 2.179459
+  type: 'test'
+  ...
+# Subtest: active inbox uses a bounded paginated panel and retains original local actions
+ok 86 - active inbox uses a bounded paginated panel and retains original local actions
+  ---
+  duration_ms: 1.24267
+  type: 'test'
+  ...
+# (node:7060) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7060) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/rlclean/src/storage/rx-backup.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/rlclean/package.json.
+# Subtest: all 190 disease profiles have exactly one Other per choice and no forced generic numeric intensity
+ok 87 - all 190 disease profiles have exactly one Other per choice and no forced generic numeric intensity
+  ---
+  duration_ms: 76.811452
+  type: 'test'
+  ...
+# Subtest: bounded paginated inbox route denies anonymous, validates query and returns exactly twenty with next flag
+ok 88 - bounded paginated inbox route denies anonymous, validates query and returns exactly twenty with next flag
+  ---
+  duration_ms: 19.854423
+  type: 'test'
+  ...
+# Synthetic in-memory search and 200 pages: 726ms; not a live database benchmark
+# Subtest: encrypted Rx backup round trip, wrong password and tampering reject
+ok 89 - encrypted Rx backup round trip, wrong password and tampering reject
+  ---
+  duration_ms: 536.315666
+  type: 'test'
+  ...
+# Subtest: workspace has four separately named optional panels and guarded record deletion
+ok 90 - workspace has four separately named optional panels and guarded record deletion
+  ---
+  duration_ms: 1.62113
+  type: 'test'
+  ...
+# Subtest: 10000 synthetic patient names: search and pagination preserve full matching set
+ok 91 - 10000 synthetic patient names: search and pagination preserve full matching set
+  ---
+  duration_ms: 730.639291
+  type: 'test'
+  ...
+# Subtest: premium theme linked on nine actual pages, print scoped and category control parity
+ok 92 - premium theme linked on nine actual pages, print scoped and category control parity
+  ---
+  duration_ms: 17.190605
+  type: 'test'
+  ...
+# Subtest: 22 new medical category variants preserve original assets and are cached; public gate explicitly allows these assets only
+ok 93 - 22 new medical category variants preserve original assets and are cached; public gate explicitly allows these assets only
+  ---
+  duration_ms: 1.17617
+  type: 'test'
+  ...
+# Subtest: public intake and login are accessible; other routes deny by default
+ok 94 - public intake and login are accessible; other routes deny by default
+  ---
+  duration_ms: 19.842205
+  type: 'test'
+  ...
+# Subtest: authenticated owner password or MFA accepted, other account denied, failed auth denied
+ok 95 - authenticated owner password or MFA accepted, other account denied, failed auth denied
+  ---
+  duration_ms: 2.951011
+  type: 'test'
+  ...
+# Subtest: cases API direct call requires admin, cross-origin submit rejected
+ok 96 - cases API direct call requires admin, cross-origin submit rejected
+  ---
+  duration_ms: 1.389671
+  type: 'test'
+  ...
+# Subtest: public submission requires consent and actual symptom; strips arbitrary keys
+ok 97 - public submission requires consent and actual symptom; strips arbitrary keys
+  ---
+  duration_ms: 0.607904
+  type: 'test'
+  ...
+# Subtest: public submit sends only validated payload to rate-limited server RPC
+ok 98 - public submit sends only validated payload to rate-limited server RPC
+  ---
+  duration_ms: 1.482731
+  type: 'test'
+  ...
+# Subtest: password login issues secure owner cookie, rejects non-owner
+ok 99 - password login issues secure owner cookie, rejects non-owner
+  ---
+  duration_ms: 3.716602
+  type: 'test'
+  ...
+# Subtest: password owner can read cases, invalid AAL denied
+ok 100 - password owner can read cases, invalid AAL denied
+  ---
+  duration_ms: 1.406997
+  type: 'test'
+  ...
+1..100
+# tests 100
+# suites 0
+# pass 100
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2664.901307
