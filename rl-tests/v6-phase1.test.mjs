@@ -28,5 +28,5 @@ test('new prompt includes historical sources and actual custom symptoms, not pat
  assert.match(prompt,/বাম কপালে চাপ/);assert.doesNotMatch(prompt,/Synthetic Patient|01712345678/);
 });
 test('active inbox uses a bounded paginated panel and retains original local actions',()=>{
- const s=read('src/controllers/rx-controller.ts');assert.match(s,/pending\.slice\(inboxPage\*20,inboxPage\*20\+20\)/);assert.match(s,/max-height:320px;overflow:auto/);assert.match(s,/function openV9Inbox\(id\)\{\s*inboxOpen=false/);assert.match(s,/inboxNext/);assert.match(s,/if\(!confirm\('এই অসমাপ্ত ওষুধের সারিটি/);assert.match(s,/v9RestoreMaster/);
+ const s=read('src/controllers/rx-controller.ts');assert.match(s,/rows\.slice\(rxQuickPage\*5,rxQuickPage\*5\+5\)/);assert.match(s,/max-height:320px;overflow:auto/);assert.match(s,/function openV9Inbox\(id\)\{\s*inboxOpen=false/);assert.match(s,/inboxNext/);assert.match(s,/if\(!confirm\('এই অসমাপ্ত ওষুধের সারিটি/);assert.match(s,/v9RestoreMaster/);
 });

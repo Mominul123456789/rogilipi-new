@@ -261,3 +261,15 @@ body[data-rl-page=rx] .rl-clean-med .rl-inline-entry>button,body[data-rl-page=rx
 
 @media screen{body[data-rl-page=rx] .rl-patient-controls [data-action=smartDelete]{color:#a73232!important;border-color:#e6b7b7!important}body[data-rl-page=rx] .rl-smart-view .dialog-head{position:sticky;top:0;background:white;z-index:2}body[data-rl-page=rx] .rl-view-actions .button{font-weight:700}}
 @media print{body.rl-print-smart #rlSmartPrint{padding:10mm 12mm!important}}
+
+/* V6 internal inbox: equal header dimensions and printable structured preview. */
+@media screen{
+body[data-rl-page=rx] details[data-v6-panel]{padding:0!important;margin:0 0 10px!important;box-sizing:border-box;width:100%;}
+body[data-rl-page=rx] details[data-v6-panel]>summary{display:flex!important;align-items:center!important;gap:10px!important;min-height:60px!important;padding:12px 14px!important;margin:0!important;box-sizing:border-box!important;border-radius:inherit!important;}
+body[data-rl-page=rx] details[data-v6-panel]>summary::before{flex:0 0 34px!important;width:34px!important;height:34px!important;margin:0!important;background-size:272px 34px!important;}
+body[data-rl-page=rx] details[data-v6-panel]>summary::after{margin-left:auto!important;flex-shrink:0!important;}
+body[data-rl-page=rx] .rl-smart-view{max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;padding-bottom:22px!important;}
+body[data-rl-page=rx] .rl-smart-view .rl-view-document{white-space:normal!important;line-height:1.6;overflow-wrap:anywhere;}
+}
+.rl-paper-head{border-bottom:2px solid #176753;text-align:center;padding:8px 0 14px;color:#124f40}.rl-paper-head h3{margin:0;font-size:1.2em}.rl-paper-patient{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:12px 0;border-bottom:1px solid #c8d9d1}.rl-paper-case,.rl-paper-meds{padding:8px 0;border-bottom:1px solid #d6e3db}.rl-paper-case h4,.rl-paper-meds h4{margin:4px 0 8px;color:#174f42}.rl-paper-rx{font:700 32px/1.3 Georgia,serif;color:#176753;margin-top:10px}.rl-paper-med{padding:7px 0}.rl-paper-med div{white-space:pre-wrap;padding-left:10px}.rl-paper-foot{display:flex;flex-direction:column;gap:5px;padding-top:12px}.rl-paper-foot>b{text-align:right}
+@media(max-width:420px){.rl-paper-patient{grid-template-columns:1fr;}}

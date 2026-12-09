@@ -52,8 +52,9 @@
         return fallback;
     } };
     const purgeEpoch = localStorage.getItem('rogilipi_v6_purged_ids');
+    const historyRestoreEpoch = localStorage.getItem('rogilipi_history_restore_epoch');
     const write = (key, value) => { try {
-        if ([K.draft, K.records, K.trash, K.cases].includes(key) && localStorage.getItem('rogilipi_v6_purged_ids') !== purgeEpoch)
+        if ([K.draft, K.records, K.trash, K.cases].includes(key) && (localStorage.getItem('rogilipi_v6_purged_ids') !== purgeEpoch || localStorage.getItem('rogilipi_history_restore_epoch') !== historyRestoreEpoch))
             throw Error('Permanent Delete changed records; reload required');
         if (window.RogilipiRxView?.business) {
             if (window.RogilipiRxView.business.writeJson(localStorage, key, value))
@@ -250,7 +251,7 @@
         if (!view.total)
             return '';
         const prev = type === 'inbox' ? 'inboxPrev' : type === 'patient' ? 'patientPrev' : 'archivePrev', next = type === 'inbox' ? 'inboxNext' : type === 'patient' ? 'patientNext' : 'archiveNext';
-        const size = type === 'inbox' ? 20 : 10;
+        const size = type === 'inbox' ? 5 : 10;
         return `<div class="v1024-pager" aria-label="রোগীর তালিকার পৃষ্ঠা"><span>${bn(view.index * size + 1)}–${bn(Math.min(view.total, (view.index + 1) * size))} / ${bn(view.total)} · পৃষ্ঠা ${bn(view.index + 1)}/${bn(view.pages)}</span><div><button type="button" class="button button-small button-line" data-action="${prev}" ${view.index === 0 ? 'disabled' : ''}>← আগের ${bn(size)} জন</button><button type="button" class="button button-small button-line" data-action="${next}" ${view.index + 1 >= view.pages ? 'disabled' : ''}>পরের ${bn(size)} জন →</button></div></div>`;
     }
     function activeMeds(rx = state) { const entries = (rx.treatmentEntries || []).filter(e => !e.deletedAt); const saved = entries.flatMap(entry => treatmentMeds(entry, rx)); const seen = new Set(saved.map(m => m.id)); const legacy = (rx.medicines || []).filter(m => m.entrySaved && !seen.has(m.id) && !m.deleted && !m.treatmentEntryId); const drafts = (rx.medicines || []).filter(m => !m.entrySaved && !m.deleted); return [...saved, ...legacy, ...drafts].filter(m => (m.treatmentStatus || 'active') === 'active' && (m.name || m.potency || m.qty || m.other)).sort((a, b) => (a.serial || 999999) - (b.serial || 999999)); }
@@ -554,37 +555,63 @@
         fields['question:' + i] = a.answer;
         questionLabels[complaint + ':question:' + i] = a.question;
     } const patient = { ...p.patient, patientId, opening: p.complaint, visitDate: r.created_at.slice(0, 10) }; window.RogilipiMaster.submit({ patientId, snapshot: { id: r.id, patient, selected: [complaint], customConditions: { remote: p.complaint }, complaints: { remote: fields }, physical, mental, menstrual: {}, files: [] }, labels: { selected: [p.complaint], questions: questionLabels } }); return true; }
-    function onlineInboxHtml() { return `<details class="rl-online-inbox" ${onlineInbox.busy || onlineInbox.status || onlineInbox.rows.length ? 'open' : ''}><summary>অনলাইনে জমা দেওয়া কেস</summary><div class="rl-inline-entry"><input id="rlOnlineQuery" type="search" maxlength="100" value="${safe(onlineInbox.q)}" placeholder="অনলাইন কেস খুঁজুন"><button data-action="cleanOnlineLoad" ${onlineInbox.busy ? 'disabled' : ''}>খুঁজুন / রিফ্রেশ</button></div><p class="tiny muted" role="status">${safe(onlineInbox.status || 'অনলাইন কেস দেখতে রিফ্রেশ করুন।')}</p><div class="v6-inbox-scroll" style="max-height:320px;overflow:auto">${onlineInbox.rows.map((r, i) => { const id = 'ONLINE-' + r.id, imported = window.RogilipiMaster?.get(id); return `<div class="v9-inbox-item"><div><strong>${safe(r.payload?.patient?.name || r.payload?.snapshot?.patient?.name || 'রোগী')}</strong><small>${safe(r.payload?.complaint || (r.payload?.labels?.selected || []).join(', '))} · ${safe(displayDate(r.created_at))}</small></div><button type="button" class="button button-small button-line" data-action="cleanOnlineOpen" data-index="${i}">${imported ? 'খুলুন' : 'যুক্ত করে খুলুন'}</button></div>`; }).join('')}</div><div class="action-row"><button data-action="cleanOnlinePrev" ${onlineInbox.busy || !onlineInbox.page ? 'disabled' : ''}>আগের ২০</button><button data-action="cleanOnlineNext" ${onlineInbox.busy || !onlineInbox.more ? 'disabled' : ''}>পরের ২০</button><a href="/admin/">Online Inbox</a></div><small>অনলাইনের কেস স্থানীয়ভাবে যুক্ত করে সম্পাদনা করুন। সার্ভারের মূল জমা অপরিবর্তিত থাকে।</small></details>`; }
-    async function loadCleanOnline(page = 0, q = '') { const epoch = ++onlineInbox.epoch; onlineInbox = { ...onlineInbox, busy: true, status: 'লোড হচ্ছে…', rows: [], q, page, more: false }; renderRx(); try {
-        const r = await fetch('/api/cases-page?' + new URLSearchParams({ page: String(page), q }), { cache: 'no-store', credentials: 'same-origin' });
-        if (epoch !== onlineInbox.epoch)
+    // Local finalized records remain history; cloud completion is retried from the doctor device.
+    function rlIsCompleted(r) { return r?.inbox === 'completed' || !!r?.completedAt || !!window.RogilipiCloudHistory?.isCloudCompleted(r?.id); }
+    function rlPendingLocal() { return (window.RogilipiMaster?.list() || []).filter(r => !rlIsCompleted(r)); }
+    function rlQuickLocal() { const q = rxQuickQuery.trim(); return rlPendingLocal().filter(r => !q || smartSearch?.matchPatient(q, r.patient, r.id) || smartSearch?.searchMatch(q, r.labels?.selected || [])); }
+    function rlRemoteVisible() { const local = new Set((window.RogilipiMaster?.list() || []).map(r => r.id)); return onlineInbox.rows.filter(r => !local.has('ONLINE-' + r.id)); }
+    async function syncCompletedOnline() {
+        // Cloud History and online completion are committed atomically by the server.
+        const result = await window.RogilipiCloudHistory?.sync();
+        return result?.ok === true;
+    }
+    async function loadCleanOnline(page = 0, q = rxQuickQuery, reset = true) {
+        if (onlineInbox.busy && !reset)
             return;
-        if (r.status === 403 || r.status === 401)
-            throw Error('অনলাইন কেসের জন্য চিকিৎসকের লগইন প্রয়োজন।');
-        const data = await r.json();
-        if (!r.ok || !Array.isArray(data.rows))
-            throw Error('অনলাইন কেস লোড হয়নি।');
-        onlineInbox = { ...onlineInbox, rows: data.rows, more: data.hasNext === true, status: bn(data.rows.length) + 'টি অনলাইন কেস' };
-    }
-    catch (e) {
-        if (epoch === onlineInbox.epoch)
-            onlineInbox.status = String(e.message || 'সংযোগ নেই');
-    }
-    finally {
-        if (epoch === onlineInbox.epoch) {
-            onlineInbox.busy = false;
-            if (rxWorkspaceOpen === 'inbox')
-                renderRx();
+        const epoch = ++onlineInbox.epoch;
+        if (reset)
+            onlineInbox = { ...onlineInbox, rows: [], page: 0, q, more: true, status: '', busy: true, epoch };
+        else
+            onlineInbox.busy = true;
+        try {
+            const synced = await syncCompletedOnline();
+            if (epoch !== onlineInbox.epoch)
+                return;
+            const target = (rxQuickPage + 1) * 5 + 1;
+            while (onlineInbox.more && (!onlineInbox.page || rlQuickLocal().length + rlRemoteVisible().length < target)) {
+                const r = await fetch('/api/cases-page?' + new URLSearchParams({ page: String(onlineInbox.page), q: onlineInbox.q }), { cache: 'no-store', credentials: 'same-origin' });
+                if (epoch !== onlineInbox.epoch)
+                    return;
+                const data = await r.json();
+                if (!r.ok || !Array.isArray(data.rows))
+                    throw Error('অনলাইন কেস লোড হয়নি। লগইন, সংযোগ ও SQL সেটআপ যাচাই করুন।');
+                const ids = new Set(onlineInbox.rows.map(x => x.id));
+                onlineInbox.rows.push(...data.rows.filter(x => !ids.has(x.id)));
+                onlineInbox.page++;
+                onlineInbox.more = data.hasNext === true;
+            }
+            onlineInbox.status = synced ? '' : 'কিছু সম্পন্ন কেসের অনলাইন স্ট্যাটাস সিঙ্ক হয়নি। রিফ্রেশ করে আবার চেষ্টা করুন।';
         }
-    } }
+        catch (e) {
+            if (epoch === onlineInbox.epoch)
+                onlineInbox.status = String(e.message || 'সংযোগ নেই');
+        }
+        finally {
+            if (epoch === onlineInbox.epoch) {
+                onlineInbox.busy = false;
+                if (rxWorkspaceOpen === 'inbox')
+                    renderRx();
+            }
+        }
+    }
     function quickInboxHtml() {
-        const all = window.RogilipiMaster?.list() || [], q = rxQuickQuery.trim();
-        const status = r => { const rx = state.caseWorking?.patientId === r.id ? state : savedRecords.find(x => x.caseWorking?.patientId === r.id); return rx && (rx.medicines.some(m => !m.entrySaved && (m.name || combinedRule(m))) || rx.advice || rx.followUp) ? 'draft' : r.inbox === 'completed' ? 'completed' : r.inbox === 'new' ? 'new' : 'review'; };
-        const rows = all.filter(r => (rxQuickFilter === 'all' || status(r) === rxQuickFilter) && (!q || (smartSearch?.matchPatient(q, r.patient, r.id) || smartSearch?.searchMatch(q, r.labels?.selected || []))));
-        const pages = Math.max(1, Math.ceil(rows.length / 20));
-        rxQuickPage = Math.min(rxQuickPage, pages - 1);
-        const items = rows.slice(rxQuickPage * 20, rxQuickPage * 20 + 20), names = { new: 'নতুন', review: 'পর্যালোচিত', draft: 'অসমাপ্ত', completed: 'সম্পন্ন' };
-        return `<details class="rx-main-accordion" name="rx-v6-workspace" data-v6-panel="inbox" ${rxWorkspaceOpen === 'inbox' ? 'open' : ''}><summary><strong>জমা দেওয়া Case Taking · ${bn(all.length)}টি</strong><small>${bn(all.filter(r => status(r) === 'new').length)} নতুন</small></summary><div class="rx-main-body">${onlineInboxHtml()}<div class="rl-inline-entry"><input id="v6QuickQuery" type="search" value="${safe(rxQuickQuery)}" placeholder="নাম / মোবাইল / রোগ" aria-label="কেস খুঁজুন"><button type="button" data-action="v6QuickSearch">খুঁজুন</button></div><select id="rlInboxFilter" aria-label="কেস ফিল্টার">${Object.entries({ all: 'সব', ...names }).map(([k, v]) => `<option value="${k}" ${rxQuickFilter === k ? 'selected' : ''}>${v}</option>`).join('')}</select><p class="tiny muted">${bn(rows.length)}টি মিলেছে · প্রতি পৃষ্ঠায় ২০টি</p><div class="v6-inbox-scroll" style="max-height:320px;overflow:auto" tabindex="0">${items.map(r => `<div class="v9-inbox-item"><button type="button" class="rl-inbox-select" data-action="v6QuickOpen" data-id="${safe(r.id)}"><strong>${safe(r.patient?.name || r.id)} · ${names[status(r)]}</strong><small>${safe([r.patient?.age, r.patient?.gender, r.patient?.phone].filter(Boolean).join(' · '))}</small><small>${safe((r.labels?.selected || []).join(', '))} · ${safe(displayDate(r.current?.patient?.visitDate || r.updatedAt))}</small></button></div>`).join('') || '<p>কেস পাওয়া যায়নি।</p>'}</div><div class="action-row"><button type="button" class="button button-small button-line" data-action="v6QuickPrev" ${rxQuickPage === 0 ? 'disabled' : ''}>আগের ২০</button><small>${bn(rxQuickPage + 1)} / ${bn(pages)}</small><button type="button" class="button button-small button-line" data-action="v6QuickNext" ${rxQuickPage + 1 >= pages ? 'disabled' : ''}>পরের ২০</button></div></div></details>`;
+        const local = rlQuickLocal(), remote = rlRemoteVisible(), all = rlPendingLocal();
+        const rows = [...local.map(r => ({ r, remote: false })), ...remote.map(r => ({ r, remote: true }))];
+        const pages = Math.max(1, Math.ceil(rows.length / 5));
+        if (!onlineInbox.more)
+            rxQuickPage = Math.min(rxQuickPage, pages - 1);
+        const items = rows.slice(rxQuickPage * 5, rxQuickPage * 5 + 5);
+        return `<details class="rx-main-accordion" name="rx-v6-workspace" data-v6-panel="inbox" ${rxWorkspaceOpen === 'inbox' ? 'open' : ''}><summary><strong>Internal Inbox</strong><small>${bn(local.length + remote.length)}${onlineInbox.more ? '+' : ''} কেস</small></summary><div class="rx-main-body"><div class="rl-inline-entry"><input id="v6QuickQuery" type="search" maxlength="100" value="${safe(rxQuickQuery)}" placeholder="নাম / মোবাইল / রোগ" aria-label="কেস খুঁজুন"><button type="button" data-action="v6QuickSearch" ${onlineInbox.busy ? 'disabled' : ''}>খুঁজুন / রিফ্রেশ</button></div><p class="tiny muted" role="status">${safe(onlineInbox.busy ? 'লোড হচ্ছে…' : onlineInbox.status)} · প্রতি পৃষ্ঠায় ৫টি</p><div class="v6-inbox-scroll" style="max-height:320px;overflow:auto" tabindex="0">${items.map(({ r, remote: isRemote }) => isRemote ? `<div class="v9-inbox-item"><button type="button" class="rl-inbox-select" data-action="cleanOnlineOpen" data-index="${onlineInbox.rows.indexOf(r)}"><strong>${safe(r.payload?.patient?.name || 'রোগী')} · Online</strong><small>${safe(r.payload?.complaint || '')} · ${safe(displayDate(r.created_at))}</small></button></div>` : `<div class="v9-inbox-item"><button type="button" class="rl-inbox-select" data-action="v6QuickOpen" data-id="${safe(r.id)}"><strong>${safe(r.patient?.name || r.id)} · ${r.id.startsWith('ONLINE-') ? 'Online' : 'Local / Chamber'}</strong><small>${safe([r.patient?.age, r.patient?.gender, r.patient?.phone].filter(Boolean).join(' · '))}</small><small>${safe((r.labels?.selected || []).join(', '))} · ${safe(displayDate(r.current?.patient?.visitDate || r.updatedAt))}</small></button></div>`).join('') || '<p>কেস পাওয়া যায়নি।</p>'}</div><div class="action-row"><button type="button" class="button button-small button-line" data-action="v6QuickPrev" ${onlineInbox.busy || rxQuickPage === 0 ? 'disabled' : ''}>আগের ৫</button><small>পৃষ্ঠা ${bn(rxQuickPage + 1)}</small><button type="button" class="button button-small button-line" data-action="v6QuickNext" ${onlineInbox.busy || (!onlineInbox.more && rxQuickPage + 1 >= pages) ? 'disabled' : ''}>পরের ৫</button></div></div></details>`;
     }
     const aiReportProviders = ['ChatGPT', 'Gemini', 'Claude', 'Grok'];
     let aiReportView = { key: '', rows: [] };
@@ -715,7 +742,7 @@
             const p = item.master?.patient || item.rx?.caseWorking || {};
             const name = p.name || p.patientName || patientTitle(item.rx || {});
             const latest = item.master?.updatedAt || item.rx?.date || item.rx?.createdAt || '';
-            const completed = item.master ? item.master.inbox === 'completed' : item.rx?.status === 'final';
+            const completed = item.master ? rlIsCompleted(item.master) : item.rx?.status === 'final';
             return { ...item, patient: p, name, latest, completed };
         });
         const filtered = records.filter(r => {
@@ -769,20 +796,8 @@
         document.querySelector(`.tabbar [data-tab="${tab}"]`)?.classList.toggle('active', activeTab === tab);
     } }
     function v9InboxHtml(existing) {
-        const all = existing || window.RogilipiMaster?.list() || [], trash = window.RogilipiMaster?.trashList() || [];
-        const pending = all.filter(r => r.inbox !== 'completed'), completed = all.filter(r => r.inbox === 'completed');
-        const newCount = pending.filter(r => r.inbox === 'new').length;
-        const pages = Math.max(1, Math.ceil(pending.length / 20));
-        inboxPage = Math.min(inboxPage, pages - 1);
-        const activeView = { index: inboxPage, pages, total: pending.length, items: pending.slice(inboxPage * 20, inboxPage * 20 + 20) };
-        const followCount = pending.filter(r => (r.visits || []).length > 1).length;
-        const matching = completed.filter(r => (smartSearch?.matchPatient(archiveFilter, r.patient, r.id) ?? true) || smartSearch?.searchMatch(archiveFilter, r.labels?.selected || [])).sort((a, b) => archiveSort === 'oldest' ? String(a.updatedAt || '').localeCompare(String(b.updatedAt || '')) : String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-        const view = smartSearch.page(matching, archivePage);
-        archivePage = view.index;
-        const item = (r, done = false) => { const short = smartAlias(r.id); return `<div class="v9-inbox-item"><div><strong>${safe(r.patient?.name || r.id)}</strong><small>${short ? `<b class="v1024-short-id">${safe(short)}</b> · ` : ''}${safe(r.patient?.age || 'বয়স নেই')} · ${safe(r.patient?.phone || 'মোবাইল নেই')} · ${safe(r.patient?.address || 'ঠিকানা নেই')}</small><small>${safe(r.labels?.selected?.join(', ') || '')} · ${(r.visits || []).length}টি ভিজিট</small><span class="pill">${done ? 'Completed' : (r.visits || []).length > 1 ? 'Follow-up' : r.inbox === 'new' ? 'New Case' : 'Review / Draft'}</span></div><div class="v1024-inline-actions">${short ? `<button type="button" class="button button-small button-line" data-action="copySmartId" data-id="${safe(short)}" aria-label="Smart ID কপি">⧉ Copy</button>` : ''}<button type="button" class="button button-small ${!done && r.inbox === 'new' ? 'button-green' : 'button-line'}" data-action="v9OpenInbox" data-id="${safe(r.id)}">${done ? 'রোগীর রেকর্ড খুলুন' : 'কেস খুলুন'}</button>${done ? '' : `<button type="button" class="button button-small button-line" data-action="v9DeleteMaster" data-id="${safe(r.id)}" aria-label="কেস Recycle Bin-এ রাখুন">🗑</button>`}</div></div>`; };
-        return `<section class="card v9-inbox"><div class="section-title">📥 Doctor Case Inbox · ${bn(pending.length)}টি সক্রিয়</div><a class="button button-small button-line" href="/admin/">অনলাইন জমা দেওয়া কেস খুলুন</a><p class="tiny muted">নতুন ${bn(newCount)} · Follow-up ${bn(followCount)} · Draft/Review ${bn(pending.length - newCount)}। এটি এই ব্রাউজারের Inbox; Cloud Sync নয়।</p><details id="v6ActiveInbox" ${inboxOpen ? 'open' : ''}><summary>জমা দেওয়া Case Taking · ${bn(pending.length)}টি</summary><div class="v6-inbox-scroll" style="max-height:320px;overflow:auto" tabindex="0">${activeView.items.map(r => item(r)).join('') || '<p class="tiny muted">সক্রিয় কেস নেই।</p>'}</div>${searchPager('inbox', activeView)}</details>
- <details class="v10-completed-archive v10-search-accordion" id="completedSearchAccordion" ${archiveSearchOpen ? 'open' : ''}><summary>✓ Completed Archive · ${bn(completed.length)}টি <span aria-hidden="true">⌕</span></summary><div class="v10-search-body"><label class="field">শুধু Completed Case খুঁজুন<input id="archiveSearch" type="search" value="${safe(archiveFilter)}" placeholder="নাম / Smart ID / পুরোনো ID / মোবাইল / ঠিকানা" autocomplete="off"></label><label class="field">সাজান<select id="archiveSort"><option value="newest" ${archiveSort === 'newest' ? 'selected' : ''}>সর্বশেষ আগে</option><option value="oldest" ${archiveSort === 'oldest' ? 'selected' : ''}>পুরোনো আগে</option></select></label><small class="v1024-result-summary">মোট ${bn(view.total)} জন মিলেছে · প্রতি পৃষ্ঠায় সর্বোচ্চ ১০ জন</small><div id="archiveResults">${view.items.map(r => item(r, true)).join('') || '<p class="tiny muted">কোনো সম্পন্ন Case পাওয়া যায়নি।</p>'}</div>${searchPager('archive', view)}</div></details>
- ${trash.length ? `<details><summary>🗑 রোগীলিপি Recycle Bin (${trash.length})</summary>${trash.map(r => `<div class="v9-inbox-item"><span>${safe(r.patient?.name || r.id)} · ${safe(r.id)}</span><button class="button button-small button-line" type="button" data-action="v9RestoreMaster" data-id="${safe(r.id)}">Restore</button><button type="button" class="button button-small button-line" data-action="permanentTrash" data-id="${safe(r.id)}">Permanent Delete</button></div>`).join('')}</details>` : ''}</section>`;
+        const trash = window.RogilipiMaster?.trashList() || [];
+        return `${trash.length ? `<details><summary>🗑 রোগীলিপি Recycle Bin (${trash.length})</summary>${trash.map(r => `<div class="v9-inbox-item"><span>${safe(r.patient?.name || r.id)} · ${safe(r.id)}</span><button class="button button-small button-line" type="button" data-action="v9RestoreMaster" data-id="${safe(r.id)}">Restore</button><button type="button" class="button button-small button-line" data-action="permanentTrash" data-id="${safe(r.id)}">Permanent Delete</button></div>`).join('')}</details>` : ''}`;
     }
     function openV9Inbox(id) {
         inboxOpen = false;
@@ -965,11 +980,21 @@
                 window.RogilipiMaster?.markCompleted(state.caseWorking.patientId);
             }
             catch (err) {
-                console.warn('Case inbox status update failed', err);
+                renderAll();
+                return toast('প্রেসক্রিপশন সেভ হয়েছে, কিন্তু Inbox স্ট্যাটাস সেভ হয়নি। স্টোরেজ যাচাই করুন।');
             }
+        onlineInbox.epoch++;
+        onlineInbox.rows = [];
+        onlineInbox.busy = false;
+        onlineInbox.page = 0;
+        onlineInbox.more = false;
+        onlineInbox.status = '';
+        rxQuickPage = 0;
+        void syncCompletedOnline().then(ok => { if (!ok)
+            toast('প্রেসক্রিপশন স্থানীয়ভাবে সেভ হয়েছে; অনলাইন স্ট্যাটাস সিঙ্ক বাকি।'); });
         editingFinalEntryId = null;
         renderAll();
-        toast('প্রেসক্রিপশন সংরক্ষিত হয়েছে · কেস Completed Archive-এ।');
+        toast('প্রেসক্রিপশন সংরক্ষিত হয়েছে · কেস Patient History-তে।');
     }
     function copyNew(id) { if (id && state.id !== id)
         loadRecord(id); editingMedId = null; activeTab = 'rx'; persist(); renderAll(); toast('একই রোগীর জন্য নতুন তারিখের চিকিৎসা এন্ট্রি প্রস্তুত। পুরোনো ওষুধ অপরিবর্তিত।'); }
@@ -1606,15 +1631,17 @@
             return;
         }
         if (action === 'v6QuickSearch') {
-            rxQuickQuery = $('v6QuickQuery')?.value || '';
+            rxQuickQuery = $('v6QuickQuery')?.value?.trim() || '';
             rxQuickPage = 0;
             rxWorkspaceOpen = 'inbox';
+            void loadCleanOnline(0, rxQuickQuery, true);
             renderRx();
             return;
         }
         if (action === 'v6QuickPrev' || action === 'v6QuickNext') {
             rxQuickPage = Math.max(0, rxQuickPage + (action === 'v6QuickNext' ? 1 : -1));
             rxWorkspaceOpen = 'inbox';
+            void loadCleanOnline(0, rxQuickQuery, false);
             renderRx();
             return;
         }
@@ -1967,8 +1994,9 @@
         d.close(); d?.remove(); smartViewModel = null; smartViewPatient = ''; }
     function smartViewDialog() { if (!state.caseWorking)
         return; closeSmartView(); const d = document.createElement('dialog'); d.id = 'rlSmartView'; d.className = 'dialog rl-smart-view'; d.innerHTML = `<div class="dialog-head"><h2>View</h2><button class="close" data-action="smartViewClose" aria-label="ফিরুন">×</button></div><div class="rl-view-choices"><button class="button button-green" data-action="smartViewChoose" data-kind="full">সম্পূর্ণ Case Taking সহ Prescription</button><button class="button button-line" data-action="smartViewChoose" data-kind="patient">শুধু Prescription</button></div><button class="button button-line" data-action="smartViewClose">← প্রেসক্রিপশনে ফিরুন</button>`; document.body.append(d); d.addEventListener('cancel', e => { e.preventDefault(); closeSmartView(); }); d.showModal(); }
+    function rlSmartPreview(model) { const p = model.patient, dr = model.doctor; const line = (label, value) => value ? `<div><b>${label}:</b> ${safe(value)}</div>` : ''; return `<header class="rl-paper-head"><h3>${safe(dr.name || 'চিকিৎসক')}</h3><div>${safe([dr.degree, dr.designation].filter(Boolean).join(' · '))}</div>${line('রেজি.', dr.reg)}<small>${safe([dr.chamber, dr.address, dr.phone].filter(Boolean).join(' · '))}</small></header><section class="rl-paper-patient">${line('নাম', p.patientName)}${line('বয়স', p.age)}${line('লিঙ্গ', p.gender)}${line('মোবাইল', p.phone || p.contact)}${line('উচ্চতা', p.height)}${line('ওজন', p.weight ? p.weight + ' কেজি' : '')}${line('ঠিকানা', p.address)}${line('তারিখ', displayDate(model.date))}</section>${model.caseSections.map(g => `<section class="rl-paper-case"><h4>${safe(g.title)}</h4>${g.rows.map(r => line(safe(r.label), r.value)).join('')}</section>`).join('')}<div class="rl-paper-rx">℞</div>${model.medicines.map(g => `<section class="rl-paper-meds"><h4>${safe(g.type)}</h4>${g.items.map(m => `<div class="rl-paper-med"><b>${safe(m.serial)}. ${safe(m.name)}</b><div>${safe(m.directions)}</div></div>`).join('')}${line('পরামর্শ', g.advice)}${line('পরবর্তী সাক্ষাৎ', g.followUp)}</section>`).join('')}<footer class="rl-paper-foot"><small>চিকিৎসকের যাচাইকৃত নির্দেশনা অনুযায়ী চলুন।</small><b>${safe(dr.signature || dr.name || '')}</b>${line('চেম্বার', dr.chamber)}${line('যোগাযোগ', dr.whatsapp || dr.phone)}${line('সময়', dr.hours)}</footer>`; }
     function smartViewChoose(kind) { const d = $('rlSmartView'); if (!d || !state.caseWorking)
-        return; smartViewKind = kind === 'patient' ? 'patient' : 'full'; smartViewModel = pdfModel(smartViewKind); smartViewPatient = state.id; const model = smartViewModel; d.innerHTML = `<div class="dialog-head"><h2>${smartViewKind === 'full' ? 'সম্পূর্ণ Case Taking সহ Prescription' : 'শুধু Prescription'}</h2><button class="close" data-action="smartViewClose" aria-label="ফিরুন">×</button></div><article class="rl-view-document" id="rlSmartPrint">${safe(modelText(model)).replace(/\n/g, '<br>')}</article>${model.draft ? '<p role="status">খসড়া রয়েছে — PDF, Print ও Share করার আগে চূড়ান্ত করুন।</p>' : ''}<div class="rl-view-actions">${['Copy', 'PDF', 'Print', 'Share'].map(a => `<button class="button button-line" data-action="smartViewExport" data-kind="${a}" ${model.draft ? 'disabled' : ''}>${a}</button>`).join('')}</div><button class="button button-line" data-action="smartViewClose">← প্রেসক্রিপশনে ফিরুন</button>`; }
+        return; smartViewKind = kind === 'patient' ? 'patient' : 'full'; smartViewModel = pdfModel(smartViewKind); smartViewPatient = state.id; const model = smartViewModel; d.innerHTML = `<div class="dialog-head"><h2>${smartViewKind === 'full' ? 'সম্পূর্ণ Case Taking সহ Prescription' : 'শুধু Prescription'}</h2><button class="close" data-action="smartViewClose" aria-label="ফিরুন">×</button></div><article class="rl-view-document" id="rlSmartPrint">${rlSmartPreview(model)}</article>${model.draft ? '<p role="status">খসড়া রয়েছে — PDF, Print ও Share করার আগে চূড়ান্ত করুন।</p>' : ''}<div class="rl-view-actions">${['Copy', 'PDF', 'Print', 'Share'].map(a => `<button class="button button-line" data-action="smartViewExport" data-kind="${a}" ${model.draft ? 'disabled' : ''}>${a}</button>`).join('')}</div><button class="button button-line" data-action="smartViewClose">← প্রেসক্রিপশনে ফিরুন</button>`; }
     async function smartViewExport(action) { if (smartExportBusy || !smartViewModel || smartViewPatient !== state.id || smartViewModel.draft)
         return; const model = smartViewModel, kind = smartViewKind; if (action === 'Share' && !confirm('নির্বাচিত রোগীর এই ডকুমেন্ট শেয়ার করার অনুমতি আছে?'))
         return; smartExportBusy = true; try {
@@ -2235,13 +2263,14 @@
             window.RogilipiRxView.shell();
         else
             document.body.innerHTML = baseHtml();
-        document.querySelector('.top-actions')?.insertAdjacentHTML('beforeend', '<details class="rl-top-menu"><summary aria-label="মেনু">⋮</summary><div class="rl-rule-pop"><button data-action="profile">ডা. তথ্য ও চেম্বার</button><button data-action="new">নতুন রোগী</button><button data-tab="history">রোগী খুঁজুন / Trash</button><button data-tab="case">রোগীলিপি / কেস</button><button data-tab="rx">প্রেসক্রিপশন লিখুন</button><a href="/offline-doctor/">অফলাইন চেম্বার</a><button data-action="uploadRxReport">রিপোর্ট আপলোড</button><button data-action="exportBackup">Backup</button><button data-action="importBackup">Restore Backup</button><a href="/admin/">Online Inbox / Logout</a></div></details>');
+        document.querySelector('.top-actions')?.insertAdjacentHTML('beforeend', '<details class="rl-top-menu"><summary aria-label="মেনু">⋮</summary><div class="rl-rule-pop"><button data-action="profile">ডা. তথ্য ও চেম্বার</button><button data-action="new">নতুন রোগী</button><button data-tab="history">রোগী খুঁজুন / Trash</button><button data-tab="case">রোগীলিপি / কেস</button><button data-tab="rx">প্রেসক্রিপশন লিখুন</button><a href="/offline-doctor/">অফলাইন চেম্বার</a><button data-action="uploadRxReport">রিপোর্ট আপলোড</button><button data-action="exportBackup">Backup</button><button data-action="importBackup">Restore Backup</button></div></details>');
         const statusbar = document.querySelector('.statusbar');
         statusbar?.insertAdjacentHTML('beforeend', '<span id="rlConnectionStatus" class="tiny muted" role="status"></span>');
         const updateConnection = () => { const el = $('rlConnectionStatus'); if (el)
             el.textContent = navigator.onLine ? '● অনলাইন' : '○ অফলাইন'; };
         updateConnection();
         addEventListener('online', updateConnection);
+        addEventListener('online', () => { void syncCompletedOnline(); });
         addEventListener('offline', updateConnection);
         document.querySelector('.preview-top')?.insertAdjacentHTML('afterbegin', '<button class="button button-line rl-preview-back" data-action="mobileEditor">← লিখুন</button>');
         restoreRepertoryCandidateInbox();
@@ -2252,6 +2281,9 @@
             if (part.matches?.('details[data-v6-panel]') && part.isConnected) {
                 if (part.open) {
                     rxWorkspaceOpen = part.dataset.v6Panel;
+                    if (rxWorkspaceOpen === 'inbox' && !onlineInbox.busy && !onlineInbox.page && !onlineInbox.status) {
+                        void loadCleanOnline(0, rxQuickQuery, true);
+                    }
                     for (const other of document.querySelectorAll('details[data-v6-panel]'))
                         if (other !== part && other.open)
                             other.open = false;
@@ -2367,6 +2399,23 @@
         $('profileDialog').addEventListener('click', e => { if (e.target === $('profileDialog'))
             $('profileDialog').close(); });
         receiveCaseTransfer();
+        // Repair previously finalized local cases whose edit changed the old inbox flag.
+        for (const r of window.RogilipiMaster?.list() || []) {
+            if (r.completedAt && r.inbox !== 'completed') {
+                try {
+                    window.RogilipiMaster.markCompleted(r.id);
+                }
+                catch { }
+            }
+        }
+        if (location.hash === '#inbox') {
+            rxWorkspaceOpen = 'inbox';
+            renderRx();
+            void loadCleanOnline(0, rxQuickQuery, true);
+        }
+        else
+            void syncCompletedOnline();
+        window.RogilipiCloudHistory?.start();
     }
     init();
 })();
