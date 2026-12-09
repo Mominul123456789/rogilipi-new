@@ -49,6 +49,18 @@ export default async(req,context)=>{const c=env();if(!c.url||!c.key||!c.uid)retu
  if(r.ok&&r.data===false)return json({error:'জমার সীমা অতিক্রম হয়েছে। পরে আবার চেষ্টা করুন।'},429);
  console.warn('RL_SUBMIT_DIAG',JSON.stringify({status:r.status,result:typeof r.data,code:/^(PGRST[0-9]{3}|[A-Z0-9]{5})$/.test(r.data?.code||'')?r.data.code:'none',keyType:c.service.startsWith('sb_secret_')?'secret':'legacy-or-other'}));
  return json({error:'সার্ভারে কেস সংরক্ষণ করা যায়নি। পরে আবার চেষ্টা করুন।'},503);}
+ if(action==='permanent-delete'&&method==='POST'){
+  const owner=await auth(c,admin);if(!owner)return json({error:'চিকিৎসকের লগইন প্রয়োজন।'},403);
+  const b=await body(req),uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if(!Array.isArray(b.ids)||b.ids.length>150||b.ids.some(id=>typeof id!=='string'||!uuid.test(id))||typeof b.password!=='string'||!b.password||b.password.length>1024)return json({error:'সঠিক রেকর্ড ও পাসওয়ার্ড প্রয়োজন।'},400);
+  if(!owner.email||!c.service)return json({error:'সার্ভার সেটআপ প্রয়োজন।'},503);
+  const check=await call(c,'/auth/v1/token?grant_type=password',{method:'POST',body:{email:owner.email,password:b.password}});
+  if(!check.ok||check.data?.user?.id!==c.uid||!await auth(c,check.data?.access_token))return json({error:'পাসওয়ার্ড যাচাই ব্যর্থ।'},401);
+  const r=await call(c,'/rest/v1/rpc/rl_permanently_delete_cases',{method:'POST',token:c.service,key:c.service,body:{p_ids:[...new Set(b.ids)]}});
+  if(r.ok&&r.data===true)return json({ok:true});
+  if(r.ok&&r.data===false)return json({error:'সংরক্ষিত এনক্রিপ্টেড চিকিৎসা রেকর্ড আছে; ডিলেট বন্ধ।'},409);
+  return json({error:'স্থায়ী ডিলেট নিশ্চিত হয়নি; SQL migration পরীক্ষা করুন।'},503);
+ }
  if(action==='offline-grant'&&method==='GET'){if(!await auth(c,admin))return json({error:'Admin login required'},403);return json({uid:c.uid,until:Date.now()+WEEK*1000});}
  if(action==='offline-record'&&method==='GET'){if(!await auth(c,admin))return json({error:'Admin login required'},403);const r=await call(c,'/rest/v1/rl_offline_records?select=id,record_id,salt,iv,cipher,created_at&order=created_at.desc&limit=50',{token:admin});return r.ok?json(r.data):json({error:'Encrypted backups unavailable; check V5 SQL setup'},503);}
  if(action==='offline-record'&&method==='POST'){
@@ -62,6 +74,19 @@ export default async(req,context)=>{const c=env();if(!c.url||!c.key||!c.uid)retu
   if(r.ok)return json({ok:true,id:b.id});
   if(r.status===409){const existing=await call(c,'/rest/v1/rl_offline_records?select=id,record_id,salt&id=eq.'+b.id,{token:admin});if(existing.ok&&existing.data?.[0]?.id===b.id&&existing.data[0].record_id===b.recordId&&existing.data[0].salt===b.salt)return json({ok:true,id:b.id});}
   return json({error:'Encrypted backup not saved; check V5 SQL setup'},503);
+ }
+ if(action==='cases-page'&&method==='GET'){
+  if(!await auth(c,admin))return json({error:'Admin login required'},403);
+  const raw=url.searchParams.get('page')||'0',page=Number(raw),q=(url.searchParams.get('q')||'').trim();
+  if(!/^\d{1,5}$/.test(raw)||!Number.isSafeInteger(page)||page>5000||q.length>100||! /^[\p{L}\p{M}\p{N} .+\-]*$/u.test(q))return json({error:'Invalid search'},400);
+  const params=new URLSearchParams({select:'id,created_at,payload',order:'created_at.desc,id.desc',limit:'21',offset:String(page*20)});
+  if(q){ // Quote the PostgREST filter value; escape LIKE wildcard and filter grammar characters.
+   const pattern='"*'+q.replace(/[\\%_*"(),]/g,m=>'\\'+m)+'*"';
+   params.set('or',['payload->patient->>name','payload->patient->>phone','payload->>complaint'].map(k=>k+'.ilike.'+pattern).join(','));
+   params.set('or','('+params.get('or')+')');
+  }
+  const r=await call(c,'/rest/v1/rl_cases?'+params.toString(),{token:admin});
+  return r.ok&&Array.isArray(r.data)?json({rows:r.data.slice(0,20),hasNext:r.data.length>20,page}):json({error:'কেস লোড হয়নি'},503);
  }
  if(action==='cases'&&method==='GET'){if(!await auth(c,admin))return json({error:'Admin login required'},403);const r=await call(c,'/rest/v1/rl_cases?select=id,created_at,payload&order=created_at.desc&limit=100',{token:admin});return r.ok?json(r.data):json({error:'কেস লোড হয়নি'},503);}
  return json({error:'Not found'},404);

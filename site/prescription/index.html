@@ -150,9 +150,9 @@
 @media(max-width:420px){.rx-share-grid{grid-template-columns:1fr 1fr}.rx-compact-row{grid-template-columns:minmax(75px,33%) minmax(0,1fr)}.rx-smart-mode-head small{font-size:9px}}
 @media print{.rx-compact-clinical details{display:block!important}.rx-compact-clinical .rx-compact-rows{display:grid!important}}
 </style>
-<link rel="stylesheet" href="../master-engine/master.css">
-<link rel="stylesheet" href="/pwa/nav.css"></head>
-<body><div id="react-nav"></div>
+<link rel="stylesheet" href="../assets/rx-layout.css">
+<link rel="stylesheet" href="/pwa/nav.css"><style>@media screen{.topbar{background:linear-gradient(125deg,#032e2b,#07574c)}.emblem{box-shadow:0 3px 0 #a88949}.tab-content{min-height:0}.rx-main-accordion>summary,.rx-smart-case-panel>summary,.v10-search-accordion>summary{min-height:44px;padding:10px 12px;background:#edf6f1;color:#164b40}.rx-main-accordion,.work-pane,.preview-pane{border-radius:13px}.rx-main-accordion>summary strong,.rx-complete-case>summary strong{font-size:14px}.rx-smart-sticky-actions{padding-bottom:max(10px,env(safe-area-inset-bottom))}.history-list{max-height:48vh;overflow:auto;overscroll-behavior:contain}.v6-inbox-scroll{overscroll-behavior:contain}.button:focus-visible,summary:focus-visible{outline:3px solid #087969;outline-offset:2px}@media(max-width:650px){.tab-content{padding:10px}.main-layout{padding-bottom:calc(22px + env(safe-area-inset-bottom))}.rx-main-accordion{margin:8px 0}.rx-patient-sticky{position:relative;top:auto}.rx-smart-sticky-actions{position:static}.button{min-height:44px}.button-small{min-height:36px}}}</style><style>@media screen{[data-v6-panel="analysis"] .master-analysis-panel>.action-row{display:none}.rx-main-accordion[name="rx-v6-workspace"]>summary:after,.rx-smart-case-panel[name="rx-v6-workspace"]>summary:after{content:"⌄";margin-left:auto}.rx-main-accordion[name="rx-v6-workspace"][open]>summary:after,.rx-smart-case-panel[name="rx-v6-workspace"][open]>summary:after{content:"⌃"}}</style><link rel="stylesheet" href="/assets/premium-v6.css?v=6-smart-controls1"></head>
+<body data-rl-page="rx"><div id="react-nav"></div>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
@@ -273,19 +273,13 @@ window.RxPdf = (() => {
   function linesFor(value,maxWidth,size,bold=false){const words=String(value??'').replace(/\r/g,'').split(/\s+/);const lines=[];let current='';font(size,bold);for(const word of words){if(!word)continue;const tryLine=current?current+' '+word:word;if(ctx.measureText(tryLine).width<=maxWidth){current=tryLine;continue;}if(current){lines.push(current);current='';}if(ctx.measureText(word).width<=maxWidth){current=word;continue;}let part='';for(const char of Array.from(word)){if(part&&ctx.measureText(part+char).width>maxWidth){lines.push(part);part=char;}else part+=char;}current=part;}if(current)lines.push(current);return lines.length?lines:[''];}
   function paragraph(value,x,width,size=14,lineHeight=23,bold=false,fill=color.text){const segments=String(value??'').split('\n');for(const segment of segments){const ls=linesFor(segment,width,size,bold);for(const part of ls){ensure(lineHeight);textAt(part,x,y,size,bold,fill);y+=lineHeight;}}}
   function heading(value){ensure(44);textAt(value,PAD,y,15,true,color.deep);y+=26;line(PAD,y,W-PAD,y,color.line);y+=14;}
-  function pair(label,value){if(!String(value||'').trim())return;const width=480;const ls=linesFor(value,width,13);ensure(Math.max(26,ls.length*23+5));textAt(label,PAD,y,12,true,color.deep);let py=y;for(const lineText of ls){textAt(lineText,210,py,13,false);py+=23;}y=Math.max(y+26,py+5);}
-  function doctorHeader(model){const dr=model.doctor||{};textAt(dr.name||'চিকিৎসকের নাম',PAD,y,23,true,color.deep);y+=37;if(dr.degree){textAt(dr.degree,PAD,y,12,false,color.muted);y+=22;}if(dr.reg){textAt('রেজিঃ '+dr.reg,PAD,y,12,false,color.muted);y+=22;}
-    const right=[dr.chamber,dr.address,dr.phone].filter(Boolean);let rightY=PAD+3;for(const item of right){const lines=linesFor(item,220,12);for(const ln of lines){textAt(ln,W-PAD-ctx.measureText(ln).width,rightY,12,false,color.deep);rightY+=21;}}y=Math.max(y,rightY)+20;line(PAD,y,W-PAD,y,color.deep,2);y+=22;
+  function pair(label,value){if(!String(value||'').trim())return;ensure(45);paragraph(label,PAD,W-PAD*2,12,20,true,color.deep);paragraph(value,PAD+10,W-PAD*2-10,13,23,false,color.text);y+=5;}
+  function doctorHeader(model){const dr=model.doctor||{};paragraph(dr.name||'চিকিৎসকের নাম',PAD,W-PAD*2,23,32,true,color.deep);if(dr.degree)paragraph(dr.degree,PAD,W-PAD*2,12,20,false,color.muted);if(dr.designation)paragraph(dr.designation,PAD,W-PAD*2,12,20,false,color.muted);if(dr.reg)paragraph('রেজিঃ '+dr.reg,PAD,W-PAD*2,12,20,false,color.muted);
+    
+    ensure(30);y+=9;line(PAD,y,W-PAD,y,color.deep,2);y+=22;
     const p=model.patient||{};
-    const rows=[`নাম: ${p.patientName||'—'}    বয়স: ${p.age||'—'}    মোবাইল: ${p.phone||(p.contact||'').split(' · ')[0]||'—'}`,
-      `উচ্চতা: ${p.height||'—'}    ওজন: ${p.weight?p.weight+' কেজি':'—'}    ঠিকানা: ${p.address||'—'}`];
-    for(const row of rows){
-      let fontSize=12;
-      font(fontSize,true);
-      while(ctx.measureText(row).width>W-PAD*2&&fontSize>7){fontSize-=0.5;font(fontSize,true);}
-      ensure(23);textAt(row,PAD,y,fontSize,true,color.text);y+=23;
-    }
-    y+=7;line(PAD,y,W-PAD,y);y+=22;
+    for(const row of [`নাম: ${p.patientName||'—'}    বয়স: ${p.age||'—'}`,...(p.gender?[`লিঙ্গ: ${p.gender}`]:[]),`মোবাইল: ${p.phone||(p.contact||'').split(' · ')[0]||'—'}`,`উচ্চতা: ${p.height||'—'}    ওজন: ${p.weight?p.weight+' কেজি':'—'}`,`ঠিকানা: ${p.address||'—'}`])paragraph(row,PAD,W-PAD*2,13,23,true,color.text);
+    ensure(30);y+=7;line(PAD,y,W-PAD,y);y+=22;
   }
   function drawCase(items,groups){
     if(groups?.length){
@@ -304,12 +298,12 @@ window.RxPdf = (() => {
     }
     if(!items?.length)return;heading('রোগীর সম্পূর্ণ রোগীলিপি');items.forEach(item=>pair(item.label,item.value));y+=9;
   }
-  function drawMeds(groups){ensure(43);textAt('Rx',PAD,y,28,true,color.deep);y+=51;for(const group of groups||[]){if(!group.items?.length)continue;ensure(36);textAt(group.type,PAD,y,14,true,color.deep);y+=25;line(PAD,y,W-PAD,y,color.line);y+=10;group.items.forEach((m,index)=>{const nameLines=linesFor(m.name||'নাম লেখা হয়নি',W-PAD*2-38,15,true);const directionLines=linesFor(m.directions||'',W-PAD*2-38,12);const h=20+nameLines.length*24+directionLines.length*20+12;ensure(h);textAt(String(m.serial||index+1)+'.',PAD,y,13,true,color.deep);let my=y;for(const str of nameLines){textAt(str,PAD+34,my,15,true,color.text);my+=24;}for(const str of directionLines){if(str)textAt(str,PAD+34,my,12,false,color.muted);my+=20;}y=my+12;});y+=12;}}
-  function drawAdvice(model){if(!model.advice&&!model.followUp)return;heading('পরামর্শ ও ফলোআপ');if(model.advice)pair('পরামর্শ',model.advice);if(model.followUp)pair('পরবর্তী সাক্ষাৎ',model.followUp);}
-  function footer(model){ensure(112);y+=35;line(PAD,y,W-PAD,y,color.line);y+=16;textAt('চিকিৎসকের যাচাইকৃত নির্দেশনা অনুযায়ী চলুন।',PAD,y,11,false,color.muted);const name=model.doctor?.signature||model.doctor?.name||'চিকিৎসকের স্বাক্ষর';const ls=linesFor(name,240,13,true);let sx=W-PAD-250;let sy=y;for(const ln of ls){textAt(ln,sx,sy,13,true,color.deep);sy+=21;}y=Math.max(y,sy)+15;}
+  function drawMeds(groups){ensure(70);textAt('Rx',PAD,y,28,true,color.deep);y+=51;for(const group of groups||[]){if(!group.items?.length&&!group.advice&&!group.followUp)continue;ensure(65);paragraph(group.type,PAD,W-PAD*2,14,25,true,color.deep);line(PAD,y,W-PAD,y,color.line);y+=10;(group.items||[]).forEach((m,index)=>{ensure(48);paragraph(String(m.serial||index+1)+'. '+(m.name||'নাম লেখা হয়নি'),PAD,W-PAD*2,15,24,true,color.text);paragraph(m.directions||'',PAD+20,W-PAD*2-20,12,20,false,color.muted);y+=12;});if(group.advice)pair('সেবনবিধি ও পরামর্শ',group.advice);if(group.followUp)pair('পরবর্তী সাক্ষাৎ',group.followUp);if(group.doctor?.name)pair('চিকিৎসক',group.doctor.name);y+=12;}}
+  function drawAdvice(model){if(!model.advice&&!model.followUp)return;heading('সেবনবিধি ও পরামর্শ');if(model.advice)pair('সেবনবিধি ও পরামর্শ',model.advice);if(model.followUp)pair('পরবর্তী সাক্ষাৎ',model.followUp);}
+  function footer(model){ensure(90);y+=25;line(PAD,y,W-PAD,y,color.line);y+=16;paragraph('চিকিৎসকের যাচাইকৃত নির্দেশনা অনুযায়ী চলুন।',PAD,W-PAD*2,11,19,false,color.muted);paragraph(model.doctor?.signature||model.doctor?.name||'চিকিৎসকের স্বাক্ষর',PAD,W-PAD*2,13,21,true,color.deep);y+=15;for(const item of [model.doctor?.chamber,model.doctor?.address,model.doctor?.phone,model.doctor?.whatsapp?'WhatsApp: '+model.doctor.whatsapp:'',model.doctor?.hours].filter(Boolean))paragraph(item,PAD,W-PAD*2,12,20,false,color.deep);}
   async function create(model){if(!window.PDFLib?.PDFDocument)throw new Error('PDF লাইব্রেরি লোড হয়নি');await Promise.all([document.fonts.load('400 16px RxBangla'),document.fonts.load('700 16px RxBangla')]);pages=[];newPage();doctorHeader(model);drawCase(model.caseLines,model.caseSections);drawMeds(model.medicines);drawAdvice(model);footer(model);
     for(let i=0;i<pages.length;i++){const pg=pages[i];const old=ctx;ctx=pg.ctx;textAt(`পৃষ্ঠা ${i+1} / ${pages.length}`,W-PAD-95,H-46,10,false,color.muted);ctx=old;}
-    const doc=await PDFLib.PDFDocument.create();for(const pg of pages){const png=await new Promise(resolve=>pg.canvas.toBlob(resolve,'image/png'));if(!png)throw new Error('PDF পৃষ্ঠা প্রস্তুত হয়নি');const embedded=await doc.embedPng(new Uint8Array(await png.arrayBuffer()));const page=doc.addPage([595.28,841.89]);page.drawImage(embedded,{x:0,y:0,width:595.28,height:841.89});}const bytes=await doc.save();return new Blob([bytes],{type:'application/pdf'});
+    const snapshot=pages.slice();const doc=await PDFLib.PDFDocument.create();for(const pg of snapshot){const png=await new Promise(resolve=>pg.canvas.toBlob(resolve,'image/png'));if(!png)throw new Error('PDF পৃষ্ঠা প্রস্তুত হয়নি');const embedded=await doc.embedPng(new Uint8Array(await png.arrayBuffer()));const page=doc.addPage([595.28,841.89]);page.drawImage(embedded,{x:0,y:0,width:595.28,height:841.89});}const bytes=await doc.save();return new Blob([bytes],{type:'application/pdf'});
   }
   return {create};
 })();
@@ -321,12 +315,13 @@ window.RxPdf = (() => {
 <script src="../assets/gemini-handoff.js?v=10250"></script>
 <script src="../assets/v10-report-viewer.js?v=1200"></script>
 <script src="./treatment-records.js?v=1030"></script>
-<script src="../master-engine/integration.js"></script>
+
 <script src="/react/rx-view.js"></script>
+<script src="../assets/permanent-delete.js?v=1"></script>
 <script src="./rx-controller.js"></script>
-<script src="../book-library/knowledge-engine.js?v=10180"></script><script src="../book-library/auto-medicine.js?v=10230"></script>
+
 <script src="/react/public.js" defer></script>
-<script src="../master-engine/offline.js" defer></script>
+
 </body>
 </html>
 

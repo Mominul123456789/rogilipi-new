@@ -43,7 +43,7 @@ namespace RogilipiDraftStorage {
     req.onsuccess=()=>{if(!req.result)return;const record=req.result;if(target==='trash'){to.put({...record,deletedAt:new Date().toISOString()});}else{const {deletedAt,...data}=record;to.put({...data,updatedAt:new Date().toISOString()});}from.delete(id);};
   });}
   export const api={
-    save:(data:DraftRecord)=>op<IDBValidKey>('cases','readwrite',s=>s.put(data)),
+    save:async(data:DraftRecord)=>{if(!('indexedDB' in window))throw Error('IndexedDB unavailable');const raw=localStorage.getItem('rogilipi_v6_purged_ids');const ids=raw?JSON.parse(raw):{};if(Object.prototype.hasOwnProperty.call(ids,'draft:'+data.id)||Object.prototype.hasOwnProperty.call(ids,String(data.patient?.patientId||'')))throw Error('স্থায়ীভাবে ডিলেট করা কেস আর সেভ হবে না।');return op<IDBValidKey>('cases','readwrite',s=>s.put(data));},
     get:(id:string)=>op<DraftRecord|undefined>('cases','readonly',s=>s.get(id)),
     remove:(id:string)=>op<undefined>('cases','readwrite',s=>s.delete(id)),
     list:()=>list('cases'),trash:(id:string)=>move(id,'cases','trash'),

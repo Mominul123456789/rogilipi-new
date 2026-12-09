@@ -1,0 +1,40 @@
+{
+  "changed_files": [
+    "netlify/edge-functions/gate.js",
+    "rl-tests/bookfree.test.mjs",
+    "rl-tests/pwa-install.test.mjs",
+    "rl-tests/royal-ai-art.test.mjs",
+    "rl-tests/v6-premium.test.mjs",
+    "site/admin/index.html",
+    "site/assets/premium-v6.css",
+    "site/case/index.html",
+    "site/index.html",
+    "site/intake/index.html",
+    "site/login/index.html",
+    "site/offline-doctor/index.html",
+    "site/prescription/index.html",
+    "site/prescription/rx-controller.js",
+    "site/pwa/icon-192.png",
+    "site/pwa/icon-512.png",
+    "site/pwa/manifest.webmanifest",
+    "site/pwa/nav.css",
+    "site/service-worker.js",
+    "site/welcome/index.html",
+    "site/welcome/style.css",
+    "src/controllers/rx-controller.ts",
+    "src/public.tsx"
+  ],
+  "added_files": [
+    "BRAND2_BROWSER_RESULTS.txt",
+    "BRAND2_BUILD_BLOCKER.txt",
+    "BRAND2_TEST_RESULTS.txt",
+    "qa/brand-browser.py",
+    "rl-tests/clean-brand.test.mjs",
+    "site/assets/doctor-3d.webp",
+    "site/assets/install-3d.webp",
+    "site/pwa/icon-maskable-512.png"
+  ],
+  "removed_files": [],
+  "case_js_webp_unchanged": 64,
+  "case_js_webp_total": 64
+}

@@ -16,5 +16,5 @@ async function check(){try{const r=await fetch('/.netlify/functions/doctor-sessi
 document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const pwd=document.getElementById('password');statusBox.textContent='সেশন যাচাই হচ্ছে…';try{const r=await fetch('/.netlify/functions/doctor-session',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({action:'login',password:pwd.value})});const body=await r.json();if(!r.ok)throw Error(body.error||'লগইন হয়নি');pwd.value='';await check();}catch(err){statusBox.textContent=String(err.message||'সেশন চালু হয়নি');}});
 document.getElementById('logout').addEventListener('click',async()=>{try{await fetch('/.netlify/functions/doctor-session',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({action:'logout'})});}finally{await check();}});
 document.getElementById('reload').addEventListener('click',check);check();
-</script><script src="../master-engine/offline.js" defer></script>
+</script>
 </body></html>

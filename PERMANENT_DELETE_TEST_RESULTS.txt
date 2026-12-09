@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: single case purge removes exact master, case copies and AI report while preserving unsigned Rx and other patient
+ok 1 - single case purge removes exact master, case copies and AI report while preserving unsigned Rx and other patient
+  ---
+  duration_ms: 6.339806
+  type: 'test'
+  ...
+# Subtest: whole patient purge removes only selected records and draft
+ok 2 - whole patient purge removes only selected records and draft
+  ---
+  duration_ms: 2.261843
+  type: 'test'
+  ...
+# Subtest: finalized history and ambiguous multi-visit single-case purge fail closed
+ok 3 - finalized history and ambiguous multi-visit single-case purge fail closed
+  ---
+  duration_ms: 6.498115
+  type: 'test'
+  ...
+# Subtest: purged case cannot be resubmitted or restored in master
+ok 4 - purged case cannot be resubmitted or restored in master
+  ---
+  duration_ms: 2.525851
+  type: 'test'
+  ...
+# Subtest: server refuses unauthenticated, cross-origin, invalid id, and wrong password; no deletion RPC
+ok 5 - server refuses unauthenticated, cross-origin, invalid id, and wrong password; no deletion RPC
+  ---
+  duration_ms: 38.797773
+  type: 'test'
+  ...
+# Subtest: owner reauth forwards only exact IDs; protected backup and missing migration do not return success
+ok 6 - owner reauth forwards only exact IDs; protected backup and missing migration do not return success
+  ---
+  duration_ms: 8.348787
+  type: 'test'
+  ...
+# Subtest: public intake and login are accessible; other routes deny by default
+ok 7 - public intake and login are accessible; other routes deny by default
+  ---
+  duration_ms: 38.831133
+  type: 'test'
+  ...
+# Subtest: authenticated owner password or MFA accepted, other account denied, failed auth denied
+ok 8 - authenticated owner password or MFA accepted, other account denied, failed auth denied
+  ---
+  duration_ms: 3.875308
+  type: 'test'
+  ...
+# Subtest: cases API direct call requires admin, cross-origin submit rejected
+ok 9 - cases API direct call requires admin, cross-origin submit rejected
+  ---
+  duration_ms: 2.561665
+  type: 'test'
+  ...
+# Subtest: public submission requires consent and actual symptom; strips arbitrary keys
+ok 10 - public submission requires consent and actual symptom; strips arbitrary keys
+  ---
+  duration_ms: 1.339572
+  type: 'test'
+  ...
+# Subtest: public submit sends only validated payload to rate-limited server RPC
+ok 11 - public submit sends only validated payload to rate-limited server RPC
+  ---
+  duration_ms: 2.731111
+  type: 'test'
+  ...
+# Subtest: password login issues secure owner cookie, rejects non-owner
+ok 12 - password login issues secure owner cookie, rejects non-owner
+  ---
+  duration_ms: 3.991233
+  type: 'test'
+  ...
+# Subtest: password owner can read cases, invalid AAL denied
+ok 13 - password owner can read cases, invalid AAL denied
+  ---
+  duration_ms: 2.77629
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 196.837226

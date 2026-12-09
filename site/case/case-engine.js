@@ -22,6 +22,7 @@
     let focusedBeforeOpen = null;
     let selectedCategory = 'সব';
     const expandedCategories = new Set();
+    const collapsedSearchCategories = new Set();
     let requestedMode = 'ai';
     let doctorAuthenticated = false;
     let doctorAuthVersion = 0;
@@ -277,14 +278,20 @@
         const value = obj(collection, id)[key];
         return Array.isArray(value) ? value : value ? [value] : [];
     }
-    function choice(title, collection, id, key, items, many = true, hint = '') {
+    function choice(title, collection, id, key, items, many = true, hint = '', otherHandled = false) {
+        // V6: add Other only to clinical descriptive choices, never fixed binary/identity fields.
+        const extensible = collection === 'complaint' && /^(?:place|feeling|onset|frequency|timeOfDay|worsePopular|betterPopular|worse:.*|better:.*|causeCategories|associatedTiming:.*|specificPattern|skinAppearance|skinDischargeColor|skinDischarge|skinTexture|skinBleeding|skinItch|patternCough|patternEye|patternCardiac|patternNeurological|patternSwelling)$/.test(key)
+            || collection === 'mental' && /^(?:detail:.*|mental|personality|mentalTiming|mentalFrequency|pastConditions|familyConditions|mentalImpact|mentalTrigger|mentalRelief)$/.test(key)
+            || collection === 'menstrual' && /^(?:painTiming|color|clots|regularity|flow)$/.test(key);
+        if (extensible && !otherHandled && Array.isArray(items) && !items.some(v => /^(?:অন্যান্য|অন্য|Other)(?:$|[\s/—:(])/i.test(v)))
+            items = [...items, 'অন্যান্য'];
         const current = selected(collection, id, key);
         const options = uniq(items);
         if (window.RogilipiCaseView?.business?.choiceQuestion) {
-            const model = window.RogilipiCaseView.business.choiceQuestion(title, collection, id, key, options, current, many, hint, obj(collection, id)[key + ':other']);
+            const model = window.RogilipiCaseView.business.choiceQuestion(title, collection, id, key, options, current, many, hint, obj(collection, id)[key + ':other'], otherHandled);
             return `<template data-rl-question="${html(JSON.stringify(model))}"></template>`;
         }
-        return `<div class="qgroup"><div class="qtitle">${html(title)}</div>${hint ? `<div class="qhint">${html(hint)}</div>` : ''}<div class="chips">${options.map(v => `<button type="button" class="chip${current.includes(v) ? ' picked' : ''}" aria-pressed="${current.includes(v)}" data-choice="1" data-collection="${collection}" data-id="${html(id)}" data-key="${html(key)}" data-many="${many ? '1' : '0'}" data-option="${html(v)}">${current.includes(v) ? '✓ ' : ''}${html(v)}</button>`).join('')}</div>${current.some(v => /অন্যান্য|Other/.test(v)) ? field('নিজের ভাষায় অন্য উত্তর', collection, id, `${key}:other`, { placeholder: 'ঐচ্ছিক' }) : ''}</div>`;
+        return `<div class="qgroup"><div class="qtitle">${html(title)}</div>${hint ? `<div class="qhint">${html(hint)}</div>` : ''}<div class="chips">${options.map(v => `<button type="button" class="chip${current.includes(v) ? ' picked' : ''}" aria-pressed="${current.includes(v)}" data-choice="1" data-collection="${collection}" data-id="${html(id)}" data-key="${html(key)}" data-many="${many ? '1' : '0'}" data-option="${html(v)}">${current.includes(v) ? '✓ ' : ''}${html(v)}</button>`).join('')}</div>${!otherHandled && current.some(v => /^(?:অন্যান্য|অন্য|Other)(?:$|[\s/—:(])/i.test(v)) ? field('নিজের ভাষায় অন্য উত্তর', collection, id, `${key}:other`, { rows: 3, placeholder: 'রোগীর নিজের ভাষায় বিস্তারিত লিখুন' }) : ''}</div>`;
     }
     function field(label, collection, id, key, options = {}) {
         const value = obj(collection, id)[key] ?? '';
@@ -415,7 +422,7 @@
         return `<details class="v8-focus-questions" data-part="focus:${html(item.id)}" ${activeOpen.has('focus:' + item.id) ? 'open' : ''}>
       <summary>✦ ${html(item.name)} — রোগভিত্তিক প্রশ্ন ও উত্তর (${questions.length}) <span>⌄</span></summary>
       <div class="v8-focus-body"><p class="qhint">প্রশ্নের সঙ্গে সম্ভাব্য উত্তর রয়েছে। প্রতিটি প্রশ্নের পাশে/নিচে নিজের ভাষায় অতিরিক্ত তথ্য লিখতে পারবেন। প্রয়োজনীয় উত্তর না জানলে “নিশ্চিত নই” নির্বাচন করুন।</p>
-      ${questions.map(q => `<div class="v8-question-block">${q.answerType === 'text' ? field(q.text, 'complaint', item.id, q.field, { rows: q.rows || 2, placeholder: q.placeholder || 'রোগীর নিজের ভাষায় লিখুন' }) : `${choice(q.text, 'complaint', item.id, q.field, q.options, !!q.multiple)}${field('অন্যান্য / নিজের ভাষায় বিস্তারিত', 'complaint', item.id, q.field + ':other', { rows: 2, placeholder: 'অতিরিক্ত তথ্য, মান, একক বা তারিখ' })}`}</div>`).join('')}
+      ${questions.map(q => `<div class="v8-question-block">${q.answerType === 'text' ? field(q.text, 'complaint', item.id, q.field, { rows: q.rows || 2, placeholder: q.placeholder || 'রোগীর নিজের ভাষায় লিখুন' }) : `${choice(q.text, 'complaint', item.id, q.field, q.options, !!q.multiple, '', true)}${(selected('complaint', item.id, q.field).some(v => /^(?:অন্যান্য|Other|নিজের ভাষায় লিখব)/.test(v)) || facts[q.field + ':other']) ? field('অন্যান্য / নিজের ভাষায় বিস্তারিত', 'complaint', item.id, q.field + ':other', { rows: 2, placeholder: 'অতিরিক্ত তথ্য, মান, একক বা তারিখ' }) : ''}`}</div>`).join('')}
       </div></details>`;
     }
     function renderComplaint(item) {
@@ -435,7 +442,7 @@
        ${d.radiates === 'হ্যাঁ' ? `${field('কোথা থেকে শুরু?', 'complaint', id, 'spreadFrom', { placeholder: 'ঐচ্ছিক' })}${field('কোথায় ছড়ায়?', 'complaint', id, 'spreadTo', { placeholder: 'ঐচ্ছিক' })}` : ''}`;
         const modalityParts = old.originalModalityGroups.filter(m => (policy.modalityGroups || []).includes(m.key)).map(m => subpart(`mod:${id}:${m.key}`, m.title, `${choice('Aggravation — কীসে বাড়ে?', 'complaint', id, `worse:${m.key}`, m.aggravation)}
        ${choice('Amelioration — কীসে কমে?', 'complaint', id, `better:${m.key}`, m.amelioration)}
-       ${(selected('complaint', id, `worse:${m.key}`).length || selected('complaint', id, `better:${m.key}`).length) ? `<div class="inline-fields">${field('নির্দিষ্ট সময়', 'complaint', id, `modTime:${m.key}`, { type: 'time' })}${field('কতক্ষণ বা কতবার?', 'complaint', id, `modDuration:${m.key}`, { placeholder: 'ঐচ্ছিক' })}${choice('বাড়ে বা কমে কতটা (০–১০)', 'complaint', id, `modDegree:${m.key}`, ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', '১০'], false)}</div>` : ''}`)).join('');
+       ${(selected('complaint', id, `worse:${m.key}`).length || selected('complaint', id, `better:${m.key}`).length) ? `<div class="inline-fields">${field('নির্দিষ্ট সময়', 'complaint', id, `modTime:${m.key}`, { type: 'time' })}${field('কতক্ষণ বা কতবার?', 'complaint', id, `modDuration:${m.key}`, { placeholder: 'ঐচ্ছিক' })}</div>` : ''}`)).join('');
         const associatedOptions = policy.concomitantOptions || t.associated;
         const concomitants = selected('complaint', id, 'associated');
         const causes = selected('complaint', id, 'causeCategories');
@@ -450,14 +457,15 @@
          <div class="inline-fields">${field('কতদিন ধরে?', 'complaint', id, 'duration', { placeholder: 'যেমন ২ মাস' })}${field('শুরুর তারিখ (জানা থাকলে)', 'complaint', id, 'startDate', { type: 'date' })}</div>
          ${allowFrequency ? choice('কত ঘনঘন হয়?', 'complaint', id, 'frequency', ['প্রতিদিন', 'দিনে একাধিকবার', 'সপ্তাহে কয়েকবার', 'মাসে কয়েকবার', 'মাঝে মাঝে', 'একটানা', 'একবার হয়েছে', 'নিশ্চিত নই'], false) : '<p class="qhint">এই সমস্যায় অপ্রাসঙ্গিক Frequency প্রশ্ন বাদ দেওয়া হয়েছে।</p>'}
          ${allowTimed ? choice('কোন সময় বেশি হয়?', 'complaint', id, 'timeOfDay', ['ভোর', 'সকাল', 'দুপুর', 'বিকেল', 'সন্ধ্যা', 'রাত', 'নির্দিষ্ট সময় নেই'], false) : ''}
-         <div class="inline-fields">${allowPain ? choice('তীব্রতা (০–১০)', 'complaint', id, 'intensity', ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', '১০'], false) : ''}${choice('অগ্রাধিকার', 'complaint', id, 'priority', ['১', '২', '৩', '৪'], false)}</div>`)}
+         ${field('প্রতিবার লক্ষণ কতক্ষণ থাকে?', 'complaint', id, 'episodeDuration', { placeholder: 'ঐচ্ছিক — যেমন ১০ মিনিট' })}`)}
       ${part(`part:mod:${id}`, '৩. Modalities — কীসে বাড়ে ও কমে', `
          ${showPopular ? choice('এই সমস্যায় সাধারণত কীসে বাড়ে?', 'complaint', id, 'worsePopular', policy.modalityAggravation || t.worse) : ''}
          ${showPopular ? choice('এই সমস্যায় সাধারণত কীসে কমে?', 'complaint', id, 'betterPopular', policy.modalityAmelioration || t.better) : ''}
          ${showPopular ? modalityParts : ''}
          <div class="inline-fields">${field('Modalities নিয়ে অন্য বিস্তারিত', 'complaint', id, 'modNote', { rows: 2, placeholder: 'ঐচ্ছিক' })}</div>`)}
-      ${part(`part:con:${id}`, '৪. Concomitants — সঙ্গে থাকা লক্ষণ', `${choice('একই সময়ে আর কী কী লক্ষণ হয়?', 'complaint', id, 'associated', uniq([...(associatedOptions || []), 'অন্যান্য']), true, 'নির্বাচিত উপসর্গের সময় ও বিস্তারিত নিচে দিতে পারবেন।')}
-         ${concomitants.includes('অন্যান্য') ? field('অন্যান্য সঙ্গে থাকা লক্ষণ লিখুন', 'complaint', id, 'associatedOther', { rows: 2, placeholder: 'রোগীর নিজের ভাষায় অন্যান্য উপসর্গ লিখুন' }) : ''}
+      ${part(`part:con:${id}`, '৪. Concomitants — সঙ্গে থাকা লক্ষণ', `${choice('একই সময়ে আর কী কী লক্ষণ হয়?', 'complaint', id, 'associated', uniq([...(associatedOptions || []), 'অন্যান্য']), true, 'নির্বাচিত উপসর্গের সময় ও বিস্তারিত নিচে দিতে পারবেন।', true)}
+         ${concomitants.includes('অন্যান্য') || d.associatedOther ? field('অন্যান্য সঙ্গে থাকা লক্ষণ লিখুন', 'complaint', id, 'associatedOther', { rows: 2, placeholder: 'রোগীর নিজের ভাষায় অন্যান্য উপসর্গ লিখুন' }) : ''}
+         ${d['associated:other'] ? field('আগের সংরক্ষিত অন্যান্য লক্ষণ', 'complaint', id, 'associated:other', { rows: 2 }) : ''}
          ${concomitants.map(v => `<div class="linked"><b>${html(v)}</b>${choice('মূল সমস্যার তুলনায় কখন?', 'complaint', id, `associatedTiming:${v}`, ['আগে', 'একই সময়ে', 'পরে', 'অনিয়মিত', 'জানি না'], false)}${field('কতক্ষণ থাকে / কতবার হয়?', 'complaint', id, `associatedNote:${v}`, { placeholder: 'ঐচ্ছিক' })}</div>`).join('')}`)}
       ${part(`part:cause:${id}`, '৫. Causation — শুরুর সম্ভাব্য কারণ', `${(policy.causationOptions || []).length ? choice('কোন ঘটনা/পরিবর্তনের সঙ্গে সমস্যার শুরু বা বাড়ার সম্পর্ক লক্ষ্য করেছেন?', 'complaint', id, 'causeCategories', policy.causationOptions, true, 'এটি রোগীর নিজস্ব পর্যবেক্ষণ; কারণ নিশ্চিত করে না।') : ''}
          ${causes.map(v => `<div class="linked"><b>${html(v)}</b>${field('ঘটনা/পরিস্থিতির বিস্তারিত', 'complaint', id, `cause:${v}`, { rows: 1, placeholder: 'রোগীর নিজের ভাষায় লিখুন' })}</div>`).join('')}
@@ -467,6 +475,7 @@
          ${v8ConditionFocus(item)}
          ${policy.questionEngineVersion === '10.1' ? '' : conditionExtra(item)}
          ${policy.questionEngineVersion === '10.1' ? '' : (!['cognition', 'sleep', 'measurement', 'growth', 'developmental', 'seizure', 'hair', 'structural'].includes(policy.type) ? part(`part:original:${id}`, 'অতিরিক্ত রোগভিত্তিক লিখিত প্রশ্ন (ঐচ্ছিক)', specificQuestions.map((q, i) => field(q, 'complaint', id, `question:${i}`, { rows: 2, placeholder: 'ঐচ্ছিক' })).join('')) : '')}
+         ${field('বিশেষ বা অস্বাভাবিক লক্ষণ (থাকলে)', 'complaint', id, 'peculiarNote', { rows: 2, placeholder: 'যেমন একটি লক্ষণ কমলে অন্যটি হয়; নিজের ভাষায় লিখুন' })}
          ${field('রোগীর অতিরিক্ত বক্তব্য', 'complaint', id, 'ownWords', { rows: 3, placeholder: 'নিজের ভাষায় লিখুন' })}`)}
     </article>`;
     }
@@ -483,7 +492,7 @@
         const names = state.selected.map(id => byId.get(id)?.name).filter(Boolean);
         return `<div class="step-intro"><h3>রোগীর পরিচয়</h3></div>
       <div class="v65-selected-chief"><strong>নির্বাচিত সমস্যা:</strong> ${names.map(html).join(' · ') || 'এখনো নির্বাচন করা হয়নি — পরের ধাপে যোগ করতে পারবেন'}</div>
-      <div class="inline-fields">${field('রোগীর নাম', 'patient', '', 'name', { placeholder: 'নাম (ঐচ্ছিক)' })}${field('বয়স (জন্মতারিখ লাগবে না)', 'patient', '', 'age', { placeholder: 'যেমন: ৩৫ বছর' })}${field('মোবাইল', 'patient', '', 'phone', { type: 'tel', placeholder: 'ঐচ্ছিক' })}${field('ঠিকানা', 'patient', '', 'address', { placeholder: 'ঐচ্ছিক' })}${field('কেস নেওয়ার তারিখ', 'patient', '', 'visitDate', { type: 'date' })}</div>
+      <div class="inline-fields">${field('রোগীর নাম', 'patient', '', 'name', { placeholder: 'রোগীর নাম লিখুন' })}${field('বয়স (জন্মতারিখ লাগবে না)', 'patient', '', 'age', { placeholder: 'যেমন: ৩৫ বছর' })}${field('মোবাইল', 'patient', '', 'phone', { type: 'tel', placeholder: 'ঐচ্ছিক' })}${field('ঠিকানা', 'patient', '', 'address', { placeholder: 'ঐচ্ছিক' })}${field('কেস নেওয়ার তারিখ', 'patient', '', 'visitDate', { type: 'date' })}</div>
       <div id="v1024DuplicateHint" aria-live="polite">${duplicatePatientHint()}</div>
       ${choice('লিঙ্গ / পরিচয়', 'patient', '', 'gender', ['নারী', 'পুরুষ', 'অন্যান্য', 'উল্লেখ করতে চাই না'], false)}
       <div class="inline-fields">${field('উচ্চতা — ফুট', 'patient', '', 'heightFeet', { type: 'number', placeholder: 'যেমন ৫' })}${field('উচ্চতা — ইঞ্চি (০–১১)', 'patient', '', 'heightInches', { type: 'number', placeholder: 'যেমন ৬' })}${field('ওজন — কেজি', 'patient', '', 'weight', { type: 'number', placeholder: 'যেমন ৬৫' })}</div>
@@ -497,9 +506,18 @@
     // V6.5: show 3 complete question/answer cards per page rather than all Generals at once.
     // Each card has its own independent free-text Other field, stored next to the answer.
     function generalCard(card) {
-        const main = choice(card.text, 'physical', '', card.field, [...card.options, 'জানি না', 'প্রযোজ্য নয়', 'উত্তর দিতে চাই না'], card.multiple !== false);
-        const other = field('অন্যান্য / নিজের ভাষায় লিখুন', 'physical', '', card.field + ':other', { rows: 2, placeholder: 'এই প্রশ্ন সম্পর্কে বাড়তি বিবরণ থাকলে লিখুন…' });
-        const followups = (card.details || []).map(f => `<div class="v65-followup">${choice(f.text, 'physical', '', f.field, [...f.options, 'জানি না'], f.multiple !== false)}${field('অন্যান্য / নিজের ভাষায় লিখুন', 'physical', '', f.field + ':other', { rows: 1, placeholder: 'বাড়তি বিবরণ…' })}</div>`).join('');
+        // Reuse an existing Other option or add exactly one; preserve legacy written answers.
+        const renderGeneral = (q, main) => {
+            const items = uniq([...q.options, ...(main ? ['জানি না', 'প্রযোজ্য নয়', 'উত্তর দিতে চাই না'] : ['জানি না', 'প্রযোজ্য নয়'])]);
+            if (!items.some(v => /^(?:অন্যান্য|অন্য|Other)(?:$|[\s/—:(])/i.test(v)))
+                items.push('অন্যান্য');
+            const answered = selected('physical', '', q.field);
+            const custom = String(state.physical[q.field + ':other'] ?? '').trim();
+            return choice(q.text, 'physical', '', q.field, items, q.multiple !== false, '', true) +
+                ((custom || answered.some(v => /^(?:অন্যান্য|অন্য|Other)(?:$|[\s/—:(])/i.test(v))) ? field('অন্যান্য / নিজের ভাষায় লিখুন', 'physical', '', q.field + ':other', { rows: 2, placeholder: 'বাড়তি বিবরণ…' }) : '');
+        };
+        const main = renderGeneral(card, true), other = '';
+        const followups = (card.details || []).map(f => `<div class="v65-followup">${renderGeneral(f, false)}</div>`).join('');
         return `<section class="v65-question-card"><div class="v65-question-title">${html(card.title)}</div>${main}${other}${followups}</section>`;
     }
     // Historical V6.3 fields remain editable in this optional panel for restored drafts.
@@ -614,7 +632,7 @@
       ${symptoms.length ? `
         ${choice('মানসিক লক্ষণ কখন বেশি হয়?', 'mental', '', 'mentalTiming', ['সকালে', 'দুপুরে', 'সন্ধ্যায়', 'রাতে', 'একা থাকলে', 'মানুষের মধ্যে', 'ঘুমানোর আগে', 'নির্দিষ্ট সময় নেই', 'অন্যান্য', 'জানি না'])}
         ${choice('কত ঘন ঘন হয়?', 'mental', '', 'mentalFrequency', ['প্রতিদিন', 'সপ্তাহে কয়েকবার', 'মাঝে মাঝে', 'নির্দিষ্ট ঘটনার পরে', 'একটানা', 'অন্যান্য', 'জানি না'], false)}
-        ${choice('কতটা তীব্র?', 'mental', '', 'mentalIntensity', ['মৃদু', 'মাঝারি', 'তীব্র', 'অত্যন্ত তীব্র', 'জানি না'], false)}
+        
         ${choice('দৈনন্দিন জীবনে কী প্রভাব পড়ে?', 'mental', '', 'mentalImpact', ['কাজ বা পড়াশোনায় সমস্যা', 'পরিবারে প্রভাব', 'সম্পর্কে প্রভাব', 'ঘুমে প্রভাব', 'কাজ করতে পারি না', 'বিশেষ প্রভাব নেই', 'অন্যান্য'], true)}
         <div class="inline-fields">${field('কতদিন ধরে চলছে?', 'mental', '', 'mentalDuration', { placeholder: 'যেমন: ২ মাস' })}${field('প্রথম কোন ঘটনার পরে শুরু?', 'mental', '', 'mentalOnset', { placeholder: 'ঐচ্ছিক' })}</div>
       ` : ''}
@@ -649,9 +667,11 @@
       <p class="qhint">রোগীর রিপোর্টের সংখ্যাগুলো AI দিয়ে পড়ানো বা চিকিৎসাগতভাবে যাচাই করার স্বয়ংক্রিয় ব্যবস্থা এখনো চালু নয়।</p>`;
     }
     const describe = key => {
+        if (key.endsWith(':other'))
+            return describe(key.slice(0, -6)) + ' — নিজের ভাষায়';
         const map = {
-            place: 'স্থান', side: 'পাশ', feeling: 'অনুভূতি', radiates: 'ছড়ায়', spreadFrom: 'যেখান থেকে শুরু', spreadTo: 'যেখানে ছড়ায়',
-            onset: 'শুরু', duration: 'স্থায়িত্ব', startDate: 'শুরুর তারিখ', frequency: 'পুনরাবৃত্তি', timeWindow: 'সময়ের ভাগ', exactTime: 'নির্দিষ্ট সময়', intensity: 'তীব্রতা', priority: 'গুরুত্ব',
+            episodeDuration: 'প্রতিবার লক্ষণের স্থায়িত্ব', peculiarNote: 'বিশেষ বা অস্বাভাবিক লক্ষণ', place: 'স্থান', side: 'পাশ', feeling: 'অনুভূতি', radiates: 'ছড়ায়', spreadFrom: 'যেখান থেকে শুরু', spreadTo: 'যেখানে ছড়ায়',
+            onset: 'শুরু', duration: 'স্থায়িত্ব', startDate: 'শুরুর তারিখ', frequency: 'পুনরাবৃত্তি', timeOfDay: 'কোন সময় বেশি হয়', timeWindow: 'সময়ের ভাগ', exactTime: 'নির্দিষ্ট সময়', intensity: 'তীব্রতা', priority: 'গুরুত্ব',
             worsePopular: 'সাধারণ Aggravation', betterPopular: 'সাধারণ Amelioration', modNote: 'Modalities বিস্তারিত', associated: 'Concomitants', associatedOther: 'অন্যান্য সঙ্গে থাকা লক্ষণ',
             causeCategories: 'সম্ভাব্য কারণ', causeDate: 'ঘটনার তারিখ', causeInterval: 'শুরুর ব্যবধান', causeExplanation: 'কারণ নিয়ে মন্তব্য',
             ownWords: 'রোগীর নিজস্ব বর্ণনা', ckdStage: 'CKD স্টেজ', ckdSymptoms: 'কিডনির উপসর্গ', creatinine: 'Creatinine', egfr: 'eGFR', uacr: 'Urine ACR',
@@ -664,6 +684,8 @@
             specificPattern: 'রোগভিত্তিক নির্বাচিত ধরন', patternCategory: 'বিভাগীয় নির্দিষ্ট লক্ষণ', patternBlood: 'রক্তপাতের প্রকৃতি', patternFluid: 'স্রাব বা কফের প্রকৃতি', patternPain: 'ব্যথার বিশেষ ধরন', patternCough: 'কাশির বিশেষ ধরন', patternHead: 'মাথা ও স্নায়ুর পূর্বলক্ষণ', patternEye: 'চোখের বিশেষ পরিবর্তন', patternCardiac: 'হৃদ্‌যন্ত্রের বিশেষ পরিবর্তন', patternLesion: 'ফোলা বা ক্ষতের বৈশিষ্ট্য', patternNerve: 'স্নায়ু বা পেশির পরিবর্তন', patternBreath: 'শ্বাসের সমস্যা', patternCycle: 'মাসিকের সঙ্গে সম্পর্ক', patternBehavior: 'আচরণ বা অনুভূতির পরিস্থিতি', patternReport: 'সংশ্লিষ্ট রিপোর্ট', patternImpact: 'নির্বাচিত লক্ষণের প্রভাব', patternNotes: 'বিশেষ পর্যবেক্ষণ',
             ...mentalLabels, personality: 'স্বভাব ও ব্যক্তিত্ব', mentalTiming: 'মানসিক লক্ষণের সময়', mentalFrequency: 'মানসিক লক্ষণের পুনরাবৃত্তি', mentalIntensity: 'মানসিক লক্ষণের তীব্রতা', mentalImpact: 'দৈনন্দিন প্রভাব', mentalDuration: 'মানসিক লক্ষণের স্থায়িত্ব', mentalOnset: 'মানসিক লক্ষণের শুরু'
         };
+        if (key.endsWith(':other'))
+            return describe(key.slice(0, -6)) + ' — নিজের ভাষায়';
         if (key.startsWith('worse:'))
             return 'Aggravation (' + (old.originalModalityGroups.find(g => g.key === key.slice(6))?.title || key) + ')';
         if (key.startsWith('better:'))
@@ -1442,7 +1464,7 @@
       <p class="case-one-page-help" id="caseCurrentSection" hidden></p>
       <nav class="case-one-page-sections" id="wizardSteps" aria-label="এক পেজে সম্পূর্ণ কেস টেকিং"></nav>
       <div class="draft-toolbar"><small id="saveStatus" role="status"></small></div>
-      <footer class="wizard-foot case-one-page-foot${publicCase ? ' rl-public-submit' : ''}">${publicCase ? '<label class="rl-submit-consent"><input type="checkbox" id="rlOnlineConsent"> আমার দেওয়া স্বাস্থ্যতথ্য চিকিৎসকের Online Inbox-এ সংরক্ষণের সম্মতি দিচ্ছি।</label>' : ''}<button type="button" data-action="send-to-rx" class="primary case-inbox-sticky" aria-label="কেস ডক্টর ইনবক্সে পাঠান">Submit Case</button></footer>`;
+      <footer class="wizard-foot case-one-page-foot${publicCase ? ' rl-public-submit' : ''}">${publicCase ? '<label class="rl-submit-consent"><input type="checkbox" id="rlOnlineConsent"> আমার দেওয়া স্বাস্থ্যতথ্য চিকিৎসকের Online Inbox-এ সংরক্ষণের সম্মতি দিচ্ছি।</label>' : ''}<button type="button" data-action="send-to-rx" class="primary case-inbox-sticky" aria-label="কেস ডক্টর ইনবক্সে পাঠান">${caseEditContext ? 'Update & Save' : 'Submit Case'}</button></footer>`;
         drawWizard();
         $id('overlay').classList.add('open');
         document.body.style.overflow = 'hidden';
@@ -1497,21 +1519,20 @@
         matches.sort((a, b) => a.ci - b.ci || (relevance(a, term) - relevance(b, term)) || (Number(popular.has(b.name)) - Number(popular.has(a.name))) || a.ii - b.ii);
         if (window.RogilipiCaseView) {
             const customName = $id('search').value.trim().slice(0, 160);
-            const groups = sections.map((section, ci) => ({ name: section.name, ci, image: categoryImages[ci], expanded: !!term || expandedCategories.has(ci), items: matches.filter(item => item.ci === ci) })).filter(g => g.items.length);
+            const groups = sections.map((section, ci) => ({ name: section.name, ci, image: categoryImages[ci], expanded: expandedCategories.has(ci) || (!!term && !collapsedSearchCategories.has(ci)), items: matches.filter(item => item.ci === ci) })).filter(g => g.items.length);
             window.RogilipiCaseView.catalog($id('jump'), $id('catalog'), sections.map(s => s.name), selectedCategory, groups, customName && !all.some(x => x.name.toLocaleLowerCase('bn') === term) ? customName : '');
         }
         else {
             $id('jump').innerHTML = `<button type="button" data-filter="সব" class="${selectedCategory === 'সব' ? 'selected' : ''}">সব সমস্যা</button>${sections.map(s => `<button type="button" data-filter="${html(s.name)}" class="${selectedCategory === s.name ? 'selected' : ''}">${html(s.name)}</button>`).join('')}`;
             const groups = sections.map((section, ci) => ({ section, ci, items: matches.filter(item => item.ci === ci) })).filter(group => group.items.length);
             $id('catalog').innerHTML = groups.map(({ section, ci, items }) => {
-                const expanded = !!term || expandedCategories.has(ci);
-                return `<article class="dept-card" id="category-${ci}">
-        <button type="button" class="dept-art-button" data-expand="${ci}" aria-label="${html(section.name)} — ${expanded ? 'তালিকা বন্ধ করুন' : 'সংশ্লিষ্ট রোগের তালিকা দেখুন'}" aria-expanded="${expanded}">
-          <img class="dept-art" src="./category-images/${categoryImages[ci]}.webp" width="560" height="560" loading="${ci < 2 ? 'eager' : 'lazy'}" decoding="async" alt="${html(section.name)} বিভাগের 3D ছবি">
+                const expanded = expandedCategories.has(ci) || (!!term && !collapsedSearchCategories.has(ci));
+                return `<article class="dept-card${expanded ? ' dept-open' : ''}" id="category-${ci}">
+        <button type="button" class="dept-art-button" data-expand="${ci}" aria-controls="dept-diseases-${ci}" aria-label="${html(section.name)} — ${expanded ? 'তালিকা বন্ধ করুন' : 'সংশ্লিষ্ট রোগের তালিকা দেখুন'}" aria-expanded="${expanded}">
+          <img class="dept-art" src="./category-pro/${categoryImages[ci]}.webp" width="256" height="256" loading="${ci < 6 ? 'eager' : 'lazy'}" decoding="async" alt="">
+          <span class="dept-title">${html(section.name)}</span><span class="dept-count">${items.length.toLocaleString('bn-BD')}টি রোগ/সমস্যা</span><span class="dept-caret" aria-hidden="true">${expanded ? '⌃' : '⌄'}</span>
         </button>
-        <h3 class="dept-title">${html(section.name)}</h3><span class="dept-count">${items.length}টি সমস্যা</span>
-        <button type="button" class="dept-list-toggle" data-expand="${ci}" aria-expanded="${expanded}">${expanded ? '⌃ রোগের তালিকা বন্ধ করুন' : '▤ সংশ্লিষ্ট রোগের তালিকা দেখুন ⇩'}</button>
-        <div class="dept-diseases" ${expanded ? '' : 'hidden'}>${items.map(item => `<button type="button" class="dept-disease" data-open="${item.id}" aria-label="${html(item.name)} — কেস টেকিং শুরু করুন"><span aria-hidden="true">◆</span>${html(item.name)}</button>`).join('')}</div>
+        <div class="dept-diseases" id="dept-diseases-${ci}" ${expanded ? '' : 'hidden'}>${items.map(item => `<button type="button" class="dept-disease" data-open="${item.id}" aria-label="${html(item.name)} — কেস টেকিং শুরু করুন"><span aria-hidden="true">›</span>${html(item.name)}</button>`).join('')}</div>
       </article>`;
             }).join('');
             const customName = $id('search').value.trim().slice(0, 160);
@@ -1684,7 +1705,7 @@
             window.RogilipiCaseView.success(resultHost, publicCase);
         }
         else if (resultHost) {
-            resultHost.innerHTML = `<div class="rl-submit-success" role="status"><h2 tabindex="-1" id="rlSuccessHeading">কেস সফলভাবে জমা হয়েছে।</h2><p>${publicCase ? 'আপনার কেস চিকিৎসকের Online Inbox-এ জমা হয়েছে।' : 'কেস Doctor Inbox-এ সংরক্ষিত হয়েছে। প্রেসক্রিপশন পেজ খুলছে।'}</p><button type="button" id="rlNewCase" class="primary">${publicCase ? 'আবার কেস টেকিং করুন' : 'প্রেসক্রিপশন খুলুন'}</button></div>`;
+            resultHost.innerHTML = `<div class="rl-submit-success" role="status"><h2 tabindex="-1" id="rlSuccessHeading">কেস সফলভাবে জমা হয়েছে।</h2><p>${publicCase ? 'আপনার কেস চিকিৎসকের Online Inbox-এ জমা হয়েছে।' : 'কেস Doctor Inbox-এ সংরক্ষিত হয়েছে। প্রয়োজনে নিচের বাটন দিয়ে প্রেসক্রিপশন খুলুন।'}</p><button type="button" id="rlNewCase" class="primary">${publicCase ? 'আবার কেস টেকিং করুন' : 'প্রেসক্রিপশন খুলুন'}</button></div>`;
         }
         const footer = root.querySelector('.wizard-foot');
         if (footer)
@@ -1702,8 +1723,7 @@
         root.scrollTop = 0;
         $id('rlSuccessHeading')?.focus();
         $id('rlNewCase')?.addEventListener('click', goNext);
-        if (!publicCase)
-            setTimeout(goNext, 1500);
+        // Remain on the submitted case page until the doctor explicitly opens Rx.
     }
     async function transferToPrescription() {
         if (transferBusy || submittedDraftId === state.draftId)
@@ -1779,8 +1799,10 @@
             for (const card of window.RogilipiExpandedGenerals.cards(state.generalModules, state.physical, window.RogilipiV6.modules)) {
                 questionLabels['physical:' + card.field] = card.text;
                 questionLabels['physical:' + card.field + ':other'] = card.text + ' — নিজের ভাষায়';
-                for (const follow of card.details || [])
+                for (const follow of card.details || []) {
                     questionLabels['physical:' + follow.field] = follow.text;
+                    questionLabels['physical:' + follow.field + ':other'] = follow.text + ' — নিজের ভাষায়';
+                }
             }
             for (const key of ['name', 'age', 'gender', 'phone', 'address', 'heightFeet', 'heightInches', 'weight', 'opening']) {
                 const names = { name: 'রোগীর নাম', age: 'বয়স', gender: 'লিঙ্গ/পরিচয়', phone: 'মোবাইল', address: 'ঠিকানা', heightFeet: 'উচ্চতা ফুট', heightInches: 'উচ্চতা ইঞ্চি', weight: 'ওজন কেজি', opening: 'প্রধান অভিযোগ' };
@@ -1820,8 +1842,8 @@
                     }
                     const r = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
                     const result = await r.json();
-                    if (!r.ok || result?.ok !== true)
-                        throw Error(result?.error || 'জমা হয়নি');
+                    if (!r.ok || result?.ok !== true || result.id !== payload.requestId)
+                        throw Error(result?.error || 'জমা নিশ্চিত হয়নি; একই কেস আবার চেষ্টা করুন।');
                     submittedDraftId = state.draftId;
                     if (status)
                         status.textContent = 'কেস চিকিৎসকের Online Inbox-এ জমা হয়েছে।';
@@ -1873,6 +1895,14 @@
             }
             catch (error) {
                 console.warn('Prescription handoff unavailable; case remains in Doctor Inbox', error?.name);
+            }
+            if (caseEditContext) {
+                if (sessionStorage.getItem('rogilipi_v4_pending_case')) {
+                    window.alert('Update Successful — একই কেস সংশোধিত হয়েছে।');
+                    window.location.assign('/prescription/#import-case');
+                    return;
+                }
+                window.alert('কেস সংশোধিত হয়েছে। প্রেসক্রিপশন হ্যান্ডঅফ হয়নি; আগের রোগী নির্বাচন করে খুলুন।');
             }
             showSubmittedCase();
         }
@@ -2234,6 +2264,8 @@
             return;
         }
         if (button.hasAttribute('data-remove')) {
+            if (!window.confirm('এই সমস্যাটি ও এর দেওয়া উত্তরগুলো সরাতে চান?'))
+                return;
             state.selected = state.selected.filter(id => id !== button.dataset.remove);
             delete state.complaints[button.dataset.remove];
             drawWizard();
@@ -2242,7 +2274,7 @@
         }
         if (button.hasAttribute('data-remove-file')) {
             const f = state.files.find(x => x.id === button.dataset.removeFile);
-            if (f) {
+            if (f && window.confirm('এই রিপোর্টটি Recycle Bin-এ পাঠাবেন? পরে Restore করা যাবে।')) {
                 state.files = state.files.filter(x => x.id !== f.id);
                 state.fileTrash.push({ ...f, deletedAt: new Date().toISOString() });
                 drawWizard();
@@ -2361,8 +2393,17 @@
         const expand = e.target.closest('[data-expand]');
         if (expand) {
             const id = Number(expand.dataset.expand);
-            expandedCategories.has(id) ? expandedCategories.delete(id) : expandedCategories.add(id);
+            const wasOpen = expand.getAttribute('aria-expanded') === 'true';
+            expandedCategories.clear();
+            if (wasOpen) {
+                collapsedSearchCategories.add(id);
+            }
+            else {
+                collapsedSearchCategories.delete(id);
+                expandedCategories.add(id);
+            }
             renderCatalog();
+            $id('catalog').querySelector(`[data-expand="${id}"]`)?.focus({ preventScroll: true });
             return;
         }
         const opened = e.target.closest('[data-open]');
@@ -2373,6 +2414,8 @@
     });
     $id('jump').addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) {
         selectedCategory = b.dataset.filter;
+        expandedCategories.clear();
+        collapsedSearchCategories.clear();
         renderCatalog();
     } });
     // The previous preview registered its search handlers before this engine loaded.
@@ -2381,8 +2424,10 @@
         const previous = $id(nodeId);
         previous.replaceWith(previous.cloneNode(true));
     }
-    $id('search').addEventListener('input', renderCatalog);
-    $id('resetSearch').addEventListener('click', () => { selectedCategory = 'সব'; $id('search').value = ''; renderCatalog(); });
+    $id('search').addEventListener('input', () => { expandedCategories.clear(); collapsedSearchCategories.clear(); renderCatalog(); });
+    $id('resetSearch').addEventListener('click', () => { selectedCategory = 'সব'; $id('search').value = ''; expandedCategories.clear(); collapsedSearchCategories.clear(); renderCatalog(); });
+    $id('rlCustomDiseaseForm')?.addEventListener('submit', e => { e.preventDefault(); const item = registerCustom($id('rlCustomDisease').value); if (item)
+        showWizard(item.id); });
     $id('overlay').addEventListener('click', e => { if (e.target.id === 'overlay' && isWizardOpen())
         confirmWizardExit(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && isWizardOpen()) {
@@ -2401,10 +2446,10 @@
         heading.textContent = '১৯০টি সাধারণ রোগ ও উপসর্গ';
     const desc = document.querySelector('.section-title p');
     if (desc)
-        desc.textContent = 'ছবি বা “সংশ্লিষ্ট রোগের তালিকা দেখুন” বোতামে চাপ দিলে ঐ বিভাগের সব রোগ দেখা যাবে। রোগের নাম নির্বাচন করে কেস টেকিং শুরু করুন।';
+        desc.textContent = 'ক্যাটাগরিতে চাপ দিন, তারপর রোগের নাম বেছে নিন।';
     const intro = document.querySelector('.hero .intro');
     if (intro)
-        intro.textContent = '২২টি স্বাস্থ্য বিভাগের সুন্দর 3D ছবি। ছবির নিচের বোতামে চাপ দিলে ১৯০টি রোগ ও উপসর্গের মধ্যে ঐ বিভাগের সব সমস্যা দেখা যাবে।';
+        intro.textContent = '২২টি স্বাস্থ্য বিভাগ · ১৯০টি রোগ ও উপসর্গ।';
     const demo = document.querySelector('.demo');
     if (demo)
         demo.textContent = '✦ CASE TAKING ONLY';
@@ -2429,6 +2474,17 @@
                 files: draft?.files || [], fileTrash: draft?.fileTrash || [],
                 patient: { ...record.current.patient, patientId: record.id }, step: 0 };
             showWizard(null, restored);
+            const submit = root.querySelector('[data-action="send-to-rx"]');
+            if (submit) {
+                submit.textContent = 'Update & Save';
+                const cancel = document.createElement('button');
+                cancel.type = 'button';
+                cancel.className = 'secondary';
+                cancel.textContent = 'Cancel';
+                cancel.addEventListener('click', () => { if (confirm('সংশোধন বাতিল করে প্রেসক্রিপশনে ফিরবেন?'))
+                    location.assign('/prescription/'); });
+                submit.before(cancel);
+            }
             $id('caseCurrentSection').textContent = 'প্রেসক্রিপশন থেকে রোগীলিপি সংশোধন · Save করলে একই Case Record আপডেট হবে';
         })();
     }

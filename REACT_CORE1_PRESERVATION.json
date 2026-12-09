@@ -1,0 +1,23 @@
+{
+  "baseline": "RogiLipi_V6_Smart_Control_Preview_2_Permanent_Delete.zip",
+  "modified": [
+    "package.json",
+    "rl-tests/bookfree.test.mjs",
+    "rl-tests/clean-brand.test.mjs",
+    "rl-tests/pwa-install.test.mjs",
+    "site/service-worker.js",
+    "site/welcome/boot.js",
+    "site/welcome/index.html",
+    "src/admin.tsx",
+    "src/public.tsx"
+  ],
+  "added": [
+    "REACT_CORE1_BUILD_RESULTS.txt",
+    "REACT_CORE1_TEST_RESULTS.txt",
+    "rl-tests/react-core.test.mjs",
+    "src/welcome.tsx"
+  ],
+  "removed": [],
+  "unchanged_protected_count": 111,
+  "unchanged_original_count": 381
+}

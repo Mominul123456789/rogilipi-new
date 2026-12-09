@@ -1,0 +1,1340 @@
+{
+  "conditions": 190,
+  "total": 2671,
+  "choice": 2023,
+  "text": 648,
+  "missing": [],
+  "dup": [],
+  "conditionsReviewed": [
+    {
+      "id": "0:0",
+      "name": "মাথাব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "0:1",
+      "name": "মাইগ্রেন",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "0:2",
+      "name": "মাথা ঘোরা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "0:3",
+      "name": "হাত-পা ঝিনঝিন",
+      "questions": 12,
+      "choice": 10,
+      "freeText": 2
+    },
+    {
+      "id": "0:4",
+      "name": "হাত-পা কাঁপা",
+      "questions": 12,
+      "choice": 10,
+      "freeText": 2
+    },
+    {
+      "id": "0:5",
+      "name": "স্মৃতিশক্তির সমস্যা",
+      "questions": 16,
+      "choice": 14,
+      "freeText": 2
+    },
+    {
+      "id": "0:6",
+      "name": "খিঁচুনি",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "1:0",
+      "name": "চোখ লাল",
+      "questions": 14,
+      "choice": 12,
+      "freeText": 2
+    },
+    {
+      "id": "1:1",
+      "name": "চোখ চুলকানো",
+      "questions": 14,
+      "choice": 12,
+      "freeText": 2
+    },
+    {
+      "id": "1:2",
+      "name": "চোখ দিয়ে পানি পড়া",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "1:3",
+      "name": "চোখে ব্যথা",
+      "questions": 14,
+      "choice": 12,
+      "freeText": 2
+    },
+    {
+      "id": "1:4",
+      "name": "চোখের শুষ্কতা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "1:5",
+      "name": "ঝাপসা দেখা",
+      "questions": 14,
+      "choice": 12,
+      "freeText": 2
+    },
+    {
+      "id": "2:0",
+      "name": "কানব্যথা",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "2:1",
+      "name": "কান দিয়ে রস পড়া",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "2:2",
+      "name": "কানে শব্দ হওয়া",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "2:3",
+      "name": "নাক বন্ধ",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "2:4",
+      "name": "সর্দি",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "2:5",
+      "name": "সাইনাসের সমস্যা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "2:6",
+      "name": "গলাব্যথা",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "2:7",
+      "name": "টনসিলের সমস্যা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "3:0",
+      "name": "শুকনো কাশি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "3:1",
+      "name": "কফযুক্ত কাশি",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "3:2",
+      "name": "শ্বাসকষ্ট",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "3:3",
+      "name": "হাঁপানি",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "3:4",
+      "name": "বুকে চাপ অনুভব",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "3:5",
+      "name": "শ্বাসে শোঁশোঁ শব্দ",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "4:0",
+      "name": "পেটব্যথা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "4:1",
+      "name": "অম্বল",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "4:2",
+      "name": "গ্যাস ও পেট ফাঁপা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "4:3",
+      "name": "বদহজম",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "4:4",
+      "name": "বমি ও বমিভাব",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "4:5",
+      "name": "ক্ষুধামান্দ্য",
+      "questions": 17,
+      "choice": 12,
+      "freeText": 5
+    },
+    {
+      "id": "4:6",
+      "name": "খাওয়ার পরে অস্বস্তি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "5:0",
+      "name": "ফ্যাটি লিভার",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "5:1",
+      "name": "জন্ডিস",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "5:2",
+      "name": "হেপাটাইটিস",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "5:3",
+      "name": "হেপাটাইটিস বি",
+      "questions": 14,
+      "choice": 9,
+      "freeText": 5
+    },
+    {
+      "id": "5:4",
+      "name": "হেপাটাইটিস সি",
+      "questions": 14,
+      "choice": 9,
+      "freeText": 5
+    },
+    {
+      "id": "5:5",
+      "name": "লিভার সিরোসিস",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "5:6",
+      "name": "লিভার ফেইলিউর",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "5:7",
+      "name": "ALT (SGPT) বেড়ে যাওয়া",
+      "questions": 15,
+      "choice": 10,
+      "freeText": 5
+    },
+    {
+      "id": "5:8",
+      "name": "AST (SGOT) বেড়ে যাওয়া",
+      "questions": 15,
+      "choice": 11,
+      "freeText": 4
+    },
+    {
+      "id": "5:9",
+      "name": "বিলিরুবিন বেড়ে যাওয়া",
+      "questions": 15,
+      "choice": 12,
+      "freeText": 3
+    },
+    {
+      "id": "5:10",
+      "name": "লিভার বড় হওয়া",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "5:11",
+      "name": "লিভারে প্রদাহ",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "5:12",
+      "name": "পেটের ডান ওপরের দিকে ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "5:13",
+      "name": "পেটে পানি জমা",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "5:14",
+      "name": "লিভার ফাংশন টেস্ট (LFT) অস্বাভাবিক",
+      "questions": 15,
+      "choice": 10,
+      "freeText": 5
+    },
+    {
+      "id": "6:0",
+      "name": "কোষ্ঠকাঠিন্য",
+      "questions": 16,
+      "choice": 14,
+      "freeText": 2
+    },
+    {
+      "id": "6:1",
+      "name": "পাতলা পায়খানা",
+      "questions": 16,
+      "choice": 14,
+      "freeText": 2
+    },
+    {
+      "id": "6:2",
+      "name": "অর্শ (পাইলস)",
+      "questions": 16,
+      "choice": 14,
+      "freeText": 2
+    },
+    {
+      "id": "6:3",
+      "name": "মলদ্বারে ব্যথা",
+      "questions": 16,
+      "choice": 14,
+      "freeText": 2
+    },
+    {
+      "id": "6:4",
+      "name": "মলদ্বারে চুলকানি",
+      "questions": 16,
+      "choice": 13,
+      "freeText": 3
+    },
+    {
+      "id": "6:5",
+      "name": "মলে রক্ত",
+      "questions": 16,
+      "choice": 14,
+      "freeText": 2
+    },
+    {
+      "id": "7:0",
+      "name": "চুলকানি",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "7:1",
+      "name": "একজিমা",
+      "questions": 18,
+      "choice": 16,
+      "freeText": 2
+    },
+    {
+      "id": "7:2",
+      "name": "ব্রণ",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "7:3",
+      "name": "ত্বকে র‍্যাশ",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "7:4",
+      "name": "ফুসকুড়ি",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "7:5",
+      "name": "ত্বক শুষ্ক হওয়া",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "7:6",
+      "name": "চুল পড়া",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "7:7",
+      "name": "খুশকি",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "8:0",
+      "name": "কোমরব্যথা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "8:1",
+      "name": "হাঁটুব্যথা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "8:2",
+      "name": "ঘাড়ব্যথা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "8:3",
+      "name": "কাঁধে ব্যথা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "8:4",
+      "name": "জয়েন্টে ব্যথা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "8:5",
+      "name": "পেশিতে ব্যথা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "8:6",
+      "name": "পায়ের গোড়ালিতে ব্যথা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "9:0",
+      "name": "মাথার পেছনে ব্যথা",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "9:1",
+      "name": "মাইগ্রেনের ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "9:2",
+      "name": "ঘাড়ে ব্যথা",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "9:3",
+      "name": "কাঁধ থেকে হাতে ছড়ানো ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "9:4",
+      "name": "পিঠে ব্যথা",
+      "questions": 14,
+      "choice": 12,
+      "freeText": 2
+    },
+    {
+      "id": "9:5",
+      "name": "কোমরে ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "9:6",
+      "name": "হাঁটুতে ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "9:7",
+      "name": "হাত-পায়ে ব্যথা",
+      "questions": 14,
+      "choice": 12,
+      "freeText": 2
+    },
+    {
+      "id": "9:8",
+      "name": "পেশির ব্যথা",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "9:9",
+      "name": "জয়েন্টের ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "9:10",
+      "name": "স্নায়ুর ব্যথা",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "9:11",
+      "name": "সায়াটিকার ব্যথা",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "9:12",
+      "name": "গোড়ালিতে ব্যথা",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "9:13",
+      "name": "পাঁজরের ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "9:14",
+      "name": "নাভির চারপাশে ব্যথা",
+      "questions": 14,
+      "choice": 12,
+      "freeText": 2
+    },
+    {
+      "id": "9:15",
+      "name": "শ্রোণী অঞ্চলে ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "9:16",
+      "name": "চোয়ালে ব্যথা",
+      "questions": 14,
+      "choice": 11,
+      "freeText": 3
+    },
+    {
+      "id": "9:17",
+      "name": "কানে ব্যথা",
+      "questions": 14,
+      "choice": 12,
+      "freeText": 2
+    },
+    {
+      "id": "10:0",
+      "name": "প্রস্রাবে জ্বালা",
+      "questions": 15,
+      "choice": 12,
+      "freeText": 3
+    },
+    {
+      "id": "10:1",
+      "name": "ঘনঘন প্রস্রাব",
+      "questions": 15,
+      "choice": 12,
+      "freeText": 3
+    },
+    {
+      "id": "10:2",
+      "name": "প্রস্রাবে ব্যথা",
+      "questions": 15,
+      "choice": 12,
+      "freeText": 3
+    },
+    {
+      "id": "10:3",
+      "name": "প্রস্রাব আটকে যাওয়া",
+      "questions": 15,
+      "choice": 11,
+      "freeText": 4
+    },
+    {
+      "id": "10:4",
+      "name": "প্রস্রাবে রক্ত",
+      "questions": 15,
+      "choice": 12,
+      "freeText": 3
+    },
+    {
+      "id": "10:5",
+      "name": "কিডনির পাথর",
+      "questions": 15,
+      "choice": 11,
+      "freeText": 4
+    },
+    {
+      "id": "10:6",
+      "name": "কোমরের পাশে ব্যথা",
+      "questions": 15,
+      "choice": 11,
+      "freeText": 4
+    },
+    {
+      "id": "10:7",
+      "name": "কিডনি ফেইলিউর (Kidney failure)",
+      "questions": 15,
+      "choice": 10,
+      "freeText": 5
+    },
+    {
+      "id": "10:8",
+      "name": "দীর্ঘমেয়াদি কিডনি রোগ (CKD)",
+      "questions": 15,
+      "choice": 11,
+      "freeText": 4
+    },
+    {
+      "id": "10:9",
+      "name": "ক্রিয়েটিনিন বেড়ে যাওয়া",
+      "questions": 16,
+      "choice": 12,
+      "freeText": 4
+    },
+    {
+      "id": "11:0",
+      "name": "অনিয়মিত মাসিক",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "11:1",
+      "name": "মাসিকের ব্যথা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "11:2",
+      "name": "অতিরিক্ত মাসিক রক্তপাত",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "11:3",
+      "name": "সাদা স্রাব",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "11:4",
+      "name": "তলপেটে ব্যথা",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "11:5",
+      "name": "স্তনে ব্যথা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "11:6",
+      "name": "মেনোপজের উপসর্গ",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "12:0",
+      "name": "অণ্ডকোষে ব্যথা",
+      "questions": 12,
+      "choice": 9,
+      "freeText": 3
+    },
+    {
+      "id": "12:1",
+      "name": "প্রস্রাবের সমস্যা",
+      "questions": 12,
+      "choice": 10,
+      "freeText": 2
+    },
+    {
+      "id": "12:2",
+      "name": "প্রস্টেটের সমস্যা",
+      "questions": 12,
+      "choice": 9,
+      "freeText": 3
+    },
+    {
+      "id": "12:3",
+      "name": "কুঁচকিতে ব্যথা",
+      "questions": 12,
+      "choice": 9,
+      "freeText": 3
+    },
+    {
+      "id": "12:4",
+      "name": "যৌনস্বাস্থ্য সংক্রান্ত উদ্বেগ",
+      "questions": 12,
+      "choice": 9,
+      "freeText": 3
+    },
+    {
+      "id": "12:5",
+      "name": "অস্বাভাবিক স্রাব",
+      "questions": 12,
+      "choice": 10,
+      "freeText": 2
+    },
+    {
+      "id": "13:0",
+      "name": "শিশুর সর্দি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "13:1",
+      "name": "শিশুর কাশি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "13:2",
+      "name": "শিশুর পেটব্যথা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "13:3",
+      "name": "শিশুর খাওয়ার সমস্যা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "13:4",
+      "name": "শিশুর ত্বকে র‍্যাশ",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "13:5",
+      "name": "শিশুর ঘুমের সমস্যা",
+      "questions": 17,
+      "choice": 13,
+      "freeText": 4
+    },
+    {
+      "id": "13:6",
+      "name": "অটিজম স্পেকট্রাম (ASD)",
+      "questions": 17,
+      "choice": 13,
+      "freeText": 4
+    },
+    {
+      "id": "13:7",
+      "name": "মনোযোগ ও অতিচঞ্চলতা (ADHD)",
+      "questions": 17,
+      "choice": 14,
+      "freeText": 3
+    },
+    {
+      "id": "13:8",
+      "name": "কথা বলতে দেরি",
+      "questions": 17,
+      "choice": 12,
+      "freeText": 5
+    },
+    {
+      "id": "13:9",
+      "name": "ভাষা বিকাশে বিলম্ব",
+      "questions": 17,
+      "choice": 12,
+      "freeText": 5
+    },
+    {
+      "id": "13:10",
+      "name": "হাঁটা শিখতে দেরি",
+      "questions": 17,
+      "choice": 13,
+      "freeText": 4
+    },
+    {
+      "id": "13:11",
+      "name": "সামগ্রিক বিকাশে বিলম্ব",
+      "questions": 17,
+      "choice": 13,
+      "freeText": 4
+    },
+    {
+      "id": "13:12",
+      "name": "শেখার অসুবিধা",
+      "questions": 17,
+      "choice": 13,
+      "freeText": 4
+    },
+    {
+      "id": "13:13",
+      "name": "সামাজিক যোগাযোগে অসুবিধা",
+      "questions": 17,
+      "choice": 12,
+      "freeText": 5
+    },
+    {
+      "id": "13:14",
+      "name": "আচরণগত সমস্যা",
+      "questions": 17,
+      "choice": 13,
+      "freeText": 4
+    },
+    {
+      "id": "13:15",
+      "name": "শব্দ বা স্পর্শে অতিসংবেদনশীলতা",
+      "questions": 17,
+      "choice": 13,
+      "freeText": 4
+    },
+    {
+      "id": "13:16",
+      "name": "শিশুর কোষ্ঠকাঠিন্য",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "13:17",
+      "name": "বিছানা ভেজানো",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "13:18",
+      "name": "ওজন না বাড়া",
+      "questions": 17,
+      "choice": 13,
+      "freeText": 4
+    },
+    {
+      "id": "13:19",
+      "name": "বারবার জ্বর",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "13:20",
+      "name": "শিশুর অ্যালার্জি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "13:21",
+      "name": "শিশুর খিঁচুনি",
+      "questions": 16,
+      "choice": 11,
+      "freeText": 5
+    },
+    {
+      "id": "13:22",
+      "name": "খাবার বেছে খাওয়া",
+      "questions": 17,
+      "choice": 11,
+      "freeText": 6
+    },
+    {
+      "id": "13:23",
+      "name": "অতিরিক্ত কান্না বা অস্থিরতা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "14:0",
+      "name": "উদ্বেগ",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "14:1",
+      "name": "প্যানিক অ্যাটাক",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "14:2",
+      "name": "অনিদ্রা",
+      "questions": 17,
+      "choice": 14,
+      "freeText": 3
+    },
+    {
+      "id": "14:3",
+      "name": "অতিরিক্ত ঘুম",
+      "questions": 17,
+      "choice": 14,
+      "freeText": 3
+    },
+    {
+      "id": "14:4",
+      "name": "অস্থিরতা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "14:5",
+      "name": "মন খারাপ",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "14:6",
+      "name": "ভয় ও আতঙ্ক",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "15:0",
+      "name": "জ্বর",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "15:1",
+      "name": "জ্বরের সঙ্গে কাঁপুনি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "15:2",
+      "name": "শরীর ব্যথা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "15:3",
+      "name": "দুর্বলতা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "15:4",
+      "name": "অতিরিক্ত ক্লান্তি",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "15:5",
+      "name": "শীত শীত অনুভূতি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "16:0",
+      "name": "দাঁতব্যথা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "16:1",
+      "name": "মাড়ি ফোলা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "16:2",
+      "name": "মুখে ঘা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "16:3",
+      "name": "মুখের দুর্গন্ধ",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "16:4",
+      "name": "মুখ শুকিয়ে যাওয়া",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "16:5",
+      "name": "জিহ্বায় ব্যথা",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "17:0",
+      "name": "বুক ধড়ফড়",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "17:1",
+      "name": "বুকব্যথা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "17:2",
+      "name": "উচ্চ রক্তচাপ",
+      "questions": 16,
+      "choice": 10,
+      "freeText": 6
+    },
+    {
+      "id": "17:3",
+      "name": "নিম্ন রক্তচাপ",
+      "questions": 16,
+      "choice": 10,
+      "freeText": 6
+    },
+    {
+      "id": "17:4",
+      "name": "হাঁটলে শ্বাসকষ্ট",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "17:5",
+      "name": "পায়ে পানি জমা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "17:6",
+      "name": "হৃদরোগ (Heart Disease)",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "17:7",
+      "name": "হার্ট ফেইলিউর (Heart Failure)",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "17:8",
+      "name": "করোনারি আর্টারি ডিজিজ (CAD)",
+      "questions": 13,
+      "choice": 8,
+      "freeText": 5
+    },
+    {
+      "id": "17:9",
+      "name": "এনজাইনা (Angina)",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "17:10",
+      "name": "অনিয়মিত হৃদস্পন্দন (Arrhythmia)",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "17:11",
+      "name": "হার্ট অ্যাটাকের পূর্ব-ইতিহাস",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "18:0",
+      "name": "ডায়াবেটিস",
+      "questions": 13,
+      "choice": 8,
+      "freeText": 5
+    },
+    {
+      "id": "18:1",
+      "name": "থাইরয়েডের সমস্যা",
+      "questions": 14,
+      "choice": 9,
+      "freeText": 5
+    },
+    {
+      "id": "18:2",
+      "name": "অতিরিক্ত তৃষ্ণা",
+      "questions": 13,
+      "choice": 9,
+      "freeText": 4
+    },
+    {
+      "id": "18:3",
+      "name": "হরমোনজনিত সমস্যা",
+      "questions": 13,
+      "choice": 8,
+      "freeText": 5
+    },
+    {
+      "id": "18:4",
+      "name": "অতিরিক্ত ঘাম",
+      "questions": 13,
+      "choice": 8,
+      "freeText": 5
+    },
+    {
+      "id": "18:5",
+      "name": "অনিয়ন্ত্রিত রক্তে শর্করা",
+      "questions": 14,
+      "choice": 9,
+      "freeText": 5
+    },
+    {
+      "id": "19:0",
+      "name": "ধুলাবালিতে অ্যালার্জি",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "19:1",
+      "name": "খাবারে অ্যালার্জি",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "19:2",
+      "name": "চামড়ায় অ্যালার্জি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "19:3",
+      "name": "আর্টিকারিয়া",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "19:4",
+      "name": "বারবার হাঁচি",
+      "questions": 13,
+      "choice": 10,
+      "freeText": 3
+    },
+    {
+      "id": "19:5",
+      "name": "অ্যালার্জিজনিত নাক বন্ধ",
+      "questions": 13,
+      "choice": 11,
+      "freeText": 2
+    },
+    {
+      "id": "20:0",
+      "name": "কেটে যাওয়া",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "20:1",
+      "name": "পোড়া",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "20:2",
+      "name": "আঘাতের পর ব্যথা",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "20:3",
+      "name": "হাত-পা ফুলে যাওয়া",
+      "questions": 14,
+      "choice": 9,
+      "freeText": 5
+    },
+    {
+      "id": "20:4",
+      "name": "অস্বাভাবিক গাঁট",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "20:5",
+      "name": "ক্ষত শুকাতে দেরি হওয়া",
+      "questions": 14,
+      "choice": 10,
+      "freeText": 4
+    },
+    {
+      "id": "21:0",
+      "name": "অতিরিক্ত ওজন",
+      "questions": 18,
+      "choice": 14,
+      "freeText": 4
+    },
+    {
+      "id": "21:1",
+      "name": "ওজন কমে যাওয়া",
+      "questions": 18,
+      "choice": 13,
+      "freeText": 5
+    },
+    {
+      "id": "21:2",
+      "name": "খাবারে অরুচি",
+      "questions": 18,
+      "choice": 13,
+      "freeText": 5
+    },
+    {
+      "id": "21:3",
+      "name": "অপুষ্টির লক্ষণ",
+      "questions": 18,
+      "choice": 13,
+      "freeText": 5
+    },
+    {
+      "id": "21:4",
+      "name": "ওজন বাড়াতে সমস্যা",
+      "questions": 18,
+      "choice": 14,
+      "freeText": 4
+    },
+    {
+      "id": "21:5",
+      "name": "ভিটামিনের ঘাটতি",
+      "questions": 17,
+      "choice": 11,
+      "freeText": 6
+    }
+  ]
+}
