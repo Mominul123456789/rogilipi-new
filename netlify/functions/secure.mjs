@@ -1,9 +1,10 @@
+import * as history from './history-crypto.mjs';
 import {createHmac,randomUUID,randomBytes,createCipheriv,createDecipheriv} from 'node:crypto';
 const env=()=>({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_ANON_KEY,service:process.env.SUPABASE_SERVICE_ROLE_KEY,uid:process.env.ADMIN_UID,salt:process.env.INTAKE_RATE_SECRET});
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers}});
 const cookie=(req,name)=>(req.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(name+'='))?.slice(name.length+1)||'';
 const setCookie=(name,value,age)=>`${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`;
-async function call(c,path,{token=c.key,method='GET',body,key=c.key}={}){const r=await fetch(c.url+path,{method,headers:{apikey:key,...((token===key&&/^sb_(secret|publishable)_/.test(key))?{}:{Authorization:'Bearer '+token}),'Content-Type':'application/json',Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)})});let data;try{data=await r.json()}catch{data=null}return {ok:r.ok,status:r.status,data};}
+async function call(c,path,{token=c.key,method='GET',body,key=c.key,prefer='return=representation'}={}){const r=await fetch(c.url+path,{method,headers:{apikey:key,...((token===key&&/^sb_(secret|publishable)_/.test(key))?{}:{Authorization:'Bearer '+token}),'Content-Type':'application/json',Prefer:prefer},...(body===undefined?{}:{body:JSON.stringify(body)})});let data;try{data=await r.json()}catch{data=null}return {ok:r.ok,status:r.status,data,headers:r.headers};}
 async function auth(c,token){if(!token||!c.uid)return null;try{const r=await call(c,'/auth/v1/user',{token});if(!r.ok||r.data.id!==c.uid)return null;const claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString());return claims.sub===c.uid&&claims.exp>Date.now()/1000&&['aal1','aal2'].includes(claims.aal)?r.data:null;}catch{return null;}}
 async function body(req){const b=await req.text();if(Buffer.byteLength(b)>60000)throw Error('too large');return JSON.parse(b);}
 const WEEK=7*24*60*60;
@@ -49,6 +50,34 @@ export default async(req,context)=>{const c=env();if(!c.url||!c.key||!c.uid)retu
  if(r.ok&&r.data===false)return json({error:'জমার সীমা অতিক্রম হয়েছে। পরে আবার চেষ্টা করুন।'},429);
  console.warn('RL_SUBMIT_DIAG',JSON.stringify({status:r.status,result:typeof r.data,code:/^(PGRST[0-9]{3}|[A-Z0-9]{5})$/.test(r.data?.code||'')?r.data.code:'none',keyType:c.service.startsWith('sb_secret_')?'secret':'legacy-or-other'}));
  return json({error:'সার্ভারে কেস সংরক্ষণ করা যায়নি। পরে আবার চেষ্টা করুন।'},503);}
+ if(action==='permanent-delete'&&method==='POST'){
+  const owner=await auth(c,admin);if(!owner)return json({error:'চিকিৎসকের লগইন প্রয়োজন।'},403);
+  const b=await body(req),uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if(!Array.isArray(b.ids)||b.ids.length>150||b.ids.some(id=>typeof id!=='string'||!uuid.test(id))||typeof b.password!=='string'||!b.password||b.password.length>1024)return json({error:'সঠিক রেকর্ড ও পাসওয়ার্ড প্রয়োজন।'},400);
+  if(!owner.email||!c.service)return json({error:'সার্ভার সেটআপ প্রয়োজন।'},503);
+  const check=await call(c,'/auth/v1/token?grant_type=password',{method:'POST',body:{email:owner.email,password:b.password}});
+  if(!check.ok||check.data?.user?.id!==c.uid||!await auth(c,check.data?.access_token))return json({error:'পাসওয়ার্ড যাচাই ব্যর্থ।'},401);
+  const keys=history.config(process.env.RL_HISTORY_KEY);if(!keys)return json({error:'Cloud History key required before permanent deletion'},503);if(!history.groupId('p:'+String(b.patientId||'')))return json({error:'Patient ID required'},400);
+  if(b.mode!==undefined&&!['case','patient'].includes(b.mode))return json({error:'Invalid delete mode'},400);
+  if(b.mode==='patient'){
+   // Full deletion is deliberately a separate RPC. Old clients and case-only deletes retain their guard.
+   const ids=[...new Set(b.ids.map(id=>id.toLowerCase()))],pid=b.patientId;
+   if(typeof pid!=='string'||(pid.startsWith('ONLINE-')&&!ids.includes(pid.slice(7).toLowerCase())))return json({error:'Patient/case identity mismatch'},400);
+   const groups=[...new Set([history.indexKey(keys,c.uid,'p:'+pid),...ids.map(id=>history.indexKey(keys,c.uid,'p:ONLINE-'+id))])];
+   const rows=await call(c,'/rest/v1/rl_patient_history?owner_id=eq.'+c.uid+'&group_key=in.('+groups.join(',')+')&select=group_key,revision,cipher',{token:c.service,key:c.service});
+   if(!rows.ok||!Array.isArray(rows.data))return json({error:'Cloud history যাচাই হয়নি; কিছু মুছিনি।'},503);
+   const expected=Object.fromEntries(groups.map(k=>[k,null]));
+   try{for(const row of rows.data){if(!groups.includes(row.group_key)||!history.UUID.test(row.revision)||expected[row.group_key]!==null)throw Error('Invalid revision');const g=history.open(keys,c.uid,row);expected[row.group_key]=row.revision;const m=g.master;const snapshots=[m?.current,...(m?.visits||[]).map(v=>v.snapshot),...(m?.removedVisits||[]).map(v=>v.snapshot),...(m?.edits||[]).map(v=>v.previousSnapshot)];const linked=snapshots.map(x=>x?.id).filter(x=>typeof x==='string'&&history.UUID.test(x)).map(x=>x.toLowerCase());if(linked.some(id=>!ids.includes(id)))return json({error:'ক্লাউডে আরও কেস আছে; আগে History Sync / Restore করে পুনরায় চেষ্টা করুন।'},409);}}catch{return json({error:'Cloud history identity যাচাই হয়নি; কিছু মুছিনি।'},409);}
+   const result=await call(c,'/rest/v1/rpc/rl_history_purge_patient_v2',{method:'POST',token:c.service,key:c.service,body:{p_owner:c.uid,p_ids:ids,p_expected:expected}});
+   if(result.ok&&result.data===true)return json({ok:true});
+   if(result.ok&&result.data===false)return json({error:'রেকর্ড পরিবর্তিত হয়েছে বা অন্য মালিকের রেকর্ড যুক্ত আছে; কিছু মুছিনি।'},409);
+   return json({error:'স্থায়ী ডিলেট নিশ্চিত হয়নি; নতুন SQL migration প্রয়োজন।'},503);
+  }
+  const r=await call(c,'/rest/v1/rpc/rl_history_guard_delete',{method:'POST',token:c.service,key:c.service,body:{p_owner:c.uid,p_group:history.indexKey(keys,c.uid,'p:'+b.patientId),p_ids:[...new Set(b.ids)],p_related:[...new Set(b.ids)].map(id=>history.indexKey(keys,c.uid,'p:ONLINE-'+id))}});
+  if(r.ok&&r.data===true)return json({ok:true});
+  if(r.ok&&r.data===false)return json({error:'সংরক্ষিত এনক্রিপ্টেড চিকিৎসা রেকর্ড আছে; ডিলেট বন্ধ।'},409);
+  return json({error:'স্থায়ী ডিলেট নিশ্চিত হয়নি; SQL migration পরীক্ষা করুন।'},503);
+ }
  if(action==='offline-grant'&&method==='GET'){if(!await auth(c,admin))return json({error:'Admin login required'},403);return json({uid:c.uid,until:Date.now()+WEEK*1000});}
  if(action==='offline-record'&&method==='GET'){if(!await auth(c,admin))return json({error:'Admin login required'},403);const r=await call(c,'/rest/v1/rl_offline_records?select=id,record_id,salt,iv,cipher,created_at&order=created_at.desc&limit=50',{token:admin});return r.ok?json(r.data):json({error:'Encrypted backups unavailable; check V5 SQL setup'},503);}
  if(action==='offline-record'&&method==='POST'){
@@ -63,7 +92,58 @@ export default async(req,context)=>{const c=env();if(!c.url||!c.key||!c.uid)retu
   if(r.status===409){const existing=await call(c,'/rest/v1/rl_offline_records?select=id,record_id,salt&id=eq.'+b.id,{token:admin});if(existing.ok&&existing.data?.[0]?.id===b.id&&existing.data[0].record_id===b.recordId&&existing.data[0].salt===b.salt)return json({ok:true,id:b.id});}
   return json({error:'Encrypted backup not saved; check V5 SQL setup'},503);
  }
- if(action==='cases'&&method==='GET'){if(!await auth(c,admin))return json({error:'Admin login required'},403);const r=await call(c,'/rest/v1/rl_cases?select=id,created_at,payload&order=created_at.desc&limit=100',{token:admin});return r.ok?json(r.data):json({error:'কেস লোড হয়নি'},503);}
+ if(action==='patient-history'&&(method==='GET'||method==='POST')){
+  if(!await auth(c,admin))return json({error:'Admin login required'},403);
+  const keys=history.config(process.env.RL_HISTORY_KEY);if(!keys||!c.service)return json({error:'Cloud History setup required'},503);
+  const service={token:c.service,key:c.service};
+  if(method==='GET'){
+   const key=url.searchParams.get('key'),after=url.searchParams.get('after');
+   if(key!==null){if(!history.HASH.test(key))return json({error:'Invalid history ID'},400);
+    const r=await call(c,'/rest/v1/rl_patient_history?owner_id=eq.'+c.uid+'&group_key=eq.'+key+'&select=group_key,revision,cipher,completed',{...service});
+    if(!r.ok)return json({error:'Cloud History unavailable'},503);if(!r.data?.length)return json({error:'Not found'},404);
+    try{const row=r.data[0];return json({key:row.group_key,rev:row.revision,group:history.open(keys,c.uid,row)});}catch{return json({error:'History decryption failed; check original server key'},503);}
+   }
+   if(after!==null&&!history.HASH.test(after))return json({error:'Invalid cursor'},400);
+   const r=await call(c,'/rest/v1/rl_patient_history?owner_id=eq.'+c.uid+'&select=group_key,revision&order=group_key.asc&limit=201'+(after?'&group_key=gt.'+after:''),service);
+   if(!r.ok||!Array.isArray(r.data))return json({error:'Cloud History unavailable'},503);
+   return json({rows:r.data.slice(0,200).map(x=>({key:x.group_key,rev:x.revision})),next:r.data.length>200?r.data[199].group_key:null});
+  }
+  if(Number(req.headers.get('content-length')||0)>750000)return json({error:'History too large'},413);
+  const raw=await req.text();if(Buffer.byteLength(raw)>750000)return json({error:'History too large'},413);
+  const b=JSON.parse(raw);if(b.expected!==null&&!history.UUID.test(b.expected||''))return json({error:'Invalid revision'},400);
+  let group,done;try{group=history.validateGroup(b.group);done=history.completion(group);}catch{return json({error:'Invalid or oversized history; local copy retained'},400);}
+  const key=history.indexKey(keys,c.uid,group.id),rev=randomUUID(),cipher=history.seal(keys,c.uid,key,rev,group);
+  const r=await call(c,'/rest/v1/rpc/rl_history_write',{...service,method:'POST',body:{p_owner:c.uid,p_group:key,p_expected:b.expected,p_revision:rev,p_cipher:cipher,p_completed:done.completed,p_online:done.online}});
+  if(r.ok&&r.data===true)return json({ok:true,key,rev});
+  if(r.ok&&r.data===false)return json({error:'History conflict or protected record; local copy retained'},409);
+  return json({error:'Cloud History not saved; check SQL setup'},503);
+ }
+ if(action==='complete-case'&&method==='POST'){
+  if(!await auth(c,admin))return json({error:'Admin login required'},403);
+  if(!c.service)return json({error:'Completion setup unavailable'},503);
+  if(history.config(process.env.RL_HISTORY_KEY))return json({error:'Use atomic Cloud History save'},409);
+  const b=await body(req);if(typeof b.id!=='string'||!/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(b.id))return json({error:'Invalid case ID'},400);
+  const r=await call(c,'/rest/v1/rl_cases?id=eq.'+b.id+'&completed_at=is.null&select=id',{method:'PATCH',token:c.service,key:c.service,body:{completed_at:new Date().toISOString()}});
+  if(!r.ok)return json({error:'Completion not saved; check SQL setup'},503);
+  if(r.data?.length)return json({ok:true});
+  const existing=await call(c,'/rest/v1/rl_cases?id=eq.'+b.id+'&completed_at=not.is.null&select=id',{token:admin});
+  return existing.ok&&existing.data?.length?json({ok:true}):json({error:'Case not found'},404);
+ }
+ if(action==='cases-page'&&method==='GET'){
+  if(!await auth(c,admin))return json({error:'Admin login required'},403);
+  const raw=url.searchParams.get('page')||'0',page=Number(raw),q=(url.searchParams.get('q')||'').trim(),rawSize=url.searchParams.get('size')||'5',size=Number(rawSize);
+  if(!/^\d{1,5}$/.test(raw)||!Number.isSafeInteger(page)||page>5000||!/^\d{1,3}$/.test(rawSize)||!Number.isSafeInteger(size)||size<1||size>100||q.length>100||! /^[\p{L}\p{M}\p{N} .+\-]*$/u.test(q))return json({error:'Invalid search'},400);
+  const params=new URLSearchParams({select:'id,created_at,payload',order:'created_at.desc,id.desc',limit:String(size+1),offset:String(page*size),completed_at:'is.null'});
+  if(q){ // Search identity, complaint/disease labels and structured case answers.
+   const pattern='"*'+q.replace(/[\\%_*"(),]/g,m=>'\\'+m)+'*"';
+   const fields=['payload->patient->>name','payload->patient->>phone','payload->patient->>address','payload->>complaint','payload->snapshot->>selected','payload->labels->>selected','payload->snapshot->patient->>name','payload->snapshot->patient->>phone','payload->snapshot->patient->>address','payload->snapshot->>complaints','payload->snapshot->>physical','payload->snapshot->>mental','payload->snapshot->>menstrual','payload->snapshot->>customConditions','payload->snapshot->patient->>opening'];
+   params.set('or','('+fields.map(k=>k+'.ilike.'+pattern).join(',')+')');
+  }
+  const r=await call(c,'/rest/v1/rl_cases?'+params.toString(),{token:admin,prefer:'count=exact,return=representation'});
+  const range=r.headers?.get?.('content-range')||'';const totalText=range.split('/').at(-1);const total=/^\d+$/.test(totalText||'')?Number(totalText):null;
+  return r.ok&&Array.isArray(r.data)?json({rows:r.data.slice(0,size),hasNext:r.data.length>size,page,size,total}):json({error:'কেস লোড হয়নি'},503);
+ }
+ if(action==='cases'&&method==='GET'){if(!await auth(c,admin))return json({error:'Admin login required'},403);const r=await call(c,'/rest/v1/rl_cases?select=id,created_at,payload&completed_at=is.null&order=created_at.desc&limit=100',{token:admin});return r.ok?json(r.data):json({error:'কেস লোড হয়নি'},503);}
  return json({error:'Not found'},404);
  }catch{return json({error:'অনুরোধ সম্পন্ন হয়নি'},400);}
 };

@@ -63,7 +63,9 @@ var RogilipiDraftStorage;
         });
     }
     RogilipiDraftStorage.api = {
-        save: (data) => op('cases', 'readwrite', s => s.put(data)),
+        save: async (data) => { if (!('indexedDB' in window))
+            throw Error('IndexedDB unavailable'); const raw = localStorage.getItem('rogilipi_v6_purged_ids'); const ids = raw ? JSON.parse(raw) : {}; if (Object.prototype.hasOwnProperty.call(ids, 'draft:' + data.id) || Object.prototype.hasOwnProperty.call(ids, String(data.patient?.patientId || '')))
+            throw Error('স্থায়ীভাবে ডিলেট করা কেস আর সেভ হবে না।'); return op('cases', 'readwrite', s => s.put(data)); },
         get: (id) => op('cases', 'readonly', s => s.get(id)),
         remove: (id) => op('cases', 'readwrite', s => s.delete(id)),
         list: () => list('cases'), trash: (id) => move(id, 'cases', 'trash'),

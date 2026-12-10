@@ -1,0 +1,27 @@
+{
+  "phase1_original_files": 362,
+  "missing": [],
+  "changed": [
+    "netlify/functions/secure.mjs",
+    "package.json",
+    "rl-tests/pwa-install.test.mjs",
+    "site/case/case-engine.js",
+    "site/case/hybrid-ai.js",
+    "site/case/v10-question-policy.js",
+    "site/index.html",
+    "site/intake/style.css",
+    "site/master-engine/integration.js",
+    "site/prescription/index.html",
+    "site/prescription/rx-controller.js",
+    "site/service-worker.js",
+    "src/admin.tsx",
+    "src/controllers/case-controller.ts",
+    "src/controllers/rx-controller.ts",
+    "src/offline-doctor.tsx",
+    "src/rx-view.tsx"
+  ],
+  "protected_engine_files_checked": 16,
+  "protected_engine_files_unchanged": 16,
+  "manifest_unchanged": true,
+  "database_sql_unchanged": true
+}

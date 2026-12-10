@@ -91,7 +91,7 @@
     return entries.sort((a,b)=>entryTime(a)-entryTime(b));
   }
   function createEntry(record,doctor,now=new Date().toISOString()){
-    const pending=(record.medicines||[]).filter(m=>m&&!m.entrySaved&&!m.deleted&&[m.name,m.potency,m.qty,m.qtyOther,m.other].some(v=>String(v||'').trim()));
+    const pending=(record.medicines||[]).filter(m=>m&&!m.entrySaved&&!m.deleted&&[m.name,m.cleanRule,m.potency,m.qty,m.qtyOther,m.other].some(v=>String(v||'').trim()));
     const advice=String(record.advice||'').trim(),followUp=String(record.followUp||'').trim();
     // Empty dated entries are permitted; this is not a medical completeness check.
     const id=makeId(),date=isoDate(now);

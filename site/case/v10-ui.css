@@ -28,3 +28,6 @@ body .wizard-foot{padding:9px 12px!important}
 body .dept-list-toggle,
 body .dept-list-toggle:hover,
 body .dept-list-toggle:focus-visible{color:#fff!important;text-shadow:0 1px 1px rgba(0,55,30,.5)!important}
+
+/* V6: readable contrast, touch targets, restrained depth. No layout or form ID changes. */
+.qgroup .qtitle{color:#153e35;font-weight:700}.qgroup .chip{min-height:44px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;border-radius:10px}.qgroup .chip.picked{background:#d5efe1!important;color:#064c40!important;border-color:#087c65!important;box-shadow:inset 0 1px 0 #fff}.qgroup textarea,.input-field textarea{line-height:1.55;resize:vertical}.qgroup button:focus-visible{outline:3px solid #b18a3d;outline-offset:2px}

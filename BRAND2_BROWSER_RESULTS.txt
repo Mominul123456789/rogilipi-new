@@ -1,0 +1,6 @@
+PASS: landing three primary actions, hidden offline link, no sync box, install help, no overflow 320
+PASS: landing three primary actions, hidden offline link, no sync box, install help, no overflow 390
+PASS: landing three primary actions, hidden offline link, no sync box, install help, no overflow 430
+PASS: compact Rx, one rule input, save/reuse, add, export menu, preview/back, history navigation, four AI buttons, no JS errors or overflow 320
+PASS: compact Rx, one rule input, save/reuse, add, export menu, preview/back, history navigation, four AI buttons, no JS errors or overflow 390
+PASS: compact Rx, one rule input, save/reuse, add, export menu, preview/back, history navigation, four AI buttons, no JS errors or overflow 430

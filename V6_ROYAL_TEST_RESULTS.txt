@@ -1,0 +1,1211 @@
+
+> rogilipi-react-migration@6.0.0-alpha.4 test
+> node --experimental-strip-types --test rl-tests/*.test.mjs tests/*.test.cjs tests/security.test.mjs
+
+TAP version 13
+# (node:10677) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10677) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/royalv6/src/smart-ai.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/royalv6/package.json.
+# Subtest: AI filter preserves custom conditions and clinical context, excludes identifiers and engine scores
+ok 1 - AI filter preserves custom conditions and clinical context, excludes identifiers and engine scores
+  ---
+  duration_ms: 5.820103
+  type: 'test'
+  ...
+# Subtest: legacy case uses clinical named fields, not raw summary or identity
+ok 2 - legacy case uses clinical named fields, not raw summary or identity
+  ---
+  duration_ms: 0.891941
+  type: 'test'
+  ...
+# Subtest: outbox encrypts complete payload; wrong passphrase, tampered ciphertext or record ID fail
+ok 3 - outbox encrypts complete payload; wrong passphrase, tampered ciphertext or record ID fail
+  ---
+  duration_ms: 1262.45554
+  type: 'test'
+  ...
+# Subtest: offline case request is always public even with authenticated cookie, no privileged scripts
+ok 4 - offline case request is always public even with authenticated cookie, no privileged scripts
+  ---
+  duration_ms: 34.469444
+  type: 'test'
+  ...
+# Subtest: all pre-cache assets are publicly permitted by server gate, QR case remains public
+ok 5 - all pre-cache assets are publicly permitted by server gate, QR case remains public
+  ---
+  duration_ms: 13.46271
+  type: 'test'
+  ...
+# Subtest: seven-day refresh cookie is encrypted, owner checked and renewed with original deadline
+ok 6 - seven-day refresh cookie is encrypted, owner checked and renewed with original deadline
+  ---
+  duration_ms: 8.745753
+  type: 'test'
+  ...
+# Subtest: password recovery only changes verified owner account and does not accept arbitrary access token
+ok 7 - password recovery only changes verified owner account and does not accept arbitrary access token
+  ---
+  duration_ms: 3.174157
+  type: 'test'
+  ...
+# Subtest: custom disease entry and original admin submit routing still wired
+ok 8 - custom disease entry and original admin submit routing still wired
+  ---
+  duration_ms: 5.37619
+  type: 'test'
+  ...
+# (node:10678) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10678) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/royalv6/src/storage/doctor-vault.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/royalv6/package.json.
+# Subtest: vault encryption authenticates record ID and data; wrong password and tamper rejected
+ok 9 - vault encryption authenticates record ID and data; wrong password and tamper rejected
+  ---
+  duration_ms: 490.44867
+  type: 'test'
+  ...
+# Subtest: local grant expiry is enforced and bounded
+ok 10 - local grant expiry is enforced and bounded
+  ---
+  duration_ms: 0.401618
+  type: 'test'
+  ...
+# Subtest: new revisions preserve case ID, old prescription, and mark backup pending
+ok 11 - new revisions preserve case ID, old prescription, and mark backup pending
+  ---
+  duration_ms: 213.496348
+  type: 'test'
+  ...
+# Subtest: offline facts include custom complaint, modalities, general, mental, reproductive and user answers, not identity
+ok 12 - offline facts include custom complaint, modalities, general, mental, reproductive and user answers, not identity
+  ---
+  duration_ms: 1.558304
+  type: 'test'
+  ...
+# Subtest: doctor shell is public static only; source resources require authenticated owner and are marked for cache
+ok 13 - doctor shell is public static only; source resources require authenticated owner and are marked for cache
+  ---
+  duration_ms: 31.198418
+  type: 'test'
+  ...
+# Subtest: offline grant requires owner; encrypted backup denies unauthenticated and malformed uploads, retries safely
+ok 14 - offline grant requires owner; encrypted backup denies unauthenticated and malformed uploads, retries safely
+  ---
+  duration_ms: 7.60172
+  type: 'test'
+  ...
+# Subtest: offline cache is explicit allowlist and backup RLS is owner-only
+ok 15 - offline cache is explicit allowlist and backup RLS is owner-only
+  ---
+  duration_ms: 0.754809
+  type: 'test'
+  ...
+# RL_SUBMIT_DIAG {"status":401,"result":"object","code":"42501","keyType":"secret"}
+# Subtest: new server key only in apikey header; distinguish denial and rate limit
+ok 16 - new server key only in apikey header; distinguish denial and rate limit
+  ---
+  duration_ms: 50.381333
+  type: 'test'
+  ...
+# Subtest: publishable key with password login; signed-in user JWT remains bearer for protected calls
+ok 17 - publishable key with password login; signed-in user JWT remains bearer for protected calls
+  ---
+  duration_ms: 6.686818
+  type: 'test'
+  ...
+# Subtest: old IndexedDB schema and Blob payload preserved across save, trash and restore (simulation)
+ok 18 - old IndexedDB schema and Blob payload preserved across save, trash and restore (simulation)
+  ---
+  duration_ms: 9.170112
+  type: 'test'
+  ...
+# Subtest: missing IndexedDB reports failure instead of successful save
+ok 19 - missing IndexedDB reports failure instead of successful save
+  ---
+  duration_ms: 1.591697
+  type: 'test'
+  ...
+# Subtest: public role still cannot load draft storage; offline status explicitly distinguishes local and remote
+ok 20 - public role still cannot load draft storage; offline status explicitly distinguishes local and remote
+  ---
+  duration_ms: 0.958188
+  type: 'test'
+  ...
+# Subtest: install button offers browser menu fallback without a native prompt
+ok 21 - install button offers browser menu fallback without a native prompt
+  ---
+  duration_ms: 8.015921
+  type: 'test'
+  ...
+# Subtest: native install prompt runs only on click, one time, then hides on appinstalled
+ok 22 - native install prompt runs only on click, one time, then hides on appinstalled
+  ---
+  duration_ms: 2.632903
+  type: 'test'
+  ...
+# Subtest: dismissed and failed prompts do not falsely report installation
+ok 23 - dismissed and failed prompts do not falsely report installation
+  ---
+  duration_ms: 2.058861
+  type: 'test'
+  ...
+# Subtest: standalone or iOS home-screen app hides install card
+ok 24 - standalone or iOS home-screen app hides install card
+  ---
+  duration_ms: 5.065148
+  type: 'test'
+  ...
+# Subtest: manifest identity and app entry remain unchanged; updated shell files pre-cached
+ok 25 - manifest identity and app entry remain unchanged; updated shell files pre-cached
+  ---
+  duration_ms: 1.011243
+  type: 'test'
+  ...
+# (node:10732) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10732) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/royalv6/src/controllers/business.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/royalv6/package.json.
+# Subtest: question model keeps field address, value, labels and input semantics
+ok 26 - question model keeps field address, value, labels and input semantics
+  ---
+  duration_ms: 2.477795
+  type: 'test'
+  ...
+# Subtest: choice model retains options and the exact existing other-answer key
+ok 27 - choice model retains options and the exact existing other-answer key
+  ---
+  duration_ms: 0.588442
+  type: 'test'
+  ...
+# Subtest: choice state transition matches previous controller including exclusive abstentions
+ok 28 - choice state transition matches previous controller including exclusive abstentions
+  ---
+  duration_ms: 2.222438
+  type: 'test'
+  ...
+# Subtest: followup form selection preserves preset, custom and legacy values
+ok 29 - followup form selection preserves preset, custom and legacy values
+  ---
+  duration_ms: 0.399801
+  type: 'test'
+  ...
+# Subtest: case field descriptors are rendered as React, lazy questions use the same bridge
+ok 30 - case field descriptors are rendered as React, lazy questions use the same bridge
+  ---
+  duration_ms: 6.569358
+  type: 'test'
+  ...
+# Subtest: Rx profile, rules and followup are wired to typed React components and native event contracts
+ok 31 - Rx profile, rules and followup are wired to typed React components and native event contracts
+  ---
+  duration_ms: 1.461758
+  type: 'test'
+  ...
+# Subtest: React public bundle and PWA assets allowed; React admin and private engines forbidden
+ok 32 - React public bundle and PWA assets allowed; React admin and private engines forbidden
+  ---
+  duration_ms: 49.723402
+  type: 'test'
+  ...
+# Subtest: server still strips admin scripts on case page and keeps same legacy engine
+ok 33 - server still strips admin scripts on case page and keeps same legacy engine
+  ---
+  duration_ms: 0.931021
+  type: 'test'
+  ...
+# Subtest: React inbox uses exactly original import mapping
+ok 34 - React inbox uses exactly original import mapping
+  ---
+  duration_ms: 0.417547
+  type: 'test'
+  ...
+# Subtest: PWA starts at welcome; only explicitly public assets are offline cached
+ok 35 - PWA starts at welcome; only explicitly public assets are offline cached
+  ---
+  duration_ms: 0.963443
+  type: 'test'
+  ...
+# Subtest: login HTML contains no native credential submit form before React mounts
+ok 36 - login HTML contains no native credential submit form before React mounts
+  ---
+  duration_ms: 0.32804
+  type: 'test'
+  ...
+# Subtest: only Case Taking React bundle is public; Rx bundle remains admin-only
+ok 37 - only Case Taking React bundle is public; Rx bundle remains admin-only
+  ---
+  duration_ms: 25.254206
+  type: 'test'
+  ...
+# Subtest: case view uses React for catalog, accordion and submit success while keeping shared controller
+ok 38 - case view uses React for catalog, accordion and submit success while keeping shared controller
+  ---
+  duration_ms: 1.734203
+  type: 'test'
+  ...
+# Subtest: prescription React layer keeps original analysis and physician actions; local preview components exist
+ok 39 - prescription React layer keeps original analysis and physician actions; local preview components exist
+  ---
+  duration_ms: 1.323061
+  type: 'test'
+  ...
+# (node:10765) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10765) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/royalv6/src/controllers/business.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/royalv6/package.json.
+# Subtest: React typed form renderer preserves native input semantics and does not inject raw HTML
+ok 40 - React typed form renderer preserves native input semantics and does not inject raw HTML
+  ---
+  duration_ms: 2.375768
+  type: 'test'
+  ...
+# Subtest: typed case validation preserves public and admin identity conditions and free-text complaint
+ok 41 - typed case validation preserves public and admin identity conditions and free-text complaint
+  ---
+  duration_ms: 1.028585
+  type: 'test'
+  ...
+# Subtest: typed Rx duplicate check and replacement preserves record identity and case-insensitive comparison
+ok 42 - typed Rx duplicate check and replacement preserves record identity and case-insensitive comparison
+  ---
+  duration_ms: 0.279309
+  type: 'test'
+  ...
+# Subtest: typed storage returns fallback for missing or malformed JSON and false on write failure
+ok 43 - typed storage returns fallback for missing or malformed JSON and false on write failure
+  ---
+  duration_ms: 0.42797
+  type: 'test'
+  ...
+# Subtest: typed public payload excludes files and internal conversation metadata, keeps original labels and answers
+ok 44 - typed public payload excludes files and internal conversation metadata, keeps original labels and answers
+  ---
+  duration_ms: 0.300608
+  type: 'test'
+  ...
+# Subtest: controller code is generated and Rx route remains private
+ok 45 - controller code is generated and Rx route remains private
+  ---
+  duration_ms: 37.350932
+  type: 'test'
+  ...
+# (node:10772) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10772) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/royalv6/src/controllers/business.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/royalv6/package.json.
+# Subtest: typed answer count is equivalent to original nested answer rules
+ok 46 - typed answer count is equivalent to original nested answer rules
+  ---
+  duration_ms: 1.26923
+  type: 'test'
+  ...
+# Subtest: typed rubric selection retains order, deduplicates, and removes
+ok 47 - typed rubric selection retains order, deduplicates, and removes
+  ---
+  duration_ms: 1.037351
+  type: 'test'
+  ...
+# Subtest: typed medicine normalization matches old dose digit rules
+ok 48 - typed medicine normalization matches old dose digit rules
+  ---
+  duration_ms: 0.283912
+  type: 'test'
+  ...
+# Subtest: typed followup update preserves choice/custom rules
+ok 49 - typed followup update preserves choice/custom rules
+  ---
+  duration_ms: 0.336193
+  type: 'test'
+  ...
+# Subtest: case direct JSX view is wired before legacy fallback
+ok 50 - case direct JSX view is wired before legacy fallback
+  ---
+  duration_ms: 3.303975
+  type: 'test'
+  ...
+# Subtest: Rx shell and medication menu render direct JSX and preserve gate contract
+ok 51 - Rx shell and medication menu render direct JSX and preserve gate contract
+  ---
+  duration_ms: 1.62923
+  type: 'test'
+  ...
+# Subtest: one original page for both roles; public response strips private scripts
+ok 52 - one original page for both roles; public response strips private scripts
+  ---
+  duration_ms: 23.145224
+  type: 'test'
+  ...
+# Subtest: legacy intake preserves case route; anonymous home uses welcome
+ok 53 - legacy intake preserves case route; anonymous home uses welcome
+  ---
+  duration_ms: 1.114313
+  type: 'test'
+  ...
+# Subtest: every shared script and stylesheet in original public page is allowlisted
+ok 54 - every shared script and stylesheet in original public page is allowlisted
+  ---
+  duration_ms: 5.363073
+  type: 'test'
+  ...
+# Subtest: anonymous cannot access admin routes, data, private scripts or old alternate intake
+ok 55 - anonymous cannot access admin routes, data, private scripts or old alternate intake
+  ---
+  duration_ms: 3.615125
+  type: 'test'
+  ...
+# Subtest: owner and only owner gets full admin page
+ok 56 - owner and only owner gets full admin page
+  ---
+  duration_ms: 7.883006
+  type: 'test'
+  ...
+# Subtest: full structured answers and multiple conditions survive; forged admin fields discarded
+ok 57 - full structured answers and multiple conditions survive; forged admin fields discarded
+  ---
+  duration_ms: 1.994915
+  type: 'test'
+  ...
+# Subtest: reject malformed input, invalid keys, invalid IDs and empty symptoms
+ok 58 - reject malformed input, invalid keys, invalid IDs and empty symptoms
+  ---
+  duration_ms: 0.335457
+  type: 'test'
+  ...
+# Subtest: consent and same-origin enforced; no anonymous reads
+ok 59 - consent and same-origin enforced; no anonymous reads
+  ---
+  duration_ms: 1.361456
+  type: 'test'
+  ...
+# Subtest: public submit sends structured case to existing rate-limited RPC
+ok 60 - public submit sends structured case to existing rate-limited RPC
+  ---
+  duration_ms: 1.966086
+  type: 'test'
+  ...
+# Subtest: legacy intake records are still accepted for compatibility
+ok 61 - legacy intake records are still accepted for compatibility
+  ---
+  duration_ms: 0.591712
+  type: 'test'
+  ...
+# Subtest: owner password login and case retrieval continue to work
+ok 62 - owner password login and case retrieval continue to work
+  ---
+  duration_ms: 1.838593
+  type: 'test'
+  ...
+# Subtest: online inbox imports original condition IDs and answers without flattening
+ok 63 - online inbox imports original condition IDs and answers without flattening
+  ---
+  duration_ms: 2.1333
+  type: 'test'
+  ...
+# Subtest: public: consent required; no save or false success
+ok 64 - public: consent required; no save or false success
+  ---
+  duration_ms: 4.379364
+  type: 'test'
+  ...
+# Subtest: public: failed API preserves form and permits retry
+ok 65 - public: failed API preserves form and permits retry
+  ---
+  duration_ms: 1.390664
+  type: 'test'
+  ...
+# Subtest: public: acknowledged API save displays success, prevents duplicate, opens new blank form
+ok 66 - public: acknowledged API save displays success, prevents duplicate, opens new blank form
+  ---
+  duration_ms: 1.516882
+  type: 'test'
+  ...
+# Subtest: admin: save to master before success, existing handoff and automatic prescription route
+ok 67 - admin: save to master before success, existing handoff and automatic prescription route
+  ---
+  duration_ms: 2.08536
+  type: 'test'
+  ...
+# Subtest: admin: storage error preserves form, no success or handoff
+ok 68 - admin: storage error preserves form, no success or handoff
+  ---
+  duration_ms: 0.958192
+  type: 'test'
+  ...
+# Subtest: admin: edit uses old patient and edit handoff, not new submit
+ok 69 - admin: edit uses old patient and edit handoff, not new submit
+  ---
+  duration_ms: 0.90333
+  type: 'test'
+  ...
+# (node:10809) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10809) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/royalv6/src/controllers/business.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/royalv6/package.json.
+# Subtest: descriptive choices get one Other option; fixed binary and existing free-text questions do not
+ok 70 - descriptive choices get one Other option; fixed binary and existing free-text questions do not
+  ---
+  duration_ms: 12.805425
+  type: 'test'
+  ...
+# Subtest: routine intensity/priority inputs removed from the structured form, legacy labels preserved
+ok 71 - routine intensity/priority inputs removed from the structured form, legacy labels preserved
+  ---
+  duration_ms: 0.483006
+  type: 'test'
+  ...
+# Subtest: new prompt includes historical sources and actual custom symptoms, not patient name or mobile
+ok 72 - new prompt includes historical sources and actual custom symptoms, not patient name or mobile
+  ---
+  duration_ms: 6.489187
+  type: 'test'
+  ...
+# Subtest: active inbox uses a bounded paginated panel and retains original local actions
+ok 73 - active inbox uses a bounded paginated panel and retains original local actions
+  ---
+  duration_ms: 1.452017
+  type: 'test'
+  ...
+# (node:10815) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10815) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/royalv6/src/storage/rx-backup.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/royalv6/package.json.
+# Subtest: all 190 disease profiles have exactly one Other per choice and no forced generic numeric intensity
+ok 74 - all 190 disease profiles have exactly one Other per choice and no forced generic numeric intensity
+  ---
+  duration_ms: 200.48868
+  type: 'test'
+  ...
+# Subtest: bounded paginated inbox route denies anonymous, validates query and returns exactly twenty with next flag
+ok 75 - bounded paginated inbox route denies anonymous, validates query and returns exactly twenty with next flag
+  ---
+  duration_ms: 50.538954
+  type: 'test'
+  ...
+# Synthetic in-memory search and 200 pages: 1373ms; not a live database benchmark
+# Subtest: encrypted Rx backup round trip, wrong password and tampering reject
+ok 76 - encrypted Rx backup round trip, wrong password and tampering reject
+  ---
+  duration_ms: 730.446877
+  type: 'test'
+  ...
+# Subtest: workspace has six separately named optional panels and guarded record deletion
+ok 77 - workspace has six separately named optional panels and guarded record deletion
+  ---
+  duration_ms: 2.905342
+  type: 'test'
+  ...
+# Subtest: 10000 synthetic patient names: search and pagination preserve full matching set
+ok 78 - 10000 synthetic patient names: search and pagination preserve full matching set
+  ---
+  duration_ms: 1378.732213
+  type: 'test'
+  ...
+# Subtest: premium theme linked on ten actual pages, print scoped and category control parity
+ok 79 - premium theme linked on ten actual pages, print scoped and category control parity
+  ---
+  duration_ms: 30.330425
+  type: 'test'
+  ...
+# Subtest: 22 new medical category variants preserve original assets and are cached; public gate explicitly allows these assets only
+ok 80 - 22 new medical category variants preserve original assets and are cached; public gate explicitly allows these assets only
+  ---
+  duration_ms: 1.386378
+  type: 'test'
+  ...
+# all books clauses 295946 coverage {"B01":16236,"B02":54653,"B03":9927,"B04":58099,"B05":35739,"B06":15523,"B07":9150,"B08":426,"B09":95748,"B10":445}
+# Subtest: all ten source books accounted for without a selected-book whitelist
+ok 81 - all ten source books accounted for without a selected-book whitelist
+  ---
+  duration_ms: 3.753449
+  type: 'test'
+  ...
+# Subtest: every page retained and recoverable by book and page number; hashes match raw text
+ok 82 - every page retained and recoverable by book and page number; hashes match raw text
+  ---
+  duration_ms: 36.64946
+  type: 'test'
+  ...
+# Subtest: previous extracted text is labeled separately from PDF text layer
+ok 83 - previous extracted text is labeled separately from PDF text layer
+  ---
+  duration_ms: 0.600543
+  type: 'test'
+  ...
+# Subtest: all prior structural categories are retrievable, not silently discarded
+ok 84 - all prior structural categories are retrievable, not silently discarded
+  ---
+  duration_ms: 12.217305
+  type: 'test'
+  ...
+# Subtest: source search uses full recovered pages from all 10 books and preserves documentary provenance
+ok 85 - source search uses full recovered pages from all 10 books and preserves documentary provenance
+  ---
+  duration_ms: 2120.356602
+  type: 'test'
+  ...
+# Subtest: worker uses full page archive and protected library displays all sources
+ok 86 - worker uses full page archive and protected library displays all sources
+  ---
+  duration_ms: 0.759265
+  type: 'test'
+  ...
+# Subtest: corrupt or incomplete archive fails closed
+ok 87 - corrupt or incomplete archive fails closed
+  ---
+  duration_ms: 6.378044
+  type: 'test'
+  ...
+# Subtest: full catalogue scope and original heading inventory are available
+ok 88 - full catalogue scope and original heading inventory are available
+  ---
+  duration_ms: 13.40981
+  type: 'test'
+  ...
+# Subtest: literal references use complete words and preserve independent features
+ok 89 - literal references use complete words and preserve independent features
+  ---
+  duration_ms: 1.835976
+  type: 'test'
+  ...
+# Subtest: heading contexts are not labeled as literal remedy assertions
+ok 90 - heading contexts are not labeled as literal remedy assertions
+  ---
+  duration_ms: 274.769876
+  type: 'test'
+  ...
+# Subtest: all ten source IDs and imported text can reach catalogue observer without old page map
+ok 91 - all ten source IDs and imported text can reach catalogue observer without old page map
+  ---
+  duration_ms: 3.821833
+  type: 'test'
+  ...
+# Subtest: single consolidated section replaces old isolated heading and chapter report
+ok 92 - single consolidated section replaces old isolated heading and chapter report
+  ---
+  duration_ms: 0.303083
+  type: 'test'
+  ...
+# Subtest: reviewed imported source label not in base catalogue stays visible with provenance
+ok 93 - reviewed imported source label not in base catalogue stays visible with provenance
+  ---
+  duration_ms: 0.185071
+  type: 'test'
+  ...
+# Subtest: known English modality separated from explicit complaint
+ok 94 - known English modality separated from explicit complaint
+  ---
+  duration_ms: 10.418579
+  type: 'test'
+  ...
+# Subtest: English condition with after is retained
+ok 95 - English condition with after is retained
+  ---
+  duration_ms: 4.895721
+  type: 'test'
+  ...
+# Subtest: another symptom is not a modality
+ok 96 - another symptom is not a modality
+  ---
+  duration_ms: 4.502092
+  type: 'test'
+  ...
+# Subtest: conjunction does not attach a later condition to the wrong complaint
+ok 97 - conjunction does not attach a later condition to the wrong complaint
+  ---
+  duration_ms: 3.945046
+  type: 'test'
+  ...
+# Subtest: context windows preserve exact substring, repeat ambiguity and source status
+ok 98 - context windows preserve exact substring, repeat ambiguity and source status
+  ---
+  duration_ms: 0.750407
+  type: 'test'
+  ...
+# Subtest: all books participate in uniform structured reference lookup without asserting clinical relation
+ok 99 - all books participate in uniform structured reference lookup without asserting clinical relation
+  ---
+  duration_ms: 16.580313
+  type: 'test'
+  ...
+# Subtest: actual archive concordance retains every source and uses actual page context
+ok 100 - actual archive concordance retains every source and uses actual page context
+  ---
+  duration_ms: 3350.988703
+  type: 'test'
+  ...
+# Subtest: worker no longer treats one book heading index as a special active analysis input
+ok 101 - worker no longer treats one book heading index as a special active analysis input
+  ---
+  duration_ms: 0.297419
+  type: 'test'
+  ...
+# Subtest: render escapes source content and includes link to full protected source page
+ok 102 - render escapes source content and includes link to full protected source page
+  ---
+  duration_ms: 2.466096
+  type: 'test'
+  ...
+# Subtest: actual worker loads full archive, audit, catalogue and imports through local-only test transport
+ok 103 - actual worker loads full archive, audit, catalogue and imports through local-only test transport
+  ---
+  duration_ms: 2293.565348
+  type: 'test'
+  ...
+# Subtest: requires same complaint and correct direction in the same sentence
+ok 104 - requires same complaint and correct direction in the same sentence
+  ---
+  duration_ms: 10.768186
+  type: 'test'
+  ...
+# Subtest: unmapped complaint does not generate a generic modifier match
+ok 105 - unmapped complaint does not generate a generic modifier match
+  ---
+  duration_ms: 1.578926
+  type: 'test'
+  ...
+# Subtest: same text associated with different complaints is not silently merged
+ok 106 - same text associated with different complaints is not silently merged
+  ---
+  duration_ms: 0.561971
+  type: 'test'
+  ...
+# Subtest: long source clauses remain searchable but are excluded from name relation results
+ok 107 - long source clauses remain searchable but are excluded from name relation results
+  ---
+  duration_ms: 11.546299
+  type: 'test'
+  ...
+# Subtest: separate source counts from all books and preserve imported evidence type
+ok 108 - separate source counts from all books and preserve imported evidence type
+  ---
+  duration_ms: 14.057394
+  type: 'test'
+  ...
+# Subtest: comparison matrix is alphabetical and has no inferred relation or score; source quote escaped
+ok 109 - comparison matrix is alphabetical and has no inferred relation or score; source quote escaped
+  ---
+  duration_ms: 3.413467
+  type: 'test'
+  ...
+# Subtest: all 658 Boericke headings link to nonempty original spans
+ok 110 - all 658 Boericke headings link to nonempty original spans
+  ---
+  duration_ms: 2.592295
+  type: 'test'
+  ...
+# Subtest: same-page boundaries do not cross into next detected heading
+ok 111 - same-page boundaries do not cross into next detected heading
+  ---
+  duration_ms: 0.981447
+  type: 'test'
+  ...
+# Subtest: generic documentary search reaches sections beyond previous chapter page map
+ok 112 - generic documentary search reaches sections beyond previous chapter page map
+  ---
+  duration_ms: 236.242042
+  type: 'test'
+  ...
+# Subtest: feature lookup returns independent alphabetical heading contexts, not a ranked remedy score
+ok 113 - feature lookup returns independent alphabetical heading contexts, not a ranked remedy score
+  ---
+  duration_ms: 227.869379
+  type: 'test'
+  ...
+# Subtest: Location: পেটের ডান নিচে
+ok 114 - Location: পেটের ডান নিচে
+  ---
+  duration_ms: 6.931716
+  type: 'test'
+  ...
+# Subtest: Location: পেটের বাম উপরে
+ok 115 - Location: পেটের বাম উপরে
+  ---
+  duration_ms: 3.047377
+  type: 'test'
+  ...
+# Subtest: Location: বাম হাঁটুর ভেতরের দিকে
+ok 116 - Location: বাম হাঁটুর ভেতরের দিকে
+  ---
+  duration_ms: 2.367526
+  type: 'test'
+  ...
+# Subtest: Location: চোখের পেছনে
+ok 117 - Location: চোখের পেছনে
+  ---
+  duration_ms: 2.675593
+  type: 'test'
+  ...
+# Subtest: Location: মেরুদণ্ড
+ok 118 - Location: মেরুদণ্ড
+  ---
+  duration_ms: 2.201443
+  type: 'test'
+  ...
+# Subtest: Location: হাতের তালু
+ok 119 - Location: হাতের তালু
+  ---
+  duration_ms: 1.901038
+  type: 'test'
+  ...
+# Subtest: Location: পায়ের তলা
+ok 120 - Location: পায়ের তলা
+  ---
+  duration_ms: 1.468982
+  type: 'test'
+  ...
+# Subtest: Sensation: মোচড়ানো
+ok 121 - Sensation: মোচড়ানো
+  ---
+  duration_ms: 1.978607
+  type: 'test'
+  ...
+# Subtest: Sensation: ছিঁড়ে যাওয়ার মতো
+ok 122 - Sensation: ছিঁড়ে যাওয়ার মতো
+  ---
+  duration_ms: 2.383486
+  type: 'test'
+  ...
+# Subtest: Sensation: বিদ্যুৎ শকের মতো
+ok 123 - Sensation: বিদ্যুৎ শকের মতো
+  ---
+  duration_ms: 2.251321
+  type: 'test'
+  ...
+# Subtest: Sensation: পিষে ফেলার মতো
+ok 124 - Sensation: পিষে ফেলার মতো
+  ---
+  duration_ms: 1.771126
+  type: 'test'
+  ...
+# Subtest: Sensation: ছুরিকাঘাতের মতো
+ok 125 - Sensation: ছুরিকাঘাতের মতো
+  ---
+  duration_ms: 2.143728
+  type: 'test'
+  ...
+# Subtest: Sensation: ফেটে যাওয়ার মতো
+ok 126 - Sensation: ফেটে যাওয়ার মতো
+  ---
+  duration_ms: 1.218784
+  type: 'test'
+  ...
+# Subtest: Sensation: চাপের মতো ব্যথা
+ok 127 - Sensation: চাপের মতো ব্যথা
+  ---
+  duration_ms: 1.442942
+  type: 'test'
+  ...
+# Subtest: separate side and location merged without double-counting
+ok 128 - separate side and location merged without double-counting
+  ---
+  duration_ms: 2.43416
+  type: 'test'
+  ...
+# Subtest: composite medial knee and side must coexist
+ok 129 - composite medial knee and side must coexist
+  ---
+  duration_ms: 2.020566
+  type: 'test'
+  ...
+# Subtest: contradictory side in same form remains unresolved
+ok 130 - contradictory side in same form remains unresolved
+  ---
+  duration_ms: 1.428051
+  type: 'test'
+  ...
+# Subtest: uncertain pressure is not made into sensation
+ok 131 - uncertain pressure is not made into sensation
+  ---
+  duration_ms: 1.272321
+  type: 'test'
+  ...
+# Subtest: extension keeps direction and origin
+ok 132 - extension keeps direction and origin
+  ---
+  duration_ms: 2.031096
+  type: 'test'
+  ...
+# Subtest: walking modality respects direction and complaint
+ok 133 - walking modality respects direction and complaint
+  ---
+  duration_ms: 2.15861
+  type: 'test'
+  ...
+# Subtest: unfamiliar location retains literal text, does not invent translation
+ok 134 - unfamiliar location retains literal text, does not invent translation
+  ---
+  duration_ms: 2.229697
+  type: 'test'
+  ...
+# Subtest: multiple conditions retain their own symptom features
+ok 135 - multiple conditions retain their own symptom features
+  ---
+  duration_ms: 1.408698
+  type: 'test'
+  ...
+# Subtest: Boericke heading inventory has all 658 literal source labels
+ok 136 - Boericke heading inventory has all 658 literal source labels
+  ---
+  duration_ms: 4.293734
+  type: 'test'
+  ...
+# Subtest: source catalog references original master book IDs, page bounds and separate index type
+ok 137 - source catalog references original master book IDs, page bounds and separate index type
+  ---
+  duration_ms: 3.086702
+  type: 'test'
+  ...
+# Subtest: same-page multiple headings remain separate
+ok 138 - same-page multiple headings remain separate
+  ---
+  duration_ms: 0.338378
+  type: 'test'
+  ...
+# Subtest: catalog is in existing protected Book Library and not public intake
+ok 139 - catalog is in existing protected Book Library and not public intake
+  ---
+  duration_ms: 0.905708
+  type: 'test'
+  ...
+# Subtest: regional free text separates explicitly expressed worsening and relief
+ok 140 - regional free text separates explicitly expressed worsening and relief
+  ---
+  duration_ms: 9.93198
+  type: 'test'
+  ...
+# Subtest: regional lying posture maps without inferring disease
+ok 141 - regional lying posture maps without inferring disease
+  ---
+  duration_ms: 7.378191
+  type: 'test'
+  ...
+# Subtest: regional sensation is separate from modality
+ok 142 - regional sensation is separate from modality
+  ---
+  duration_ms: 2.218875
+  type: 'test'
+  ...
+# Subtest: unrecognized negative free text is unresolved
+ok 143 - unrecognized negative free text is unresolved
+  ---
+  duration_ms: 2.126817
+  type: 'test'
+  ...
+# Subtest: explicit absence retains mapped meaning
+ok 144 - explicit absence retains mapped meaning
+  ---
+  duration_ms: 2.412696
+  type: 'test'
+  ...
+# Subtest: thirst opposite is documentary contrast not missing information
+ok 145 - thirst opposite is documentary contrast not missing information
+  ---
+  duration_ms: 1.734524
+  type: 'test'
+  ...
+# Subtest: opposite general appetite expressions
+ok 146 - opposite general appetite expressions
+  ---
+  duration_ms: 1.799863
+  type: 'test'
+  ...
+# Subtest: opposite source candidate is retrieved even if query literal is absent
+ok 147 - opposite source candidate is retrieved even if query literal is absent
+  ---
+  duration_ms: 2.824564
+  type: 'test'
+  ...
+# Subtest: other explicit name in chapter clause prevents chapter attribution
+ok 148 - other explicit name in chapter clause prevents chapter attribution
+  ---
+  duration_ms: 3.273217
+  type: 'test'
+  ...
+# Subtest: all books included in audited corpus and name mentions trace to passage
+ok 149 - all books included in audited corpus and name mentions trace to passage
+  ---
+  duration_ms: 363.33744
+  type: 'test'
+  ...
+# Subtest: actual form field thirst বেশি — Increased
+ok 150 - actual form field thirst বেশি — Increased
+  ---
+  duration_ms: 4.613557
+  type: 'test'
+  ...
+# Subtest: actual form field thirst বারবার অল্প অল্প পানি খাই
+ok 151 - actual form field thirst বারবার অল্প অল্প পানি খাই
+  ---
+  duration_ms: 6.405935
+  type: 'test'
+  ...
+# Subtest: actual form field appetite কম
+ok 152 - actual form field appetite কম
+  ---
+  duration_ms: 2.721361
+  type: 'test'
+  ...
+# Subtest: actual form field sleep রাতে বারবার ভাঙে
+ok 153 - actual form field sleep রাতে বারবার ভাঙে
+  ---
+  duration_ms: 2.230479
+  type: 'test'
+  ...
+# Subtest: actual form field sweat বেশি হয়
+ok 154 - actual form field sweat বেশি হয়
+  ---
+  duration_ms: 3.293632
+  type: 'test'
+  ...
+# Subtest: actual form field thermal ঠান্ডায় অস্বস্তি
+ok 155 - actual form field thermal ঠান্ডায় অস্বস্তি
+  ---
+  duration_ms: 1.629752
+  type: 'test'
+  ...
+# Subtest: actual form field genSkinQuality শুষ্ক
+ok 156 - actual form field genSkinQuality শুষ্ক
+  ---
+  duration_ms: 1.764128
+  type: 'test'
+  ...
+# Subtest: actual form field genDreamType পড়ে যাওয়া
+ok 157 - actual form field genDreamType পড়ে যাওয়া
+  ---
+  duration_ms: 1.78547
+  type: 'test'
+  ...
+# Subtest: actual form field mental ব্যর্থতার ভয়
+ok 158 - actual form field mental ব্যর্থতার ভয়
+  ---
+  duration_ms: 2.599443
+  type: 'test'
+  ...
+# Subtest: actual form field stoolNature শক্ত — Hard
+ok 159 - actual form field stoolNature শক্ত — Hard
+  ---
+  duration_ms: 1.717584
+  type: 'test'
+  ...
+# Subtest: food desire and aversion remain distinct
+ok 160 - food desire and aversion remain distinct
+  ---
+  duration_ms: 3.439762
+  type: 'test'
+  ...
+# Subtest: normal answer does not create a positive finding
+ok 161 - normal answer does not create a positive finding
+  ---
+  duration_ms: 2.604989
+  type: 'test'
+  ...
+# Subtest: historical conditions not treated as current symptom
+ok 162 - historical conditions not treated as current symptom
+  ---
+  duration_ms: 1.881532
+  type: 'test'
+  ...
+# Subtest: actual raw key preserves location despite generic label
+ok 163 - actual raw key preserves location despite generic label
+  ---
+  duration_ms: 1.607652
+  type: 'test'
+  ...
+# Subtest: known contextual free text separates modalities
+ok 164 - known contextual free text separates modalities
+  ---
+  duration_ms: 5.203787
+  type: 'test'
+  ...
+# Subtest: free text with new modality supported
+ok 165 - free text with new modality supported
+  ---
+  duration_ms: 2.179141
+  type: 'test'
+  ...
+# Subtest: unknown detail remains literal not guessed
+ok 166 - unknown detail remains literal not guessed
+  ---
+  duration_ms: 1.710293
+  type: 'test'
+  ...
+# Subtest: same label but different complaint id not merged
+ok 167 - same label but different complaint id not merged
+  ---
+  duration_ms: 1.511069
+  type: 'test'
+  ...
+# Subtest: clinical display preserves raw keys and legacy AI records safely
+ok 168 - clinical display preserves raw keys and legacy AI records safely
+  ---
+  duration_ms: 3.913761
+  type: 'test'
+  ...
+# Subtest: audit uncertainty visible at source page level
+ok 169 - audit uncertainty visible at source page level
+  ---
+  duration_ms: 2.987421
+  type: 'test'
+  ...
+# Subtest: public intake and login are accessible; other routes deny by default
+ok 170 - public intake and login are accessible; other routes deny by default
+  ---
+  duration_ms: 25.741168
+  type: 'test'
+  ...
+# Subtest: authenticated owner password or MFA accepted, other account denied, failed auth denied
+ok 171 - authenticated owner password or MFA accepted, other account denied, failed auth denied
+  ---
+  duration_ms: 3.048285
+  type: 'test'
+  ...
+# Subtest: cases API direct call requires admin, cross-origin submit rejected
+ok 172 - cases API direct call requires admin, cross-origin submit rejected
+  ---
+  duration_ms: 2.202375
+  type: 'test'
+  ...
+# Subtest: public submission requires consent and actual symptom; strips arbitrary keys
+ok 173 - public submission requires consent and actual symptom; strips arbitrary keys
+  ---
+  duration_ms: 0.973097
+  type: 'test'
+  ...
+# Subtest: public submit sends only validated payload to rate-limited server RPC
+ok 174 - public submit sends only validated payload to rate-limited server RPC
+  ---
+  duration_ms: 1.825031
+  type: 'test'
+  ...
+# Subtest: password login issues secure owner cookie, rejects non-owner
+ok 175 - password login issues secure owner cookie, rejects non-owner
+  ---
+  duration_ms: 2.291735
+  type: 'test'
+  ...
+# Subtest: password owner can read cases, invalid AAL denied
+ok 176 - password owner can read cases, invalid AAL denied
+  ---
+  duration_ms: 1.17967
+  type: 'test'
+  ...
+# Subtest: explicit current subject retained in free text
+ok 177 - explicit current subject retained in free text
+  ---
+  duration_ms: 7.148073
+  type: 'test'
+  ...
+# Subtest: direction-first regional phrase recognized
+ok 178 - direction-first regional phrase recognized
+  ---
+  duration_ms: 4.552713
+  type: 'test'
+  ...
+# Subtest: modality followed by explicit same subject recognized
+ok 179 - modality followed by explicit same subject recognized
+  ---
+  duration_ms: 1.445983
+  type: 'test'
+  ...
+# Subtest: different subject is not attached to current complaint
+ok 180 - different subject is not attached to current complaint
+  ---
+  duration_ms: 10.364594
+  type: 'test'
+  ...
+# Subtest: coordinated subjects cannot share a direction by word coincidence
+ok 181 - coordinated subjects cannot share a direction by word coincidence
+  ---
+  duration_ms: 5.690133
+  type: 'test'
+  ...
+# Subtest: every existing reference is audited; page hashes trace to source; no relation silently promoted
+ok 182 - every existing reference is audited; page hashes trace to source; no relation silently promoted
+  ---
+  duration_ms: 257.78615
+  type: 'test'
+  ...
+# {"elapsedMs":2130,"clauses":302628,"books":10,"attributedPages":1334,"evidenceCount":109,"coverageByBook":{"B01":16429,"B02":56673,"B03":9927,"B04":59623,"B05":36616,"B06":16103,"B07":9467,"B08":441,"B09":96904,"B10":445}}
+# Subtest: same complaint modifiers, explicit direction and opposite
+ok 183 - same complaint modifiers, explicit direction and opposite
+  ---
+  duration_ms: 19.032583
+  type: 'test'
+  ...
+# Subtest: unattributed book text searchable without assigning medicine
+ok 184 - unattributed book text searchable without assigning medicine
+  ---
+  duration_ms: 4.341677
+  type: 'test'
+  ...
+# Subtest: unknown condition supports literal search without fixed catalog
+ok 185 - unknown condition supports literal search without fixed catalog
+  ---
+  duration_ms: 2.609215
+  type: 'test'
+  ...
+# Subtest: bangla aliases and group identity, duplicate within context removed
+ok 186 - bangla aliases and group identity, duplicate within context removed
+  ---
+  duration_ms: 2.346869
+  type: 'test'
+  ...
+# Subtest: bare pressure and unknown responses not assumed
+ok 187 - bare pressure and unknown responses not assumed
+  ---
+  duration_ms: 2.808371
+  type: 'test'
+  ...
+# Subtest: negation not positive
+ok 188 - negation not positive
+  ---
+  duration_ms: 2.487638
+  type: 'test'
+  ...
+# Subtest: general answers tied to field label
+ok 189 - general answers tied to field label
+  ---
+  duration_ms: 2.37041
+  type: 'test'
+  ...
+# Subtest: imported plain text added and rejected ignored
+ok 190 - imported plain text added and rejected ignored
+  ---
+  duration_ms: 3.990652
+  type: 'test'
+  ...
+# Subtest: accepted imported relation must have matching source version and quote
+ok 191 - accepted imported relation must have matching source version and quote
+  ---
+  duration_ms: 3.394743
+  type: 'test'
+  ...
+# Subtest: actual corpus all available books searched and source quotes traceable
+ok 192 - actual corpus all available books searched and source quotes traceable
+  ---
+  duration_ms: 2281.216686
+  type: 'test'
+  ...
+# Subtest: separate comma-delimited complaints cannot lend modifiers
+ok 193 - separate comma-delimited complaints cannot lend modifiers
+  ---
+  duration_ms: 1.61962
+  type: 'test'
+  ...
+1..193
+# tests 193
+# suites 0
+# pass 193
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7898.079286

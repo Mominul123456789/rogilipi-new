@@ -1,0 +1,110 @@
+{
+  "Rogilipi_Cloud_History_Setup.sql": {
+    "after": "655a6119f7c64dd3258c32be60abba64de7c0d8ef12e40b7695d5b381b45694c",
+    "before": null
+  },
+  "internal_inbox_v6_migration.sql": {
+    "after": "51b607f1da94c8f1e0f5515f0d6d22c9baa1ceab2e0f86073a9c11b29e27b421",
+    "before": null
+  },
+  "netlify/functions/history-crypto.mjs": {
+    "after": "3391ae1d9a7c59c5113e57b9f34da4842abe6d981b70868589bbbbaa42951d86",
+    "before": null
+  },
+  "netlify/functions/secure.mjs": {
+    "after": "0289dda7e801765b128c009c383566a598f95a95ff13248b29a5b9d104f4bcc8",
+    "before": "0a3c0ba263ee30d11ca51013eb16a8cdf69a4b8ef15507dc7b0636e877464bb0",
+    "previous": "22661755cb54edeabd412bf956e63cbb1aee74152c0dafeff2e82858b0c74dfd"
+  },
+  "rl-tests/cloud-history.test.mjs": {
+    "after": "c432ffdae0d0fb14e8a721fc831a2d424375a1da2d7e2ef67c4f2f59d3405736",
+    "before": null
+  },
+  "rl-tests/internal-inbox.test.mjs": {
+    "after": "f52f27390590a5114ef46a9f7f4526fc2dfc89b015d45aa5baf937367d5fed07",
+    "before": null
+  },
+  "rl-tests/permanent-delete.test.mjs": {
+    "after": "e1095fe502b2abace010bf588f78d96f4eb32ecfe1cc4caa55636d494f881ada",
+    "before": "2375c5cc3ac221180610083ebb854cc35cba47fbc1a092ac3d6b4313e5db11a5"
+  },
+  "rl-tests/pwa-install.test.mjs": {
+    "after": "3a9046c76098246d7d27dacd7eb6dadde3c04863c73c540fde711ab7b0eec1fe",
+    "before": "0acfe33e5b9bbddd95efc4872317dbab9033f08cac88aa6f0120fd238cbf90b0"
+  },
+  "rl-tests/v6-phase1.test.mjs": {
+    "after": "ccfaecd703aba2705b0c498909976c1f81c208a89f7308578e80aa4d154ad59b",
+    "before": "0c9e320471a20461e312864d2447fdfb4b5c757fa9f6cc8904d7a7afe2f5be64"
+  },
+  "rl-tests/v6-phase2.test.mjs": {
+    "after": "f59d5d96daeb85039a14fd10795c5905e77d8bcbe1f3dbdab3ccc59bd0f48cda",
+    "before": "2c540b31e10e0b75628d7aa2556a6b69f1a3eb4b2df9b651541c0e0790a169c3"
+  },
+  "site/admin/index.html": {
+    "after": "0edd98c4f5b9b235ff0981ed039123cb73042da34a79855f7a2e0c2d7c96ee5e",
+    "before": "3c401c307fa807e6e5c641e6d1a74f8bbd7326aa7efe81f62718b8c7188e1f67"
+  },
+  "site/assets/cloud-history.js": {
+    "after": "d28cb709a4c58a34d13e3dc887b8afc716422f914bed1a1f4cbc62db08f0a2d1",
+    "before": null
+  },
+  "site/assets/permanent-delete.js": {
+    "after": "6f6fdbb61aeeb81714a5395768438f9c2d60dcb4b7babfd82d3b1d9c7237a180",
+    "before": "c6c1934d0ced3e1e991bbc838f543e12c9baac431de030c98a69ed7783ff5fae"
+  },
+  "site/assets/premium-v6.css": {
+    "after": "203907eb1c0a93ea4c57961e091322631056481779188494d64b4954755c913d",
+    "before": "a5987f6d1a07592dfca7b3c5b41eb959fb270c5983dfb5e27614ff28d5df09aa"
+  },
+  "site/assets/suite-nav.js": {
+    "after": "5cec2612e37bdcb3d0b781e60062d1042ee4ddd1eb669b9c7779b182fd8905c1",
+    "before": "562747bc2a60d0fefffab7a77f2916bb8831159ba99eb78c4f2f02f595070c59"
+  },
+  "site/assets/v9-patient-master.js": {
+    "after": "9e861c31dfc17d37736b0482f45277ca372178c1cf584a1bdded7c2479e62aba",
+    "before": "c6ba3b31e51658d00c2aaf1db92650d136242e4ddd9c471b25b10877869ccd80",
+    "previous": "d805d918a02ebef312db70b77dd5c3b9b83d81cdff7f2bbd22858ab2a8efe8f8"
+  },
+  "site/index.html": {
+    "after": "0111136a79fa418d1405f8cc1aecb725aec219ca79f50955ed106edc9aa706c9",
+    "before": "f5acac5e1ec6245ef0f7eb6043a1a3a20243dcd27e48b7b24408d7d227994fca"
+  },
+  "site/prescription/index.html": {
+    "after": "dc7fc768b20e1870a9671543e58ceee6418056a4df71954e4762f9f4275cf6d4",
+    "before": "d0ea3cc9cf07d0fed2689f999c8fa35b9d0fcca27f423e510e07d42655ad398b"
+  },
+  "site/prescription/rx-controller.js": {
+    "after": "38cf826f5c742479b0a7bb3e969c66498c66b53582338c74ae3f8c01d0f7f0e0",
+    "before": "ab344326135170e6a7c798a7ef82253e5828eec4b0f2f5ca1f6656401ab0d6ef",
+    "previous": "39c2974a84d6cdc3e8651575314480e6099274ca03eebdf8d51a91f5de578544"
+  },
+  "site/pwa/icon-192.png": {
+    "after": "08f134e167db8dc2f3480f49034e1ffa64fd234bc81c5f7e03560bf4967ca4b1",
+    "before": null
+  },
+  "site/pwa/icon-512.png": {
+    "after": "46d42414640b07d559d42d64a6190f58cbe0b8a9499b6b8dca545d710d4d51d6",
+    "before": null
+  },
+  "site/pwa/icon-maskable-512.png": {
+    "after": "6ffa2f18a4efe62ab1d43f2e2e15cb9d8fd11fa2f71bf839240002b8158b368a",
+    "before": null
+  },
+  "site/service-worker.js": {
+    "after": "39239055866bab6b9d42658c72cc82d1d3199dd525c15448bd894f23f4069f56",
+    "before": "9161a1964616cbe90d91afe3344dbe20c894eeb02a33df78339fb68534af98a6"
+  },
+  "src/admin.tsx": {
+    "after": "3f573d28173dfcda919b8c3ae4d89cea396531f5c71db1093ab4c36b20606596",
+    "before": "8f76547d824c759ac050304abc1cb84ee9ed0ea44dc04e09c4da9e2a9b97425f"
+  },
+  "src/controllers/rx-controller.ts": {
+    "after": "7829ccc18a97e58091be9f4cbe7341101d652142ecb15020047d3ab07c487c21",
+    "before": "83af027f6f2b4d51ebd1b7ab4f01e1d3177e732e56d9483fdc9fe7d22a0ebed6",
+    "previous": "405679a30da9b4ad38565bf8498ef6dcd21fdf526324ef46997d9bb4cb34a663"
+  },
+  "src/public.tsx": {
+    "after": "f0b047b693f31d85f91b35eb2d2d59c2f252498b4c47ab8f0bea39e1380ccca3",
+    "before": "32079e674061342afe5d2db94d3b5d3aa91d796ddc996713fbffc904533c5395"
+  }
+}

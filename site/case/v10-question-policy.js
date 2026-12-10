@@ -514,7 +514,7 @@
  const known=v=>Array.isArray(v)?v.length>0:!!String(v??'').trim()&&!/^(জানি না|নিশ্চিত নই|উত্তর দিতে পারছি না)$/.test(String(v).trim());
  function questionBank(chief,ctx={}){
   const match=base.matchCondition?.(chief,ctx),id=ctx.conditionId||match?.id,p=profiles[id];
-  if(!p)return base.questionBank(chief,ctx);
+  if(!p)return base.questionBank(chief,ctx).filter(q=>!['intensity','priority'].includes(q.key)&&!['intensity','priority'].includes(q.field));
   const facts=ctx.facts||{};
   return p.questions.filter(item=>!item.when||item.when(facts)).map(({when,...item})=>item);
  }

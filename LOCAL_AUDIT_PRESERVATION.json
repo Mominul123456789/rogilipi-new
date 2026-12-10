@@ -1,0 +1,24 @@
+{
+  "removed": [],
+  "changed": [
+    "rl-tests/bookfree.test.mjs",
+    "rl-tests/premium-design-browser.py",
+    "rl-tests/pwa-install.test.mjs",
+    "rl-tests/submit-browser.py",
+    "rl-tests/submit-flow.test.mjs",
+    "site/assets/v9-patient-master.js",
+    "site/case/case-engine.js",
+    "site/case/expanded-generals-v65.js",
+    "site/prescription/index.html",
+    "site/prescription/rx-controller.js",
+    "site/service-worker.js",
+    "src/case-view.tsx",
+    "src/controllers/business.ts",
+    "src/controllers/case-controller.ts",
+    "src/controllers/rx-controller.ts",
+    "src/rx-view.tsx",
+    "src/smart-ai.ts"
+  ],
+  "protected_files": 51,
+  "protected_changed": []
+}

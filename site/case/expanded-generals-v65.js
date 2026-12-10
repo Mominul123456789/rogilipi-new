@@ -11,6 +11,13 @@
     {field:'foodDesire',title:'খাবারের পছন্দ — Food Desires',text:'কোন ধরনের খাবার বেশি পছন্দ?',options:['বিশেষ পছন্দ নেই','মিষ্টি','নোনতা','টক','ঝাল','ঠান্ডা খাবার','গরম খাবার'],multiple:true},
     {field:'foodAversion',title:'খাবারের অপছন্দ — Food Aversions',text:'কোন ধরনের খাবার এড়িয়ে চলতে চান?',options:['বিশেষ অপছন্দ নেই','মিষ্টি','নোনতা','টক','ঝাল','দুধ','তেল-চর্বিযুক্ত খাবার'],multiple:true}
   ];
+  // Optional questions tied to existing core answers, not a second compulsory form.
+  const coreDetails={
+    thirst:[{field:'waterPreference',text:'পানি কী তাপমাত্রায় পান করতে স্বচ্ছন্দ?',options:['ঠান্ডা','স্বাভাবিক তাপমাত্রা','গরম/কুসুম গরম','বিশেষ পছন্দ নেই'],multiple:false}],
+    appetite:[{field:'genAppetiteAfterFood',text:'খাওয়ার পর কী অনুভব করেন?',options:['স্বাভাবিক','অল্প খেলেই পেট ভরে','ভারী লাগে','ক্ষুধা থেকেই যায়','অস্বস্তি হয়'],multiple:true}],
+    sleep:[{field:'genSleepPosition',text:'কোন অবস্থায় ঘুমাতে স্বচ্ছন্দ?',options:['চিত হয়ে','উপুড় হয়ে','ডান কাতে','বাম কাতে','অবস্থান বদলায়'],multiple:true},{field:'genSleepAfter',text:'ঘুম থেকে উঠে কেমন লাগে?',options:['সতেজ','ক্লান্ত','ঘুম ঘুম','ব্যথা বা অস্বস্তি'],multiple:true}],
+    sweat:[{field:'genSweatLocation',text:'শরীরের কোথায় বেশি ঘাম হয়?',options:['মাথা','মুখ','হাতের তালু','পায়ের তলা','বগল','সারা শরীর'],multiple:true},{field:'genSweatTime',text:'কখন বেশি ঘাম হয়?',options:['ঘুমে','পরিশ্রমে','খাওয়ার সময়','মানসিক চাপে','নির্দিষ্ট সময় নেই'],multiple:true}]
+  };
   const details={
     stool:[{field:'genStoolFrequency',title:'মলত্যাগ কত ঘনঘন হয়?',text:'মলত্যাগের সময় বা বিরতি কেমন?',options:['প্রতিদিন','দিনে একাধিক বার','একদিন পরপর','২–৩ দিন পরপর','অনিয়মিত']},{field:'genStoolStrain',title:'মলত্যাগে চাপ',text:'মলত্যাগের সময় কি জোরে চাপ দিতে হয়?',options:['না','কখনো','প্রায়ই','প্রতিবার']}],
     urine:[{field:'genUrineTime',title:'প্রস্রাবের সময়',text:'কখন প্রস্রাবের সমস্যা বেশি হয়?',options:['সারাদিন','রাতে','প্রস্রাবের শুরুতে','প্রস্রাবের শেষে','মাঝে মাঝে']}],
@@ -43,7 +50,8 @@
     return parts.some(part=>String(part||'').trim() && !/^(সমস্যা নেই|কোনো সমস্যা নেই|বিশেষ প্রভাব নেই|সম্পর্ক নেই|জ্বর নেই|স্বাভাবিক|ভালো ঘুম|জানি না|প্রযোজ্য নয়|বিশেষ কিছু নেই|উত্তর দিতে চাই না)$/.test(String(part).trim()));
   }
   function cards(modules,values,library){
-    const output=core.map(x=>({...x,multiple:x.multiple===true,source:'core',details:[]}));
+    const output=core.map(x=>({...x,multiple:x.multiple===true,source:'core',details:((Array.isArray(values?.[x.field])?values[x.field].length:String(values?.[x.field]||'').trim()) && !['জানি না','প্রযোজ্য নয়','উত্তর দিতে চাই না'].includes(String(values?.[x.field])))?(coreDetails[x.field]||[]):(coreDetails[x.field]||[]).filter(q=>values?.[q.field]||values?.[q.field+':other'])}));
+    const seen=new Set(output.flatMap(x=>[x.field,...x.details.map(d=>d.field)]));
     for(const key of [...new Set(modules||[])]){
       if(!allModules.includes(key))continue;
       const entry=library?.[key];
@@ -52,12 +60,13 @@
         // If core already includes that exact question field, do not repeat it.
         if(output.some(v=>v.field===q.field))continue;
         output.push({field:q.field,title:entry.label,text:q.text,options:q.options||[],multiple:q.multiple!==false,source:key,
-          details:hasProblem(values?.[q.field])?(details[key]||[]):[]});
+          details:(details[key]||[]).filter(d=>!seen.has(d.field)&&(hasProblem(values?.[q.field])||values?.[d.field]||values?.[d.field+':other']))});
+        for(const d of output.at(-1).details)seen.add(d.field);
       }
     }
     return output;
   }
-  const api={core,details,allModules,suggest,hasProblem,cards,pageSize:3};
+  const api={core,coreDetails,details,allModules,suggest,hasProblem,cards,pageSize:3};
   if(typeof window!=='undefined')window.RogilipiExpandedGenerals=Object.freeze(api);
   if(typeof module!=='undefined')module.exports=api;
 })();

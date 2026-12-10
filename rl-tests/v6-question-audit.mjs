@@ -1,0 +1,6 @@
+import vm from 'node:vm';import fs from 'node:fs';
+const w={};const c=vm.createContext({window:w,console});
+for(const f of ['condition-questions.js','original-107-data.js','complaint-facets.js','conversation-ai.js','v6-clinical.js','condition-catalog-v62.js','v6-2-condition-engine.js','v6-6-190-question-bank.js','v7-condition-blueprints.js','v8-question-engine.js','v10-question-policy.js']){try{vm.runInContext(fs.readFileSync('site/case/'+f,'utf8'),c,{filename:f});}catch(e){console.error(f,e.message);throw e;}}
+let total=0,choice=0,text=0,missing=[],dup=[],ids=[];
+for(const d of w.RogilipiConditionCatalogV62){const questions=w.RogilipiV10.allQuestions(d.id);ids.push({id:d.id,name:d.name,questions:questions.length,choice:questions.filter(q=>q.answerType!=='text').length,freeText:questions.filter(q=>q.answerType==='text').length});total+=questions.length;for(const q of questions){if(q.answerType==='text'){text++;continue;}choice++;if(!q.options.includes('অন্যান্য'))missing.push([d.id,q.key]);if(q.options.filter(o=>o==='অন্যান্য').length!==1)dup.push([d.id,q.key]);}}
+const report={conditions:ids.length,total,choice,text,missing,dup,conditionsReviewed:ids};fs.writeFileSync('V6_190_QUESTION_AUDIT.json',JSON.stringify(report,null,2));console.log(JSON.stringify({conditions:ids.length,total,choice,text,missing,dup}));

@@ -1,0 +1,40 @@
+{
+  "original_zip_sha256": "e9fd446a93ec4cf3de7b53e4268a9a3309284b7f3885642b1b5ee2d67525b558",
+  "modified": [
+    "netlify/functions/secure.mjs",
+    "rl-tests/inbox-consolidation.test.mjs",
+    "rl-tests/pwa-install.test.mjs",
+    "rl-tests/react-core.test.mjs",
+    "rl-tests/v6-premium.test.mjs",
+    "site/admin/inbox.js",
+    "site/assets/premium-v6.css",
+    "site/assets/suite-nav.js",
+    "site/assets/v10-24-patient-search.js",
+    "site/case/ai-settings.html",
+    "site/index.html",
+    "site/offline-doctor/style.css",
+    "site/prescription/index.html",
+    "site/prescription/rx-controller.js",
+    "site/pwa/icon-192.png",
+    "site/pwa/icon-512.png",
+    "site/pwa/icon-maskable-512.png",
+    "site/pwa/nav.css",
+    "site/service-worker.js",
+    "site/welcome/index.html",
+    "site/welcome/style.css",
+    "src/admin.tsx",
+    "src/controllers/rx-controller.ts",
+    "src/offline-doctor.tsx",
+    "src/public.tsx",
+    "src/rx-history.tsx",
+    "src/rx-shell.tsx",
+    "src/welcome.tsx"
+  ],
+  "removed": [
+    "site/question-bank-preview.html"
+  ],
+  "added_before_reports": [],
+  "unchanged_case_files": 71,
+  "unchanged_sql_files": 6,
+  "unchanged_original_files": 384
+}

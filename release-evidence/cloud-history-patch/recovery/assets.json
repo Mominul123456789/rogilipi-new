@@ -1,0 +1,27 @@
+{
+  "hero_sha256": "b237f8cb5cc651455c1a6a2ff6a66271964dc984dd6ae855dac04e61c79f182a",
+  "category_names": [
+    "allergy.webp",
+    "bones.webp",
+    "bowel.webp",
+    "children.webp",
+    "dental.webp",
+    "diabetes.webp",
+    "digestive.webp",
+    "ent.webp",
+    "eyes.webp",
+    "fever.webp",
+    "head.webp",
+    "heart.webp",
+    "injury.webp",
+    "kidneys.webp",
+    "liver.webp",
+    "lungs.webp",
+    "men.webp",
+    "mental.webp",
+    "nutrition.webp",
+    "pain.webp",
+    "skin.webp",
+    "women.webp"
+  ]
+}
