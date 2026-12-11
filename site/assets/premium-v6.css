@@ -283,3 +283,37 @@ body[data-rl-page=home] .brand{white-space:normal;max-width:100%}body[data-rl-pa
 @media print{.rl-paper-patient{background:#fff}.rl-paper-brand,.rl-paper-head,.rl-paper-title{color:#174d37}}
 
 @media screen{body[data-rl-page=home] .small a{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;min-height:0!important;text-decoration:underline;color:inherit}}
+
+/* Premium prescription output only — no workspace or case-taking changes. */
+.rl-premium-prescription{color:#203c33;line-height:1.55;overflow-wrap:anywhere;white-space:normal;background:#fff;font-size:13px}
+.rl-premium-prescription .rl-paper-head{text-align:left;border-bottom:2px solid #075441;padding:0 0 10px}
+.rl-premium-prescription .rl-paper-letterhead{background:#075441;color:#fff;border-bottom:3px solid #c6a562;padding:12px 10px;text-align:center}
+.rl-premium-prescription .rl-paper-brand{color:#fff;font-size:1.5em;line-height:1.4;text-align:center}
+.rl-premium-prescription .rl-paper-en{color:#f0d69a;font-size:.76em;margin:2px 0 0;letter-spacing:.05em}
+.rl-premium-prescription .rl-paper-doctor{border:0;padding:12px 2px 0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;color:#203c33}
+.rl-premium-prescription .rl-paper-doctor>div{min-width:0;flex:1}
+.rl-premium-prescription .rl-paper-doctor h3{color:#075441;font-size:1.33em;margin:0 0 3px}
+.rl-premium-prescription .rl-paper-logo{width:46px;height:46px;object-fit:contain;flex:none}
+.rl-premium-prescription .rl-paper-patient{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 6px;background:#f1f7f4;border-radius:0;border-bottom:1px solid #bdd2c8}
+.rl-premium-prescription .rl-paper-field{white-space:pre-wrap;min-width:0;overflow-wrap:anywhere}
+.rl-premium-prescription .rl-paper-treatment{padding-top:10px;min-height:140px}
+.rl-premium-prescription .rl-paper-two-col{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);gap:12px;align-items:start}
+.rl-premium-prescription .rl-paper-clinical{background:#f1f7f4;padding:8px;border-left:2px solid #c6a562;font-size:.9em;min-width:0}
+.rl-premium-prescription .rl-paper-clinical .rl-paper-field{margin-bottom:8px}
+.rl-premium-prescription .rl-paper-clinical .rl-paper-field:last-child{margin-bottom:0}
+.rl-premium-prescription .rl-paper-clinical b{display:block;color:#075441}
+.rl-premium-prescription .rl-paper-rx-body{min-width:0}
+.rl-premium-prescription .rl-paper-rx{margin:0 0 5px;font-size:30px;color:#075441}
+.rl-premium-prescription .rl-paper-meds{padding:5px 0 9px;border:0}
+.rl-premium-prescription .rl-paper-meds h4{font-size:.95em;border-bottom:1px solid #c6a562;color:#075441;margin:0 0 5px;padding:0 0 4px}
+.rl-premium-prescription .rl-paper-med{padding:5px 0;break-inside:avoid}
+.rl-premium-prescription .rl-paper-med>b{font-size:1.05em;color:#203c33}
+.rl-premium-prescription .rl-paper-med>div{font-size:.9em;color:#4f6b60;padding-left:10px}
+.rl-premium-prescription .rl-paper-meds .rl-paper-field{margin-top:6px}
+.rl-premium-prescription .rl-paper-foot{display:flex;align-items:stretch;gap:10px;padding-top:16px;break-inside:auto}
+.rl-premium-prescription .rl-signature{align-self:flex-end;text-align:center;min-width:110px;max-width:100%;margin-top:12px;border-top:1px solid #075441;padding-top:5px;color:#075441;break-inside:avoid}
+.rl-premium-prescription .rl-paper-contact{border-top:2px solid #c6a562;padding:8px 2px 0;color:#075441;font-size:.9em}
+.rl-premium-prescription .rl-paper-appendix{margin-top:20px;border-top:2px solid #075441;padding-top:10px}
+.rl-premium-prescription .rl-paper-appendix h3{color:#075441;font-size:1.15em;margin:0 0 10px}
+@media screen and (max-width:440px){.rl-premium-prescription{font-size:12px}.rl-premium-prescription .rl-paper-brand{font-size:1.35em}.rl-premium-prescription .rl-paper-two-col{grid-template-columns:1fr;gap:8px}.rl-premium-prescription .rl-paper-patient{gap:4px 8px}}
+@media print{.rl-premium-prescription{font-size:11pt;color:#182d26;print-color-adjust:exact;-webkit-print-color-adjust:exact}.rl-premium-prescription .rl-paper-appendix{break-before:page;border:0}.rl-premium-prescription .rl-paper-two-col{display:block}.rl-premium-prescription .rl-paper-two-col.rl-paper-short-treatment{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr)}.rl-premium-prescription .rl-paper-clinical{margin-bottom:10px}.rl-premium-prescription .rl-paper-meds h4{break-after:avoid}.rl-premium-prescription .rl-paper-letterhead{background:#fff;color:#075441;border-bottom:2px solid #075441}.rl-premium-prescription .rl-paper-brand,.rl-premium-prescription .rl-paper-en{color:#075441}}

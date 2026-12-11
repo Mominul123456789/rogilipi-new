@@ -56,9 +56,50 @@ test('locally completed online case stays out of pending results even before ser
 test('actual Rx controller reattaches single Inbox after mounting its replacement shell',()=>{
  const source=read('src/controllers/rx-controller.ts');
  assert.match(source,/const inbox=document\.querySelector\('\.rl-rx-inbox-wrap'\);if\(window\.RogilipiRxView\)window\.RogilipiRxView\.shell\(\)/);
- assert.match(source,/host\.insertBefore\(inbox,host\.querySelector\('#rxTab'\)/);
+ assert.match(source,/host\.insertBefore\(inbox,host\.querySelector\('#historyTab'\)/);
  assert.match(source,/RogilipiInboxSearch\?\.refresh\(\)/);
  assert.match(source,/action==='permanentHistory'/);
  assert.match(read('site/admin/inbox.js'),/addEventListener\?\.\('input'/);
- assert.match(read('src/rx-history.tsx'),/rlRemoteSearchResults/);
+ assert.match(read('src/rx-history.tsx'),/Patient Completed Inbox/);
+ assert.doesNotMatch(read('src/rx-history.tsx'),/rlRemoteSearchResults|patientStatusFilter/);
+ assert.match(source,/if\(!r.completed\)return false/);
+ assert.match(source,/tab!=='history'&&activeTab!==tab/);
+});
+
+test('submitted local and remote Open use the same patient-keyed Rx bridge without navigation',async()=>{
+ const h=harness();await new Promise(r=>setImmediate(r));const calls=[];
+ h.context.RogilipiOpenPatient=(id,op)=>{calls.push([id,op]);return true;};
+ const cards=h.get('cases').children;
+ cards[0].children[0].handlers.click();
+ assert.deepEqual(calls[0],['LOCAL-1','open']);
+ const remote=cards.find(c=>c.children[0].children[0].textContent==='Remote 0');
+ remote.children[1].children[1].handlers.click();
+ assert.deepEqual(calls[1],['ONLINE-r2','edit']);
+ remote.children[1].children[2].handlers.click();
+ assert.deepEqual(calls[2],['ONLINE-r2','delete']);
+ assert.equal(h.records.filter(x=>x.id==='ONLINE-r2').length,1);
+ assert.equal(h.context.lastLocation,undefined);
+ assert.equal(h.context.savedHandoff,undefined);
+});
+
+test('patient switch keeps a prior completed prescription and blocks switching on cancelled draft prompt',()=>{
+ const source=read('src/controllers/rx-controller.ts');
+ const chunk=source.slice(source.indexOf('function switchPatientWorkspace('),source.indexOf('function openV9Inbox('));
+ const original={id:'rx-A',caseWorking:{patientId:'A',patientName:'Synthetic A'},medicines:[{name:'draft A'}],advice:'',followUp:'',treatmentEntries:[]};
+ const saved={id:'rx-B',caseWorking:{patientId:'B',patientName:'Synthetic B'},medicines:[],advice:'',followUp:'',treatmentEntries:[{id:'prior-B'}]};
+ let accepted=false;const writes=[],seen=[];
+ const ctx=vm.createContext({state:structuredClone(original),savedRecords:[saved],window:{RogilipiMaster:{get:id=>({id}),caseForRx:r=>({patientId:r.id,patientName:'Synthetic '+r.id}),trashList:()=>[],markReviewed:id=>seen.push(id)}},localStorage:{},toast(){},draftMeds:()=>ctx.state.medicines,combinedRule:()=>'',confirm:()=>accepted,upsertRecord:()=>{writes.push(structuredClone(ctx.state));return true;},normRx:structuredClone,blankRx:()=>({id:'new',medicines:[],advice:'',followUp:'',treatmentEntries:[]}),normCase:structuredClone,clone:structuredClone,clearRepertoryCandidateInbox(){},aiReportEpoch:0,aiReportView:{},rxCaseExpanded:new Set(),editingCase:false,editingMedId:null,editingMedBefore:null,editingFinalEntryId:null,rxMedicineEditorId:null,rxMedicineMode:'pill',activeTab:'rx',rxWorkspaceOpen:'',$:()=>({classList:{remove(){}},scrollIntoView(){}}),persist(){},renderAll(){}});
+ vm.runInContext(chunk,ctx);
+ assert.equal(ctx.switchPatientWorkspace('B','rx-B'),false);assert.equal(ctx.state.caseWorking.patientId,'A');assert.equal(writes.length,0);
+ accepted=true;assert.equal(ctx.switchPatientWorkspace('B','rx-B'),true);assert.equal(ctx.state.caseWorking.patientId,'B');assert.deepEqual(ctx.state.treatmentEntries,[{id:'prior-B'}]);assert.equal(ctx.state.medicines.length,0);assert.equal(writes[0].medicines[0].name,'draft A');assert.deepEqual(seen,['B']);
+});
+
+test('compact Rx status controls retain save errors and cloud sync in top menu',()=>{
+ const controller=read('src/controllers/rx-controller.ts'),html=read('site/prescription/index.html'),cloud=read('site/assets/cloud-history.js');
+ assert.match(controller,/topMenu\.prepend\(saveChip\)/);
+ assert.match(controller,/if\(warning\)warning\.hidden=stored/);
+ assert.match(html,/\.app \.statusbar\{display:none!important\}/);
+ assert.match(cloud,/querySelector\('\.rl-top-menu \.rl-rule-pop'\)/);
+ assert.match(cloud,/await sync\(true\)/);
+ assert.match(cloud,/Sync হয়নি\|Sync বাকি/);
 });

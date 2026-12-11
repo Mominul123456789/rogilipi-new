@@ -44,7 +44,7 @@ function apply(s,g){
 }
 async function api(query='',body){const r=await root.fetch('/api/patient-history'+query,{cache:'no-store',credentials:'same-origin',...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});const v=await r.json();if(!r.ok)throw Error(v.error||'Cloud History unavailable');return v;}
 let running=null,started=false;
-const status=(msg)=>{const el=root.document?.getElementById('rlHistoryCloudStatus');if(el)el.textContent=msg;};
+const status=(msg)=>{const el=root.document?.getElementById('rlHistoryCloudStatus');if(el)el.textContent=msg;const warning=root.document?.getElementById('rlHistorySyncWarning');if(warning)warning.hidden=!(/Sync হয়নি|Sync বাকি/.test(msg));};
 async function perform(restore){
  if(!root.navigator.onLine){status('☁ অফলাইন · স্থানীয় তথ্য থাকবে');return {ok:false};}
  let uploaded=0,downloaded=0,conflicts=0,pending=0,failures=0;const s=storage();
@@ -79,6 +79,6 @@ async function perform(restore){
  }catch{if(downloaded){try{s.setItem('rogilipi_history_restore_epoch',root.crypto.randomUUID());}catch{}root.location.reload();return {ok:false,reloading:true};}status('☁ Sync হয়নি · লগইন / SQL / Key / সংযোগ যাচাই করুন');return {ok:false};}
 }
 function sync(restore=false){if(running)return running;const task=()=>perform(restore);running=(root.navigator.locks?root.navigator.locks.request('rl-patient-history-sync',task):task()).catch(()=>{status('☁ Sync হয়নি · আবার চেষ্টা করুন');return {ok:false};}).finally(()=>{running=null;});return running;}
-function start(){if(started)return;started=true;const host=root.document.querySelector('.statusbar');if(host){const span=root.document.createElement('span');span.id='rlHistoryCloudStatus';span.className='tiny muted';span.setAttribute('role','status');const b=root.document.createElement('button');b.type='button';b.className='button button-small button-line';b.textContent='☁ History Sync / Restore';b.onclick=async()=>{if(!root.confirm('Cloud History Sync করবেন? একই রোগীর ভিন্ন তথ্য বা খোলা প্রেসক্রিপশন ওভাররাইট হবে না।'))return;await sync(true);};host.append(span,b);}void sync();root.addEventListener('online',()=>void sync());root.setInterval(()=>{if(!root.document.hidden)void sync();},30000);}
+function start(){if(started)return;started=true;const host=root.document.querySelector('.rl-top-menu .rl-rule-pop')||root.document.querySelector('.statusbar');if(host){const span=root.document.createElement('span');span.id='rlHistoryCloudStatus';span.className='tiny muted';span.setAttribute('role','status');const b=root.document.createElement('button');b.type='button';b.className='button button-small button-line';b.textContent='☁ History Sync / Restore';b.onclick=async()=>{if(!root.confirm('Cloud History Sync করবেন? একই রোগীর ভিন্ন তথ্য বা খোলা প্রেসক্রিপশন ওভাররাইট হবে না।'))return;await sync(true);};host.append(span,b);}void sync();root.addEventListener('online',()=>void sync());root.setInterval(()=>{if(!root.document.hidden)void sync();},30000);}
 root.RogilipiCloudHistory={sync,start,collect,apply,digest,groupFor,isCloudCompleted};
 })(typeof window==='undefined'?globalThis:window);

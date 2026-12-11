@@ -39,10 +39,10 @@ function localMatches(r,q){
  return search()?.searchMatch(q,values)??values.join(' ').toLocaleLowerCase().includes(q.toLocaleLowerCase());
 }
 function getLocalRows(q){
- return (master()?.list?.()||[]).filter(r=>!r.deletedAt&&!r.completedAt&&r.inbox!=='completed'&&localMatches(r,q)).map(r=>({
+ const rows=(master()?.list?.()||[]).filter(r=>!r.deletedAt&&!r.completedAt&&r.inbox!=='completed'&&!root.RogilipiCloudHistory?.isCloudCompleted?.(r.id)&&localMatches(r,q)).map(r=>({
   key:'local:'+r.id,kind:'local',id:r.id,date:r.updatedAt||r.createdAt||'',name:clean(r.patient?.name)||'নাম নেই',
   phone:clean(r.patient?.phone),complaint:[...(r.labels?.selected||[]),r.patient?.opening].filter(Boolean).join(' — ')||clean(r.summary)||'অভিযোগ উল্লেখ নেই',record:r
- }));
+ })); return [...rows,...(root.RogilipiSubmittedRxRows?.(q)||[])];
 }
 function hiddenRemote(r){const id='ONLINE-'+r.id;return !!(master()?.trashList?.()||[]).some(p=>p.id===id)||!!root.RogilipiCloudHistory?.isCloudCompleted?.(id)||!!root.RogilipiPermanentDelete?.tombstone?.(root.localStorage,id);}
 function getRemoteRows(){
@@ -63,7 +63,7 @@ function rowNode(item){
  const card=mk('article');card.className='v6-online-row';
  const open=mk('button');open.type='button';open.className='v6-case-summary';
  const strong=mk('strong',item.name);const details=mk('small',[item.complaint,item.phone,item.date?new Date(item.date).toLocaleDateString('en-GB'):'' ,item.kind==='remote'?'Online':''].filter(Boolean).join(' · '));
- open.append(strong,details);open.addEventListener('click',()=>openCase(item));card.append(open);return card;
+ open.append(strong,details);open.addEventListener('click',()=>openCase(item));card.append(open);const actions=mk('div');actions.className='history-actions';for(const op of ['open','edit','delete']){const b=mk('button',op==='open'?'Open':op==='edit'?'Edit':'Delete');b.type='button';b.addEventListener('click',()=>openCase(item,op));actions.append(b);}card.append(actions);return card;
 }
 function render(){
  const rows=allRows(),start=page*pageSize,visible=rows.slice(start,start+pageSize);
@@ -96,14 +96,17 @@ async function next(){if(busy)return;const required=(page+2)*pageSize;const run=
  catch(e){status.textContent=e.message||'পরের পৃষ্ঠা লোড হয়নি।';}
  finally{if(run===epoch){busy=false;page++;render();status.textContent='';}}
 }
-function openCase(item){
+function openCase(item,operation='open'){
  try{
+  if(item.kind==='rx'){if(typeof root.RogilipiOpenPatient!=='function')throw Error('Prescription Workspace প্রস্তুত নয়।');root.RogilipiOpenPatient(item.patientId,operation,item.id);return;}
   let id=item.kind==='remote'?'ONLINE-'+item.id:item.id;
   if(item.kind==='remote'&&!master()?.get(id)){if(typeof root.RogilipiImportCase!=='function')throw Error('Case import module পাওয়া যায়নি।');root.RogilipiImportCase(item.record);}
   const record=master()?.get(id);if(!record)throw Error('রোগীর রেকর্ড পাওয়া যায়নি।');
+  if(typeof root.RogilipiOpenPatient==='function'){root.RogilipiOpenPatient(id,operation);return;}
+  if(operation!=='open')throw Error('প্রেসক্রিপশন Workspace প্রস্তুত নয়। পেজ রিফ্রেশ করুন।');
   const caseData=master().caseForRx(record);if(!caseData)throw Error('রোগীর Case Prescription Workspace-এ পাঠানো যায়নি।');
   sessionStorage.setItem('rogilipi_v4_pending_case',JSON.stringify({format:'rogilipi-v4-handoff',createdAt:Date.now(),caseData,mode:'inbox-open'}));
-  location.assign('/prescription/#import-case');
+  location.assign('/prescription/?handoff='+Date.now()+'#import-case');
  }catch(e){status.textContent=e.message||'কেস খোলা যায়নি।';}
 }
 async function logout(){try{const r=await fetch('/api/logout',{method:'POST',credentials:'same-origin'});if(r.ok)location.replace('/login/');else status.textContent='লগআউট হয়নি।';}catch{status.textContent='লগআউট হয়নি।';}}

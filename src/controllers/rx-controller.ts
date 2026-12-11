@@ -51,12 +51,12 @@ let quickAdvice=read('rogilipi_rx_clean_advice',[]);if(!Array.isArray(quickAdvic
 let ruleDrafts=read(K.ruleDrafts,{});if(!ruleDrafts||typeof ruleDrafts!=='object'||Array.isArray(ruleDrafts))ruleDrafts={};
 let favorites=read(K.favorites,[]);if(!Array.isArray(favorites))favorites=[];
 let caseLibrary=read(K.cases,[]);if(!Array.isArray(caseLibrary))caseLibrary=[];
-let state=normRx(read(K.draft,null));let repertoryCandidateInbox=[];let repertoryCandidatePatientId='';let repertoryCandidateMode='pill';let activeTab='rx';let editingCase=false;let recordFilter='';let archiveFilter='';let patientSearchOpen=false;let archiveSearchOpen=false;let patientPage=0;let archivePage=0;let patientStatusFilter='all';let patientSort='newest';let archiveSort='newest';let searchDebounceTimer=null;let toastTimeout=null;let editingFinalEntryId=null;const rxOpenSections=new Set(['medicine','pill','advice','history']);let rxMedicineMode='pill';let rxMedicineEditorId=null;let rxCasePanelOpen=false;let rxWorkspaceOpen="";let rxSharePanelOpen=false;const rxCaseExpanded=new Set();
+let state=normRx(read(K.draft,null));let repertoryCandidateInbox=[];let repertoryCandidatePatientId='';let repertoryCandidateMode='pill';let activeTab='rx';let editingCase=false;let recordFilter='';let archiveFilter='';let patientSearchOpen=false;let archiveSearchOpen=false;let patientPage=0;let archivePage=0;let patientStatusFilter='completed';let patientSort='newest';let archiveSort='newest';let searchDebounceTimer=null;let toastTimeout=null;let editingFinalEntryId=null;const rxOpenSections=new Set(['medicine','pill','advice','history']);let rxMedicineMode='pill';let rxMedicineEditorId=null;let rxCasePanelOpen=false;let rxWorkspaceOpen="";let rxSharePanelOpen=false;const rxCaseExpanded=new Set();
 // V3 deliberately starts with an empty prescription list; old demo patient data is not imported.
 let deletedRecords=read(K.trash,[]);if(!Array.isArray(deletedRecords))deletedRecords=[];deletedRecords=deletedRecords.map(normRx);
 let editingMedId=null;let editingMedBefore=null;
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2900);}
-function persist(){if(localStorage.getItem('rogilipi_v6_purged_ids')!==purgeEpoch){toast('রেকর্ড পরিবর্তিত হয়েছে; পেজ পুনরায় খুলুন।');return;}let stored=write(K.draft,state);if(Array.isArray(savedRecords)&&state.caseWorking?.patientId){const index=savedRecords.findIndex(r=>r.id===state.id);if(index>=0){savedRecords[index]=clone(state);stored=write(K.records,savedRecords)&&stored;}}const el=$('saveStatus');if(el&&!stored)el.textContent='⚠ সংরক্ষণ হয়নি — ব্যাকআপ নিন';else if(el)el.textContent=`● Auto Save · ${new Date().toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})}`;}
+function persist(){if(localStorage.getItem('rogilipi_v6_purged_ids')!==purgeEpoch){toast('রেকর্ড পরিবর্তিত হয়েছে; পেজ পুনরায় খুলুন।');return;}let stored=write(K.draft,state);if(Array.isArray(savedRecords)&&state.caseWorking?.patientId){const index=savedRecords.findIndex(r=>r.id===state.id);if(index>=0){savedRecords[index]=clone(state);stored=write(K.records,savedRecords)&&stored;}}const warning=$('rlSaveWarning');if(warning)warning.hidden=stored;const el=$('saveStatus');if(el&&!stored)el.textContent='⚠ সংরক্ষণ হয়নি — ব্যাকআপ নিন';else if(el)el.textContent=`● Auto Save · ${new Date().toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})}`;}
 function clearRepertoryCandidateInbox(){
   repertoryCandidateInbox=[];repertoryCandidatePatientId='';
   try{sessionStorage.removeItem('rogilipi_v10_7_active_repertory_candidates');}catch{}
@@ -142,7 +142,7 @@ function baseHtml(){return `<div id="react-nav"></div><div class="app">
   <div class="mobile-preview-toggle"><button class="active" data-action="mobileEditor">✎ লিখুন</button><button data-action="mobilePreview">▤ প্রিভিউ</button></div>
   <main class="main-layout" id="mainLayout"><section class="work-pane"><nav class="tabbar" aria-label="মূল অংশ">
     <button class="tab" data-tab="case"><span>▤</span> রোগিলিপি</button><button class="tab active" data-tab="rx"><span>✎</span> প্রেসক্রিপশন</button><button class="tab" data-tab="history"><span>⌕</span> রোগী খুঁজুন</button>
-  </nav><section class="tab-content" id="caseTab" hidden></section><section class="tab-content" id="rxTab"></section><section class="tab-content" id="historyTab" hidden></section></section>
+  </nav><section class="tab-content" id="historyTab"></section><section class="tab-content" id="caseTab" hidden></section><section class="tab-content" id="rxTab"></section></section>
   <aside class="preview-pane"><div class="preview-top"><div><strong>প্রেসক্রিপশন প্রিভিউ</strong></div><details class="rx-preview-actions"><summary>Copy · PDF · Share</summary><div class="action-row"><button class="button button-small button-line" data-action="downloadPatientPdf">Patient PDF</button><button class="button button-small button-line" data-action="downloadPdf">Full PDF</button><button class="button button-small button-line" data-action="share">Share</button><button class="button button-small button-line" data-action="copyPatient">Prescription Copy</button><button class="button button-small button-line" data-action="copyText">Full Copy</button></div></details></div>
     <div class="preview-sheet-wrap"><article class="sheet" id="rxSheet"><div class="rl-paper-brand">ডা. মমিন'স হোমিওপ্যাথি</div><div class="rl-paper-en" style="text-align:center">Dr. Momin’s Homeopathy</div><header class="sheet-head"><div><h2 id="pvDoctor"></h2><small id="pvDegree"></small><small id="pvReg"></small></div><div class="sheet-clinic"><strong id="pvChamber"></strong><div id="pvAddress"></div><div id="pvPhone"></div></div></header>
       <div class="sheet-patient" id="pvPatientRow"></div><div class="sheet-content"><section class="sheet-section" id="pvCase"></section><div class="rx-symbol">R<small>x</small></div><div id="pvMedicine"></div><section class="sheet-section" id="pvAdvice"></section></div><footer class="sheet-foot"><span>চিকিৎসকের যাচাইকৃত নির্দেশনা অনুযায়ী চলুন।</span><div class="signature" id="pvSignature"></div></footer></article></div>
@@ -289,7 +289,7 @@ function quickRuleMenu(kind,medId=''){
 function cleanMedHtml(m,i){return `<section class="rl-clean-med"><div class="rl-clean-med-head"><small>${bn(i+1)}</small><button type="button" class="rx-small-icon rx-small-delete" data-action="removeMed" data-id="${safe(m.id)}" aria-label="ওষুধ সরান">×</button></div><div class="medicine-search"><input data-med-field="name" data-med-id="${safe(m.id)}" value="${safe(m.name)}" placeholder="ওষুধের নাম লিখুন বা খুঁজুন" aria-label="ওষুধের নাম" autocomplete="off" aria-expanded="false"><div class="remedy-results" role="listbox" hidden></div></div><label class="field">পটেন্সি, মাত্রা, কতবার, কতদিন</label><div class="rl-inline-entry"><textarea rows="2" data-med-field="cleanRule" data-med-id="${safe(m.id)}" placeholder="একসঙ্গে লিখুন…" aria-label="পটেন্সি, মাত্রা, কতবার, কতদিন">${safe(combinedRule(m))}</textarea><button type="button" data-action="cleanSaveRule" data-kind="medicine" data-id="${safe(m.id)}" aria-label="নিয়ম সংরক্ষণ" title="নিয়ম সংরক্ষণ">▣</button>${quickRuleMenu('medicine',m.id)}</div></section>`;}
 function cleanOutputActions(){return `<div class="rl-clean-bottom"><button class="button button-green" data-action="smartView" ${state.caseWorking?'':'disabled'}>◉ View</button></div>`;}
 function renderRx(){const root=$('rxTab');if(!draftMeds().length){const m=blankMed('pill');m.cleanRule='';state.medicines.push(m);}const fresh=draftMeds();
- rxMarkup(root,`<button type="button" class="button button-line rl-existing-search" data-action="smartSearch">⌕ রোগী খুঁজুন</button><button type="button" class="button button-line" data-action="permanentHistory">স্থায়ী রোগীর ইতিহাস</button>
+ rxMarkup(root,`
    ${prescriptionCasePanelHtml()}
    <details class="rx-main-accordion" name="rx-v6-workspace" data-v6-panel="ai" ${rxWorkspaceOpen==='ai'?'open':''}><summary><strong>AI Analysis</strong></summary><div class="rx-main-body"><div class="action-row">${[['chatgpt','ChatGPT'],['gemini','Gemini'],['claude','Claude'],['grok','Grok']].map(([key,name])=>`<button type="button" class="button button-line" data-action="smartAI" data-provider="${key}" ${currentMaster()?'':'disabled'}>${name}</button>`).join('')}</div><small>রোগীর সম্মতি ও পরিচয়বিহীন তথ্য প্রয়োজন। ইন্টারনেট সংযোগে বাইরের AI খুলুন।</small></div></details>
    <details class="rx-main-accordion" name="rx-v6-workspace" data-v6-panel="history" ${rxWorkspaceOpen==='history'?'open':''}><summary><strong>Patient History & Follow-up</strong></summary><div class="rx-main-body">${treatmentHistoryHtml()}</div></details>
@@ -319,20 +319,15 @@ function renderHistory(){
    return {...item,patient:p,name,latest,completed};
  });
  const filtered=records.filter(r=>{
-   if(patientStatusFilter==='completed'&&!r.completed)return false;
-   if(patientStatusFilter==='active'&&r.completed)return false;
+   if(!r.completed)return false;
    return (smartSearch?.matchPatient(recordFilter,{...r.patient,name:r.name},r.key)??true) ||
      (smartSearch?.searchMatch(recordFilter,[r.rx?.id,...(r.master?.labels?.selected||[]),r.master?.patient?.opening,r.master?.summary,JSON.stringify(r.master?.current||{}),JSON.stringify(r.rx?.caseWorking?.complaints||{})])??false);
  }).sort((a,b)=>patientSort==='oldest'?String(a.latest).localeCompare(String(b.latest)):String(b.latest).localeCompare(String(a.latest)));
  const view=smartSearch.page(filtered,patientPage);patientPage=view.index;
- if(window.RogilipiRxView?.history){
-   window.RogilipiRxView.history($('historyTab'),{totalPatients:bn(merged.size),inboxHtml:v9InboxHtml(masters),open:patientSearchOpen,filter:recordFilter,status:patientStatusFilter,sort:patientSort,total:bn(view.total),rows:view.items.map(r=>({key:r.key,name:String(r.name||r.key),short:smartAlias(r.key),age:String(r.patient?.age||'বয়স নেই'),phone:String(r.patient?.phone||'মোবাইল নেই'),address:String(r.patient?.address||'ঠিকানা নেই'),completed:r.completed,date:displayDate(r.latest),medicineCount:r.rx?bn(activeMeds(r.rx).length):null,action:r.rx?'loadRecord':'v9OpenInbox',id:String(r.rx?.id||r.key)})),pagerHtml:searchPager('patient',view),deleted:deletedRecords.map(r=>({id:String(r.id),title:patientTitle(r)}))});window.RogilipiInboxSearch?.refreshHistory(recordFilter,patientStatusFilter);return;
- }
- rxMarkup($('historyTab'),`<button class="button button-line" data-tab="rx">← প্রেসক্রিপশনে ফিরুন</button><div class="pane-head"><div><h2>রোগী খুঁজুন</h2><p>একজন রোগীর একটি স্থায়ী Prescription Page; সব তারিখের চিকিৎসা একই রেকর্ডে থাকবে।</p></div><span class="pill">${bn(merged.size)} জন রোগী</span></div>
- ${v9InboxHtml(masters)}
- <details class="card soft v10-search-accordion" id="patientSearchAccordion" ${patientSearchOpen?'open':''}><summary>⌕ রোগী খুঁজুন — নাম / Smart ID / পুরোনো ID / মোবাইল</summary><div class="v10-search-body"><div class="rl-inline-entry"><label class="field" style="flex:1">সব রোগীর রেকর্ডে খুঁজুন<input id="historySearch" type="search" value="${safe(recordFilter)}" placeholder="নাম / Smart ID / মোবাইল / রোগ / ঠিকানা" autocomplete="off"></label><button type="button" class="button button-small button-green" data-action="historySearch">খুঁজুন</button></div><div class="v1024-filters"><label class="field">অবস্থা<select id="patientStatusFilter"><option value="all" ${patientStatusFilter==='all'?'selected':''}>সব রোগী</option><option value="active" ${patientStatusFilter==='active'?'selected':''}>চলমান</option><option value="completed" ${patientStatusFilter==='completed'?'selected':''}>সম্পন্ন</option></select></label><label class="field">সাজান<select id="patientSort"><option value="newest" ${patientSort==='newest'?'selected':''}>সর্বশেষ আগে</option><option value="oldest" ${patientSort==='oldest'?'selected':''}>পুরোনো আগে</option></select></label></div><div class="action-row" style="margin-top:11px"><button class="button button-small button-line" data-action="exportBackup">↓ ব্যাকআপ</button><button class="button button-small button-line" data-action="importBackup">↑ ব্যাকআপ আনুন</button></div><small class="v1024-result-summary">মোট ${bn(view.total)} জন মিলেছে · প্রতি পৃষ্ঠায় সর্বোচ্চ ১০ জন</small><div class="history-list">${view.items.length?view.items.map(r=>{const short=smartAlias(r.key);return `<div class="history-item"><div><strong>${safe(r.name||r.key)}</strong><small>${short?`<b class="v1024-short-id">${safe(short)}</b> · `:''}${safe(r.patient?.age||'বয়স নেই')} · ${safe(r.patient?.phone||'মোবাইল নেই')} · ${safe(r.patient?.address||'ঠিকানা নেই')}</small><small>${r.completed?'✓ Completed':'● চলমান'} · সর্বশেষ ${safe(displayDate(r.latest))}${r.rx?` · ${bn(activeMeds(r.rx).length)}টি ওষুধ`:''}</small></div><div class="history-actions">${short?`<button data-action="copySmartId" data-id="${safe(short)}" aria-label="Smart ID কপি">⧉ ID কপি</button>`:''}<button data-action="${r.rx?'loadRecord':'v9OpenInbox'}" data-id="${safe(r.rx?.id||r.key)}">খুলুন</button></div></div>`;}).join(''):'<div class="empty"><strong>কোনো রোগী পাওয়া যায়নি</strong><small>নাম, ID বা মোবাইল দিয়ে আবার খুঁজুন।</small></div>'}</div>${searchPager('patient',view)}<div id="rlRemoteSearchResults" aria-live="polite"></div></div></details>
- ${deletedRecords.length?`<details class="card soft" style="margin-top:14px"><summary>Recycle Bin — ${bn(deletedRecords.length)}টি</summary><div class="history-list">${deletedRecords.map(r=>`<div class="history-item"><strong>${safe(patientTitle(r))}</strong><button data-action="restoreRx" data-id="${safe(r.id)}">↶ ফিরিয়ে আনুন</button></div>`).join('')}</div></details>`:''}`);
- window.RogilipiInboxSearch?.refreshHistory(recordFilter,patientStatusFilter);
+ const rows=view.items.map(r=>({key:r.key,name:String(r.name||r.key),short:smartAlias(r.key),age:String(r.patient?.age||'বয়স নেই'),phone:String(r.patient?.phone||'মোবাইল নেই'),address:String(r.patient?.address||'ঠিকানা নেই'),completed:r.completed,date:displayDate(r.latest),medicineCount:r.rx?bn(activeMeds(r.rx).length):null,action:r.rx?'loadRecord':'v9OpenInbox',id:String(r.rx?.id||r.key)}));
+ const model={totalPatients:bn(records.filter(r=>r.completed).length),inboxHtml:v9InboxHtml(masters),open:patientSearchOpen,filter:recordFilter,status:'completed',sort:patientSort,total:bn(view.total),rows,pagerHtml:searchPager('patient',view),deleted:deletedRecords.map(r=>({id:String(r.id),title:patientTitle(r)}))};
+ if(window.RogilipiRxView?.history){window.RogilipiRxView.history($('historyTab'),model);return;}
+ rxMarkup($('historyTab'),`<details class="rl-rx-inbox" id="patientSearchAccordion" ${patientSearchOpen?'open':''}><summary><span class="rl-rx-inbox-icon">▣</span><span class="rl-rx-inbox-heading"><strong>Patient Completed Inbox</strong><small>চূড়ান্ত প্রেসক্রিপশন ও রোগীর ইতিহাস</small></span><span class="rl-rx-inbox-count">${model.totalPatients} জন</span></summary><div class="rl-rx-inbox-body"><div class="rl-rx-inbox-search"><input id="historySearch" type="search" value="${safe(recordFilter)}" placeholder="নাম / রোগ / ঠিকানা / মোবাইল / Smart ID" aria-label="সম্পন্ন রোগী খুঁজুন"><button data-action="historySearch">খুঁজুন</button></div><div class="history-list">${rows.length?rows.map(r=>`<div class="history-item"><div><strong>${safe(r.name)}</strong><small>${safe([r.age,r.phone,r.address,r.date].join(' · '))}</small></div><div class="history-actions"><button data-action="${r.action}" data-id="${safe(r.id)}">Open</button><button data-action="${r.action}" data-id="${safe(r.id)}" data-operation="edit">Edit</button><button data-action="${r.action}" data-id="${safe(r.id)}" data-operation="delete">Delete</button></div></div>`).join(''):'<p class="empty">কোনো সম্পন্ন রোগী পাওয়া যায়নি।</p>'}</div>${model.pagerHtml}${model.inboxHtml}${model.deleted.length?`<details><summary>Recycle Bin — ${model.deleted.length}টি</summary>${model.deleted.map(r=>`<div class="history-item"><strong>${safe(r.title)}</strong><button data-action="restoreRx" data-id="${safe(r.id)}">Restore</button></div>`).join('')}</details>`:''}</div></details>`);
 }
 function renderPreview(){const pr=currentProfile();const p=state.caseWorking||blankCase();$('pvDoctor').textContent=pr.name||'চিকিৎসকের নাম';$('pvDegree').textContent=[pr.degree,pr.designation].filter(Boolean).join(' · ');$('pvReg').textContent=pr.reg?`রেজিঃ ${pr.reg}`:'';$('pvChamber').textContent=pr.chamber||'হোমিওপ্যাথিক চেম্বার';$('pvAddress').textContent=pr.address||'';$('pvPhone').textContent=[pr.phone,pr.whatsapp?'WhatsApp: '+pr.whatsapp:'',pr.hours].filter(Boolean).join(' · ');
   rxMarkup($('pvPatientRow'),prescriptionPatientRows(p));
@@ -342,23 +337,45 @@ function renderPreview(){const pr=currentProfile();const p=state.caseWorking||bl
   const notes=[...(state.visitHistory||[]),...(state.treatmentEntries||[]).filter(e=>!e.deletedAt&&(e.advice||e.followUp)).map(e=>({at:e.date||e.finalizedAt,advice:e.advice,followUp:e.followUp}))];if(state.advice||state.followUp)notes.push({at:today(),advice:state.advice,followUp:state.followUp,draft:true});if(window.RogilipiRxView)window.RogilipiRxView.notes($('pvAdvice'),notes.map((v,i)=>({serial:bn(i+1),date:displayDate(v.at),draft:Boolean(v.draft),advice:v.advice||'',followUp:v.followUp||''})));else $('pvAdvice').innerHTML=notes.length?`<h3>পরামর্শ ও ফলোআপ — ধারাবাহিক রেকর্ড</h3>${notes.map((v,i)=>`<div class="sheet-case-row"><b>${bn(i+1)}. ${safe(displayDate(v.at))}${v.draft?' (খসড়া)':''}</b><span>${v.advice?'পরামর্শ: '+safe(v.advice):''}${v.advice&&v.followUp?' · ':''}${v.followUp?'পরবর্তী সাক্ষাৎ: '+safe(v.followUp):''}</span></div>`).join('')}`:'';
   $('pvSignature').textContent=pr.signature||pr.name||'চিকিৎসকের স্বাক্ষর';
 }
-function renderTabs(){if(window.RogilipiRxView)window.RogilipiRxView.tabs(document.querySelector('.tabbar'),activeTab);for(const tab of ['case','rx','history']){$(`${tab}Tab`).hidden=activeTab!==tab;document.querySelector(`.tabbar [data-tab="${tab}"]`)?.classList.toggle('active',activeTab===tab);}}
+function renderTabs(){if(activeTab==='history')activeTab='rx';if(window.RogilipiRxView)window.RogilipiRxView.tabs(document.querySelector('.tabbar'),activeTab);for(const tab of ['case','rx','history']){$(`${tab}Tab`).hidden=tab!=='history'&&activeTab!==tab;document.querySelector(`.tabbar [data-tab="${tab}"]`)?.classList.toggle('active',activeTab===tab);}}
 function v9InboxHtml(existing){
  const trash=window.RogilipiMaster?.trashList()||[];
  return `${trash.length?`<details><summary>🗑 রোগীলিপি Recycle Bin (${trash.length})</summary>${trash.map(r=>`<div class="v9-inbox-item"><span>${safe(r.patient?.name||r.id)} · ${safe(r.id)}</span><button class="button button-small button-line" type="button" data-action="v9RestoreMaster" data-id="${safe(r.id)}">Restore</button><button type="button" class="button button-small button-line" data-action="permanentTrash" data-id="${safe(r.id)}">Permanent Delete</button></div>`).join('')}</details>`:''}`;
 }
-function openV9Inbox(id){
- const r=window.RogilipiMaster?.get(id);if(!r)return;
- const saved=savedRecords.find(x=>x.caseWorking?.patientId===id);
- if(state.caseWorking?.patientId!==id&&saved){if((state.caseWorking?.patientName||state.medicines.some(m=>m.name))&&!upsertRecord(true))return;state=normRx(saved);}
- else if(state.caseWorking?.patientId!==id){if(state.status==='draft'&&(state.caseWorking?.patientId||state.medicines.some(m=>m.name))&&!confirm('আগের ড্রাফট সেভ করে এই রোগী খুলবেন?'))return;
-   if(state.caseWorking?.patientId||state.medicines.some(m=>m.name)){if(!upsertRecord(true))return;}state=blankRx();}
- state.status='draft';
- const doc=state.caseWorking?.doctorNote||'';
- state.caseWorking=normCase({...window.RogilipiMaster.caseForRx(r),doctorNote:doc});state.caseOriginal=clone(state.caseWorking);
- editingCase=false;activeTab='rx';rxWorkspaceOpen='';persist();renderAll();window.RogilipiMaster.markReviewed(id);
- toast('একই রোগীর চলমান রোগীলিপি খোলা হয়েছে।');
+// Both inboxes use this patient-keyed switch. Never reuse another patient's draft.
+function switchPatientWorkspace(id,recordId){
+ const r=id&&window.RogilipiMaster?.get(id);
+ const saved=recordId?savedRecords.find(x=>x.id===recordId):savedRecords.find(x=>x.caseWorking?.patientId===id);
+ if(!r&&!saved){toast('রোগীর রেকর্ড পাওয়া যায়নি।');return false;}
+ if(id&&(window.RogilipiPermanentDelete?.tombstone(localStorage,id)||window.RogilipiMaster?.trashList().some(x=>x.id===id))){toast('রোগীর রেকর্ড আর সক্রিয় নেই।');return false;}
+ const same=id?state.caseWorking?.patientId===id:state.id===recordId;
+ if(!same){
+  const filled=Boolean(state.caseWorking?.patientId||state.caseWorking?.patientName||draftMeds().some(m=>m.name||combinedRule(m))||state.advice||state.followUp);
+  const pending=Boolean(draftMeds().some(m=>m.name||combinedRule(m))||state.advice||state.followUp);
+  if(filled&&pending&&!confirm('আগের রোগীর অসমাপ্ত প্রেসক্রিপশন সংরক্ষণ করে এই রোগী খুলবেন?'))return false;
+  if(filled&&!upsertRecord(true))return false;
+  state=saved?normRx(saved):blankRx();
+  clearRepertoryCandidateInbox();aiReportEpoch++;aiReportView={key:'',rows:[]};rxCaseExpanded.clear();
+ }
+ if(r){const doc=state.caseWorking?.doctorNote||'';state.caseWorking=normCase({...window.RogilipiMaster.caseForRx(r),doctorNote:doc});state.caseOriginal=clone(state.caseWorking);}
+ state.status='draft';editingCase=false;editingMedId=null;editingMedBefore=null;editingFinalEntryId=null;rxMedicineEditorId=null;rxMedicineMode='pill';activeTab='rx';rxWorkspaceOpen='case';
+ $('mainLayout').classList.remove('show-preview');
+ persist();if(r)try{window.RogilipiMaster.markReviewed(id);}catch{toast('কেসের স্ট্যাটাস সংরক্ষণ হয়নি।');}
+ renderAll();$('rxTab')?.scrollIntoView?.({block:'start'});toast('নির্বাচিত রোগীর প্রেসক্রিপশন খোলা হয়েছে।');return true;
 }
+function openV9Inbox(id){return switchPatientWorkspace(id);}
+function inboxOperation(id,operation='open',recordId){
+ if(!switchPatientWorkspace(id,recordId))return false;
+ if(operation==='edit')handleClick({dataset:{action:'editCompleteCase'}});
+ if(operation==='delete')handleClick({dataset:{action:'smartDelete'}});
+ return true;
+}
+window.RogilipiOpenPatient=inboxOperation;
+// Keep pre-existing Rx-only drafts discoverable without creating a third inbox.
+window.RogilipiSubmittedRxRows=(q)=>{
+ const known=new Set((window.RogilipiMaster?.list()||[]).map(r=>r.id)),trash=new Set((window.RogilipiMaster?.trashList()||[]).map(r=>r.id));
+ return savedRecords.filter(r=>{const p=r.caseWorking||{},key=smartPatientKey(r);return !known.has(key)&&!trash.has(key)&&!window.RogilipiPermanentDelete?.tombstone(localStorage,key)&&r.status!=='final'&&!r.treatmentEntries?.some(e=>!e.deletedAt)&&(p.patientName||p.patientId)&&smartSearch.searchMatch(q,[p.patientName,p.patientId,p.address,p.phone,p.contact,p.complaints,smartAlias(key)]);}).map(r=>({key:'rx:'+r.id,kind:'rx',id:r.id,patientId:r.caseWorking?.patientId,date:r.date||r.createdAt,name:r.caseWorking?.patientName||r.caseWorking?.patientId,phone:r.caseWorking?.phone,complaint:r.caseWorking?.complaints}));
+};
 function v9QARows(r,viewSnapshot=null,visitId=''){
  const c=viewSnapshot||r.current||{},rows=[];const labels=r.labels?.questions||{};
  const show=(section,group,key,value)=>{
@@ -431,10 +448,10 @@ function approveFinalize(){
  if(!upsertRecord(true)){state=before;persist();renderAll();return;}
  if(state.caseWorking?.patientId)try{window.RogilipiMaster?.markCompleted(state.caseWorking.patientId);}catch(err){renderAll();return toast('প্রেসক্রিপশন সেভ হয়েছে, কিন্তু Inbox স্ট্যাটাস সেভ হয়নি। স্টোরেজ যাচাই করুন।');}
  void syncCompletedOnline().then(ok=>{window.RogilipiInboxSearch?.refresh();if(!ok)toast('প্রেসক্রিপশন স্থানীয়ভাবে সেভ হয়েছে; অনলাইন স্ট্যাটাস সিঙ্ক বাকি।');});
- editingFinalEntryId=null;renderAll();window.RogilipiInboxSearch?.refresh();toast('প্রেসক্রিপশন সংরক্ষিত হয়েছে · কেস Patient History-তে।');
+ editingFinalEntryId=null;renderAll();window.RogilipiInboxSearch?.refresh();toast('প্রেসক্রিপশন সংরক্ষিত হয়েছে · Patient Completed Inbox-এ।');
 }
-function copyNew(id){if(id&&state.id!==id)loadRecord(id);editingMedId=null;activeTab='rx';persist();renderAll();toast('একই রোগীর জন্য নতুন তারিখের চিকিৎসা এন্ট্রি প্রস্তুত। পুরোনো ওষুধ অপরিবর্তিত।');}
-function loadRecord(id){if(state.id!==id&&(state.caseWorking?.patientName||state.medicines.some(m=>m.name))&&!upsertRecord(true))return;rxMedicineEditorId=null;rxMedicineMode='pill';const found=savedRecords.find(r=>r.id===id);if(!found)return;state=normRx(found);const master=currentMaster();if(master){const doc=state.caseWorking?.doctorNote||'';state.caseWorking=normCase({...window.RogilipiMaster.caseForRx(master),doctorNote:doc});state.caseOriginal=clone(state.caseWorking);}restoreRepertoryCandidateInbox();editingCase=false;activeTab='rx';persist();renderAll();editingMedId=null;toast('একই প্রেসক্রিপশন খোলা হয়েছে। নতুন ওষুধের ঘর খালি থাকবে।');}
+function copyNew(id){if(id&&state.id!==id&&!loadRecord(id))return;editingMedId=null;activeTab='rx';persist();renderAll();toast('একই রোগীর জন্য নতুন তারিখের চিকিৎসা এন্ট্রি প্রস্তুত। পুরোনো ওষুধ অপরিবর্তিত।');}
+function loadRecord(id,operation='open'){const found=savedRecords.find(r=>r.id===id);if(!found){toast('প্রেসক্রিপশন পাওয়া যায়নি।');return false;}return inboxOperation(found.caseWorking?.patientId,operation,id);}
 function demoCase(){const caseData=normCase({patientName:'নমুনা রোগী',age:'৩৫ বছর',gender:'মহিলা',patientId:'DEMO-001',complaints:'রোগীর প্রধান সমস্যার নমুনা বিবরণ',onset:'সমস্যা শুরু ও স্থায়িত্বের নমুনা',location:'সমস্যার স্থান ও ধরন',modalities:'যে অবস্থায় সমস্যা বাড়ে বা কমে',concomitants:'প্রধান সমস্যার সঙ্গে অন্য লক্ষণ',generals:'ঘুম, ক্ষুধা ও তৃষ্ণার প্রাসঙ্গিক তথ্য',history:'পূর্বের রোগের প্রয়োজনীয় ইতিহাস',tests:'প্রযোজ্য পরীক্ষার সংক্ষিপ্ত তথ্য'});state.caseOriginal=clone(caseData);state.caseWorking=clone(caseData);state.caseEditedAt=null;editingCase=false;persist();renderCase();renderPreview();toast('পরীক্ষার জন্য নমুনা রোগিলিপি যুক্ত হয়েছে।');}
 function importCase(data){const items=Array.isArray(data)?data:[data];saveImportedCases(items.map(item=>fromImportedCase(item,JSON.stringify(item,null,2))));}
 function modifyMed(id,action){const pos=state.medicines.findIndex(m=>m.id===id);if(pos<0||state.medicines[pos].entrySaved)return;if(action==='removeMed'){if(!confirm('এই অসমাপ্ত ওষুধের সারিটি সরাবেন? অন্য তথ্য অক্ষত থাকবে।'))return;state.medicines.splice(pos,1);}else{const other=action==='moveUp'?pos-1:pos+1;if(other<0||other>=state.medicines.length||state.medicines[other].entrySaved)return;[state.medicines[pos],state.medicines[other]]=[state.medicines[other],state.medicines[pos]];}persist();renderRx();renderPreview();}
@@ -455,16 +472,18 @@ function validateInputChange(target){if(target.hasAttribute('data-quick-rule-sea
     if(field==='archiveSearch'){archiveFilter=target.value;archivePage=0;archiveSearchOpen=true;}
     else {recordFilter=target.value;patientPage=0;patientSearchOpen=true;}
     clearTimeout(searchDebounceTimer);
-    searchDebounceTimer=setTimeout(()=>{renderHistory();const input=$(field);if(input){input.focus();try{input.setSelectionRange(caret,caret)}catch{}}},160);
+    searchDebounceTimer=setTimeout(()=>{const focused=document.activeElement?.id===field;renderHistory();const input=$(field);if(input&&focused){input.focus();try{input.setSelectionRange(caret,caret)}catch{}}},160);
     return;
   }
 }
 function inputChange(target){validateInputChange(target);if(target.dataset.medField&&target.tagName==='SELECT')renderRx();}
+function showCompletedInbox(){activeTab='rx';patientSearchOpen=true;renderHistory();renderTabs();$('mainLayout').classList.remove('show-preview');$('patientSearchAccordion')?.scrollIntoView?.({block:'start'});$('historySearch')?.focus();}
 function handleClick(btn){const action=btn.dataset.action;const id=btn.dataset.id;
+  if(btn.dataset.tab==='history'){showCompletedInbox();return;}
   if(btn.dataset.tab){activeTab=btn.dataset.tab;document.querySelector('.rl-top-menu')?.removeAttribute('open');$('mainLayout').classList.remove('show-preview');renderTabs();return;}
   if(!action)return;
-  if(action==='permanentHistory'){activeTab='history';patientStatusFilter='completed';recordFilter='';patientPage=0;patientSearchOpen=true;renderHistory();renderTabs();return;}
-  if(action==='smartSearch'){activeTab='history';patientStatusFilter='all';patientSearchOpen=true;renderHistory();renderTabs();requestAnimationFrame(()=>$('historySearch')?.focus());return;}
+  if(action==='permanentHistory'){showCompletedInbox();return;}
+  if(action==='smartSearch'){showCompletedInbox();return;}
   if(action==='historySearch'){recordFilter=$('historySearch')?.value?.trim()||'';patientPage=0;patientSearchOpen=true;renderHistory();return;}
   if(action==='smartHistory'){rxWorkspaceOpen='history';activeTab='rx';renderRx();renderTabs();return;}
   if(action==='smartView'){smartViewDialog();return;}
@@ -485,7 +504,7 @@ function handleClick(btn){const action=btn.dataset.action;const id=btn.dataset.i
     renderRx();renderPreview();toast('নিয়ম আপডেট হয়েছে।');return;
   }
   if(action==='cleanHighlight'){const section=completeCaseSections()[Number(btn.dataset.index)],row=section?.rows[Number(btn.dataset.row)];if(!row||!state.caseWorking)return;const key=caseHighlightKey(section,row),marked=Array.isArray(state.caseHighlights)?state.caseHighlights:[];state.caseHighlights=marked.includes(key)?marked.filter(x=>x!==key):[...marked,key];persist();renderRx();return;}
-  if(action==='cleanInboxEdit'){openV9Inbox(id);if(state.caseWorking?.patientId===id&&currentMaster()){persist();window.location.assign('../case/?editPatient='+encodeURIComponent(id));}return;}
+  if(action==='cleanInboxEdit'){if(openV9Inbox(id)&&state.caseWorking?.patientId===id&&currentMaster()){persist();window.location.assign('../case/?editPatient='+encodeURIComponent(id));}return;}
 
   if(['aiReportUnlock','aiReportLock','aiReportSave','aiReportTrash','aiReportRestore'].includes(action)){void aiReportAction(action,id);return;}
   if(action==='smartAI'||action==='geminiHandoff'){const record=currentMaster(),legacy=state.caseWorking||{};const provider=action==='geminiHandoff'?'gemini':btn.dataset.provider;if(!window.RogilipiRxView?.launchAI){toast('AI পেজ লোড হয়নি। পেজ রিলোড করুন।');return;}window.RogilipiRxView.launchAI(provider,record,legacy,window.RogilipiClinicalDisplay?.sections(record,legacy)||[]);return;}
@@ -537,14 +556,14 @@ function handleClick(btn){const action=btn.dataset.action;const id=btn.dataset.i
   if(action==='importCase'){$('caseImport').click();return;}
   if(action==='caseEdit'){editingCase=true;renderCase();renderRx();return;}
 
-   if(action==='v9OpenInbox'){openV9Inbox(id);return;}
+   if(action==='v9OpenInbox'){inboxOperation(id,btn.dataset.operation);return;}
    if(action==='v9DeleteMaster'){
      const patient=window.RogilipiMaster?.get(id);
      if(!patient||!confirm((patient.patient?.name||id)+'-এর চলমান রোগীলিপি Recycle Bin-এ পাঠাবেন? প্রেসক্রিপশন আলাদাভাবে সংরক্ষিত থাকবে।'))return;
-     try{if(state.caseWorking?.patientId===id&&!upsertRecord(true))return;window.RogilipiMaster.deletePatient(id);if(state.caseWorking?.patientId===id){state=blankRx();persist();}renderAll();toast('রোগীলিপি Recycle Bin-এ গেছে।');}catch(err){toast(err.message);}return;
+     try{if(state.caseWorking?.patientId===id&&!upsertRecord(true))return;window.RogilipiMaster.deletePatient(id);if(state.caseWorking?.patientId===id){state=blankRx();persist();}renderAll();window.RogilipiInboxSearch?.refresh();toast('রোগীলিপি Recycle Bin-এ গেছে।');}catch(err){toast(err.message);}return;
    }
    if(action==='v9RestoreMaster'){
-     try{window.RogilipiMaster.restorePatient(id);renderAll();toast('রোগীলিপি ফিরিয়ে আনা হয়েছে।');}catch(err){toast(err.message);}return;
+     try{window.RogilipiMaster.restorePatient(id);renderAll();window.RogilipiInboxSearch?.refresh();toast('রোগীলিপি ফিরিয়ে আনা হয়েছে।');}catch(err){toast(err.message);}return;
    }
    if(action==='v9SaveQA'){
      const editor=btn.closest('[data-v9-qa-row]');const section=editor?.dataset.section,group=editor?.dataset.group||'',key=editor?.dataset.key,value=editor?.querySelector('textarea')?.value;
@@ -572,7 +591,7 @@ function handleClick(btn){const action=btn.dataset.action;const id=btn.dataset.i
   if(action==='favorite'){const med=state.medicines.find(m=>m.id===id);if(!med?.name){toast('আগে ওষুধের নাম লিখুন।');return;}favorites=favorites.includes(med.name)?favorites.filter(n=>n!==med.name):[med.name,...favorites];write(K.favorites,favorites);renderRx();toast('Favorite তালিকা আপডেট হয়েছে।');return;}
   if(action==='saveRule'){const med=state.medicines.find(m=>m.id===id);if(!med||med.entrySaved)return;const draft=ruleDrafts[id]||{};const text=String(draft.text||'').trim();const label=String(draft.name||'').trim()||text.slice(0,40);if(!label){toast('নিয়মের নাম বা নিয়মটি লিখে তারপর সেভ করুন।');return;}if(text)med.other=text;const values=Object.fromEntries(ADMIN_FIELDS.map(f=>[f,med[f]||'']));rules.unshift({id:uid(),type:med.type,label,values});write(K.rules,rules);delete ruleDrafts[id];write(K.ruleDrafts,ruleDrafts);persist();renderRx();renderPreview();toast('আপনার লেখা নিয়ম সেভ হয়েছে এবং বর্তমান ওষুধে যুক্ত হয়েছে।');return;}
   if(action==='copyNew'){copyNew(id);return;}
-  if(action==='loadRecord'){loadRecord(id);return;}
+  if(action==='loadRecord'){loadRecord(id,btn.dataset.operation);return;}
   if(action==='exportBackup'){exportBackup();return;}
   if(action==='copySmartId'){if(/^RL-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{7}$/.test(id||''))void copyPlainText(id,'Smart Patient ID কপি হয়েছে।');return;}
   if(['patientPrev','patientNext','archivePrev','archiveNext'].includes(action)){
@@ -583,7 +602,7 @@ function handleClick(btn){const action=btn.dataset.action;const id=btn.dataset.i
     renderHistory();return;
   }
   if(action==='importBackup'){$('backupImport').click();return;}
-  if(action==='print'){window.print();return;}
+  if(action==='print'){smartViewDialog();return;}
   if(action==='downloadPdf'){downloadPdf();return;}
   if(action==='share'){sharePdf();return;}
   if(action==='shareApp'){shareAppLink();return;}
@@ -622,7 +641,19 @@ function modelText(model){const p=model.patient,dr=model.doctor;return [dr.name,
 let smartViewModel=null,smartViewPatient='',smartViewKind='full',smartExportBusy=false;
 function closeSmartView(){const d=$('rlSmartView');if(d?.open)d.close();d?.remove();smartViewModel=null;smartViewPatient='';}
 function smartViewDialog(){if(!state.caseWorking)return;closeSmartView();const d=document.createElement('dialog');d.id='rlSmartView';d.className='dialog rl-smart-view';d.innerHTML=`<div class="dialog-head"><h2>View</h2><button class="close" data-action="smartViewClose" aria-label="ফিরুন">×</button></div><div class="rl-view-choices"><button class="button button-green" data-action="smartViewChoose" data-kind="full">সম্পূর্ণ Case Taking সহ Prescription</button><button class="button button-line" data-action="smartViewChoose" data-kind="patient">শুধু Prescription</button></div><button class="button button-line" data-action="smartViewClose">← প্রেসক্রিপশনে ফিরুন</button>`;document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();closeSmartView();});d.showModal();}
-function rlSmartPreview(model){const p=model.patient,dr=model.doctor;const line=(label,value)=>value?`<div><b>${label}:</b> ${safe(value)}</div>`:'';return `<header class="rl-paper-head"><div class="rl-paper-brand">ডা. মমিন'স হোমিওপ্যাথি</div><div class="rl-paper-en">Dr. Momin’s Homeopathy</div><div class="rl-paper-doctor"><h3>${safe(dr.name||'চিকিৎসক')}</h3>${line('যোগ্যতা',dr.degree)}${line('পদবি',dr.designation)}${line('রেজি.',dr.reg)}<div class="rl-paper-contact">${line('চেম্বার',dr.chamber)}${line('ঠিকানা',dr.address)}${line('মোবাইল',dr.phone)}${line('WhatsApp',dr.whatsapp)}${line('সময়',dr.hours)}</div></div><div class="rl-paper-title">প্রেসক্রিপশন · Prescription</div></header><section class="rl-paper-patient">${line('নাম',p.patientName)}${line('বয়স',p.age)}${line('লিঙ্গ',p.gender)}${line('মোবাইল',p.phone||p.contact)}${line('উচ্চতা',p.height)}${line('ওজন',p.weight?p.weight+' কেজি':'')}${line('ঠিকানা',p.address)}${line('তারিখ',displayDate(model.date))}</section>${model.caseSections.map(g=>`<section class="rl-paper-case"><h4>${safe(g.title)}</h4>${g.rows.map(r=>line(safe(r.label),r.value)).join('')}</section>`).join('')}<div class="rl-paper-rx">℞</div>${model.medicines.map(g=>`<section class="rl-paper-meds"><h4>${safe(g.type)}</h4>${g.items.map(m=>`<div class="rl-paper-med"><b>${safe(m.serial)}. ${safe(m.name)}</b><div>${safe(m.directions)}</div></div>`).join('')}${line('পরামর্শ',g.advice)}${line('পরবর্তী সাক্ষাৎ',g.followUp)}</section>`).join('')}<footer class="rl-paper-foot"><small>চিকিৎসকের যাচাইকৃত নির্দেশনা অনুযায়ী চলুন।</small><b class="rl-signature">${safe(dr.signature||dr.name||'')} · চিকিৎসকের স্বাক্ষর</b>${line('চেম্বার',dr.chamber)}${line('যোগাযোগ',dr.whatsapp||dr.phone)}${line('সময়',dr.hours)}</footer>`;}
+function rlSmartPreview(model){
+ const dr=model.doctor||{},paper=window.RxPaper;
+ const line=(label,value)=>String(value??'').trim()?`<div class="rl-paper-field">${label?`<b>${safe(label)}:</b> `:''}<span>${safe(value)}</span></div>`:'';
+ const rows=items=>items.map(r=>line(r.label,r.value)).join('');
+ const clinical=paper.clinical(model),contacts=paper.contact(model),signature=paper.signature(model);
+ const groups=(model.medicines||[]).filter(g=>g.items?.length||g.advice||g.followUp);
+ const shortTreatment=groups.length<=2&&groups.reduce((n,g)=>n+JSON.stringify(g.items||[]).length+String(g.advice||'').length+String(g.followUp||'').length,0)<800;
+ return `<div class="rl-premium-prescription"><header class="rl-paper-head"><div class="rl-paper-letterhead"><div class="rl-paper-brand">ডা. মমিন'স হোমিওপ্যাথি</div><div class="rl-paper-en">DR. MOMIN'S HOMEOPATHY</div></div><div class="rl-paper-doctor"><div><h3>${safe(dr.name||'চিকিৎসকের নাম')}</h3>${rows(paper.doctor(model))}</div><img class="rl-paper-logo" src="/pwa/icon-192.png" alt="রোগীলিপি" width="56" height="56"></div></header>
+ <section class="rl-paper-patient">${rows(paper.patient(model))}</section>
+ <div class="rl-paper-treatment ${clinical.length&&paper.compact(model)?'rl-paper-two-col':''} ${shortTreatment?'rl-paper-short-treatment':''}">${clinical.length?`<aside class="rl-paper-clinical">${rows(clinical)}</aside>`:''}<section class="rl-paper-rx-body"><div class="rl-paper-rx">℞</div>${groups.map(g=>`<section class="rl-paper-meds"><h4>${safe(g.type)}</h4>${(g.items||[]).map(m=>`<div class="rl-paper-med"><b>${safe(m.serial)}. ${safe(m.name)}</b><div>${safe(m.directions)}</div></div>`).join('')}${line('সেবনবিধি ও পরামর্শ',g.advice)}${line('পরবর্তী সাক্ষাৎ',g.followUp)}${line('চিকিৎসক',paper.historicalDoctor(g,model))}</section>`).join('')}${line('সেবনবিধি ও পরামর্শ',model.advice)}${line('পরবর্তী সাক্ষাৎ',model.followUp)}</section></div>
+ <footer class="rl-paper-foot"><div class="rl-signature"><b>চিকিৎসকের স্বাক্ষর</b>${signature?`<div>${safe(signature)}</div>`:''}</div>${contacts.length?`<div class="rl-paper-contact">${rows(contacts)}</div>`:''}</footer>
+ ${(model.caseSections||[]).length?`<div class="rl-paper-appendix"><h3>সম্পূর্ণ রোগীলিপি — Case Taking</h3>${model.caseSections.map(g=>`<section class="rl-paper-case"><h4>${safe(g.title)}</h4>${g.rows.map(r=>line(r.label,r.value)).join('')}</section>`).join('')}</div>`:''}</div>`;
+}
 function smartViewChoose(kind){const d=$('rlSmartView');if(!d||!state.caseWorking)return;smartViewKind=kind==='patient'?'patient':'full';smartViewModel=pdfModel(smartViewKind);smartViewPatient=state.id;const model=smartViewModel;d.innerHTML=`<div class="dialog-head"><h2>${smartViewKind==='full'?'সম্পূর্ণ Case Taking সহ Prescription':'শুধু Prescription'}</h2><button class="close" data-action="smartViewClose" aria-label="ফিরুন">×</button></div><article class="rl-view-document" id="rlSmartPrint">${rlSmartPreview(model)}</article>${model.draft?'<p role="status">খসড়া রয়েছে — PDF, Print ও Share করার আগে চূড়ান্ত করুন।</p>':''}<div class="rl-view-actions">${['Copy','PDF','Print','Share'].map(a=>`<button class="button button-line" data-action="smartViewExport" data-kind="${a}" ${model.draft?'disabled':''}>${a}</button>`).join('')}</div><button class="button button-line" data-action="smartViewClose">← প্রেসক্রিপশনে ফিরুন</button>`;}
 async function smartViewExport(action){if(smartExportBusy||!smartViewModel||smartViewPatient!==state.id||smartViewModel.draft)return;const model=smartViewModel,kind=smartViewKind;if(action==='Share'&&!confirm('নির্বাচিত রোগীর এই ডকুমেন্ট শেয়ার করার অনুমতি আছে?'))return;smartExportBusy=true;try{if(action==='Copy'){await copyPlainText(modelText(model));}else if(action==='Print'){document.body.classList.add('rl-print-smart');try{window.print();}finally{document.body.classList.remove('rl-print-smart');}}else{const blob=await window.RxPdf.create(model);if(action==='PDF')savePdfBlob(blob,kind);else{const file=new File([blob],downloadName(kind),{type:'application/pdf'});if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:'রোগীলিপি Prescription'});else{savePdfBlob(blob,kind);toast('PDF ডাউনলোড হয়েছে; ফোন থেকে শেয়ার করুন।');}}}closeSmartView();}catch(e){if(e.name!=='AbortError')toast('Export সম্পন্ন হয়নি: '+e.message);}finally{smartExportBusy=false;}}
 
@@ -665,7 +696,7 @@ function receiveCaseTransfer(){
   const row={id:oldIndex>=0?caseLibrary[oldIndex].id:uid(),at:new Date().toISOString(),data:clone(fresh)};
   if(oldIndex>=0)caseLibrary.splice(oldIndex,1,row);else caseLibrary.unshift(row);
   write(K.cases,caseLibrary);
-  editingCase=false;editingMedId=null;activeTab=['case-edit','inbox-open'].includes(incoming.mode)?'rx':'history';if(['case-edit','inbox-open'].includes(incoming.mode))rxWorkspaceOpen='case';
+  editingCase=false;editingMedId=null;activeTab='rx';if(['case-edit','inbox-open'].includes(incoming.mode))rxWorkspaceOpen='case';
   persist();renderAll();
   if(incoming.mode==='inbox-open')try{window.RogilipiMaster?.markReviewed(fresh.patientId);}catch{}
   sessionStorage.removeItem('rogilipi_v4_pending_case');
@@ -673,10 +704,10 @@ function receiveCaseTransfer(){
   toast(saved||sameCurrent?'আগের একই প্রেসক্রিপশনে নতুন রোগীলিপি যুক্ত হয়েছে।':'Doctor Inbox-এ নতুন রোগীলিপি এসেছে।');
 }
 
-function init(){addEventListener('storage',e=>{if(e.key==='rogilipi_v9_patient_master'&&localStorage.getItem('rogilipi_v6_purged_ids')!==purgeEpoch)location.reload();});document.addEventListener('visibilitychange',()=>{if(document.hidden){aiReportEpoch++;if(aiReportView.key){aiReportView={key:'',rows:[]};renderRx();}}});const inbox=document.querySelector('.rl-rx-inbox-wrap');if(window.RogilipiRxView)window.RogilipiRxView.shell();else document.body.innerHTML=baseHtml();if(inbox){const host=document.querySelector('.work-pane');if(host)host.insertBefore(inbox,host.querySelector('#rxTab')||host.firstChild);}document.querySelector('.top-actions')?.insertAdjacentHTML('beforeend','<details class="rl-top-menu"><summary aria-label="মেনু">⋮</summary><div class="rl-rule-pop"><button data-action="profile">ডা. তথ্য ও চেম্বার</button><button data-action="new">নতুন রোগী</button><button data-tab="history">রোগী খুঁজুন / Trash</button><button data-tab="case">রোগীলিপি / কেস</button><button data-tab="rx">প্রেসক্রিপশন লিখুন</button><a href="/offline-doctor/">অফলাইন চেম্বার</a><button data-action="uploadRxReport">রিপোর্ট আপলোড</button><button data-action="exportBackup">Backup</button><button data-action="importBackup">Restore Backup</button></div></details>');const statusbar=document.querySelector('.statusbar');statusbar?.insertAdjacentHTML('beforeend','<span id="rlConnectionStatus" class="tiny muted" role="status"></span>');const updateConnection=()=>{const el=$('rlConnectionStatus');if(el)el.textContent=navigator.onLine?'● অনলাইন':'○ অফলাইন';};updateConnection();addEventListener('online',updateConnection);addEventListener('online',()=>{void syncCompletedOnline();});addEventListener('offline',updateConnection);document.querySelector('.preview-top')?.insertAdjacentHTML('afterbegin','<button class="button button-line rl-preview-back" data-action="mobileEditor">← লিখুন</button>');restoreRepertoryCandidateInbox();renderAll();
+function init(){addEventListener('storage',e=>{if(e.key==='rogilipi_v9_patient_master'&&localStorage.getItem('rogilipi_v6_purged_ids')!==purgeEpoch)location.reload();});document.addEventListener('visibilitychange',()=>{if(document.hidden){aiReportEpoch++;if(aiReportView.key){aiReportView={key:'',rows:[]};renderRx();}}});const inbox=document.querySelector('.rl-rx-inbox-wrap');if(window.RogilipiRxView)window.RogilipiRxView.shell();else document.body.innerHTML=baseHtml();if(inbox){const host=document.querySelector('.work-pane');if(host)host.insertBefore(inbox,host.querySelector('#historyTab')||host.firstChild);}document.querySelector('.top-actions')?.insertAdjacentHTML('beforeend','<details class="rl-top-menu"><summary aria-label="মেনু">⋮</summary><div class="rl-rule-pop"><button data-action="profile">ডা. তথ্য ও চেম্বার</button><button data-action="new">নতুন রোগী</button><button data-tab="history">Patient Completed Inbox / Trash</button><button data-tab="case">রোগীলিপি / কেস</button><button data-tab="rx">প্রেসক্রিপশন লিখুন</button><a href="/offline-doctor/">অফলাইন চেম্বার</a><button data-action="uploadRxReport">রিপোর্ট আপলোড</button><button data-action="exportBackup">Backup</button><button data-action="importBackup">Restore Backup</button></div></details>');const topMenu=document.querySelector('.rl-top-menu .rl-rule-pop'),saveChip=$('saveStatus');if(topMenu&&saveChip)topMenu.prepend(saveChip);document.querySelector('.rl-top-menu')?.insertAdjacentHTML('beforebegin','<div class="rl-rx-quiet-indicators"><span id="rlConnectionStatus" role="status"></span><span id="rlSaveWarning" role="alert" hidden>সংরক্ষণ হয়নি</span><span id="rlHistorySyncWarning" role="status" hidden>Sync বাকি</span></div>');const updateConnection=()=>{const el=$('rlConnectionStatus');if(el){const label=navigator.onLine?'অনলাইন':'অফলাইন';el.textContent=navigator.onLine?'●':'○';el.dataset.online=String(navigator.onLine);el.setAttribute('aria-label',label);el.title=label;}};updateConnection();addEventListener('online',updateConnection);addEventListener('online',()=>{void syncCompletedOnline();});addEventListener('offline',updateConnection);document.querySelector('.preview-top')?.insertAdjacentHTML('afterbegin','<button class="button button-line rl-preview-back" data-action="mobileEditor">← লিখুন</button>');restoreRepertoryCandidateInbox();renderAll();
  persist();document.addEventListener('toggle',e=>{const part=e.target;
     if(part.matches?.('details[data-v6-panel]')&&part.isConnected){if(part.open){rxWorkspaceOpen=part.dataset.v6Panel;for(const other of document.querySelectorAll('details[data-v6-panel]'))if(other!==part&&other.open)other.open=false;}else if(rxWorkspaceOpen===part.dataset.v6Panel)rxWorkspaceOpen='';}
-    if(part.id==='patientSearchAccordion')patientSearchOpen=part.open;
+    if(part.id==='patientSearchAccordion'&&part.isConnected)patientSearchOpen=part.open;
     if(part.id==='completedSearchAccordion')archiveSearchOpen=part.open;
     if(part.matches?.('.rx-smart-case-panel'))rxCasePanelOpen=part.open;
     if(part.matches?.('.rx-share-panel'))rxSharePanelOpen=part.open;
