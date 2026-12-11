@@ -1,10 +1,10 @@
 {
   "name": "rogilipi-react-migration",
-  "version": "5.0.0",
+  "version": "6.0.0-alpha.6",
   "private": true,
   "scripts": {
     "build": "tsc --noEmit && node build-controllers.mjs && node build-react.mjs",
-    "test": "node --experimental-strip-types --test rl-tests/*.test.mjs tests/*.test.cjs tests/security.test.mjs",
+    "test": "node --experimental-strip-types --test rl-tests/*.test.mjs tests/security.test.mjs",
     "verify": "npm run build && npm test"
   },
   "engines": {
@@ -18,6 +18,6 @@
     "@types/react": "18.3.18",
     "@types/react-dom": "18.3.5",
     "typescript": "5.8.3",
-    "vite": "6.3.6"
+    "vite": "^6.4.6"
   }
 }

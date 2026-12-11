@@ -35,8 +35,6 @@
     if (!selected.length) add('general-chief','সবচেয়ে গুরুত্বপূর্ণ সমস্যা ও প্রথম কবে শুরু হয়েছে?', 'প্রধান সমস্যাটি এখনো নির্বাচন করা হয়নি।');
     if (selected.length && records.some(r => !has(r.onset) && !has(r.duration)))
       add('missing-timeline','লক্ষণটি কবে থেকে এবং কীভাবে শুরু হয়েছে—হঠাৎ নাকি ধীরে?', 'Onset/Duration পূর্ণ নয়।');
-    if (selected.length && records.some(r => !has(r.intensity)))
-      add('missing-severity','সবচেয়ে বেশি অসুবিধার মাত্রা ০–১০ কত, এবং দৈনন্দিন কাজে কী প্রভাব পড়ছে?', 'তীব্রতার তথ্য অসম্পূর্ণ।');
     if (selected.length && records.some(r => !has(r.associated)))
       add('missing-associated','প্রধান সমস্যার একই সময়ে আর কোন শারীরিক লক্ষণ দেখা দেয়?', 'Concomitants অসম্পূর্ণ।');
     if (/মাথাব্যথা|মাইগ্রেন|মাথার পেছনে ব্যথা/.test(labels)) {

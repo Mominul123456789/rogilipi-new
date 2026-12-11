@@ -1,0 +1,10 @@
+PASS: General Other reveals one editable field, core follow-up opens
+PASS: Mental Other opens writable answer
+PASS: landing link, 22 category cards, all 190 diseases, three columns, open/close, search, consent and visible Submit
+PASS: custom condition opens complete case
+PASS: book-free static doctor home has five real navigation destinations
+PASS: prescription fallback six panels, one open at a time
+PASS: no document horizontal overflow at 320 px
+PASS: no document horizontal overflow at 360 px
+PASS: no document horizontal overflow at 430 px
+PASS: no document horizontal overflow at 820 px

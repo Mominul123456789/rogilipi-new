@@ -1,0 +1,20 @@
+{
+  "changed": [
+    "netlify/functions/secure.mjs",
+    "rl-tests/permanent-delete.test.mjs",
+    "site/assets/permanent-delete.js",
+    "site/assets/v9-patient-master.js",
+    "site/prescription/rx-controller.js",
+    "src/controllers/rx-controller.ts",
+    "src/storage/doctor-vault.ts",
+    "src/storage/offline-queue.ts"
+  ],
+  "added": [
+    "DELETE_V2_BUILD_RESULTS.txt",
+    "DELETE_V2_README_BN.md",
+    "DELETE_V2_TEST_RESULTS.txt",
+    "permanent_patient_delete_v2_migration.sql"
+  ],
+  "removed": [],
+  "unchanged": 408
+}

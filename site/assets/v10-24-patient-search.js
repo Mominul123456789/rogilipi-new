@@ -38,7 +38,7 @@
  const resolve=code=>{const query=String(code||'').trim().toUpperCase();return Object.entries(read()).find(([,v])=>v===query)?.[0]||''};
  function normalize(value){
    return String(value??'').normalize('NFKC').replace(/[০-৯]/g,c=>String('০১২৩৪৫৬৭৮৯'.indexOf(c)))
-     .replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).toLocaleLowerCase('en').replace(/[\u200b-\u200d]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+     .replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).toLocaleLowerCase('en').replace(/[\u200b-\u200d]/g,'').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
  }
  // Common Bangla/English spelling variants. Not an identity match or universal transliteration.
  const NAMES=[

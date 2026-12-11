@@ -1,0 +1,26 @@
+RogiLipi V6 Final Source Backup — Verification Summary
+Date: 2026-12-09
+Runtime: Node.js v22.16.0, npm 10.9.2
+
+LOCAL PACKAGE CHECK
+- Patch manifest: 26/26 source changes passed SHA-256 verification and were applied.
+- ZIP CRC/integrity check: PASS.
+- Embedded case hero: exact embedded asset match, PASS.
+- Original category artwork: 22/22 WebP files valid, PASS.
+- Premium category artwork: 22/22 WebP files valid, PASS.
+- Original vs premium artwork: 22/22 pairs are distinct, PASS.
+- Book-based runtime folders site/master-engine and site/book-library: absent, PASS.
+- Secret-file scan for .env, .git, node_modules and key-file names: PASS.
+
+AUTOMATED TESTS
+Command: npm test
+Result: 122 tests, 122 passed, 0 failed, 0 cancelled, 0 skipped.
+This is the local source-only automated suite; it is not a live Supabase, Netlify, browser, or clinical validation.
+
+BUILD CHECK
+Command: npm run build
+Result in this packaging runtime: NOT COMPLETED. TypeScript reported missing React and React DOM packages/types because node_modules were not installed in this isolated packaging runtime. Run npm install, then npm run verify in Codespaces/your development environment.
+The owner's Codespaces screenshots from 2026-12-09 showed a successful npm run build after dependencies were installed. That remote result was not re-run from this local packaging environment.
+
+DEPLOYMENT STATUS
+The owner's Netlify screenshot showed V6 Deploy Preview = Ready. Production still showed V5 = Live. Do not treat this ZIP as a V6 Production release.

@@ -1,0 +1,32 @@
+{
+  "unchanged_count": 358,
+  "changed": [
+    "rl-tests/bookfree.test.mjs",
+    "rl-tests/clean-brand.test.mjs",
+    "rl-tests/pwa-install.test.mjs",
+    "site/admin/index.html",
+    "site/assets/premium-v6.css",
+    "site/case/index.html",
+    "site/index.html",
+    "site/intake/index.html",
+    "site/login/index.html",
+    "site/offline-doctor/index.html",
+    "site/prescription/index.html",
+    "site/prescription/rx-controller.js",
+    "site/service-worker.js",
+    "src/controllers/rx-controller.ts",
+    "src/rx-history.tsx"
+  ],
+  "critical_preserved": [
+    "site/case/v6-6-190-question-bank.js",
+    "site/case/condition-catalog-v62.js",
+    "src/smart-ai.ts",
+    "site/pwa/icon-192.png",
+    "site/pwa/icon-512.png",
+    "site/pwa/manifest.webmanifest",
+    "netlify/functions/secure.mjs",
+    "supabase.sql",
+    "src/controllers/case-controller.ts"
+  ],
+  "note": "Byte-for-byte baseline comparison; not a test of live database or deployed records."
+}
