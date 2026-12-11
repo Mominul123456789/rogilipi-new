@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="bn">
 <head>
+  <style id="rl-pagination-fix">
+@media screen {
+body[data-rl-page="rx"] .rl-rx-inbox-body {display:flex;flex-direction:column;}
+.rl-rx-inbox-body > .rl-rx-inbox-search {order:-3;}
+.rl-rx-inbox-body > .rl-rx-inbox-status {order:-2;}
+.rl-rx-inbox-body > .rl-rx-inbox-pager,
+#historyTab .rl-rx-inbox-body > .v1024-pager {order:-1;margin:8px 0 12px;}
+body[data-rl-page="rx"] #cases,
+body[data-rl-page="rx"] #historyTab .history-list {max-height:none !important;overflow:visible !important;overscroll-behavior:auto !important;}
+body[data-rl-page="rx"] .rl-rx-inbox-pager button,
+body[data-rl-page="rx"] #historyTab .v1024-pager button {background:#075743 !important;color:#ffffff !important;border:1px solid #075743 !important;min-height:44px;border-radius:10px;font-weight:750;opacity:1 !important;}
+body[data-rl-page="rx"] .rl-rx-inbox-pager button:disabled,
+body[data-rl-page="rx"] #historyTab .v1024-pager button:disabled {background:#e5ece8 !important;color:#50675b !important;border-color:#aabeb2 !important;opacity:1 !important;}
+}
+</style>
 <meta name="robots" content="noindex,nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
