@@ -8,7 +8,7 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const source=read('src/controllers/case-controller.ts');
 const choiceSource=source.slice(source.indexOf('  function choice('),source.indexOf('  function field('));
 function model(collection,key,options,current=[],handled=false){
- const context=vm.createContext({window:{RogilipiCaseView:{business:{choiceQuestion}}},selected:()=>current,obj:()=>({[key+':other']:'নিজের উত্তর'}),uniq:values=>[...new Set(values)],html:v=>v});
+ const context=vm.createContext({compactPublic:false,window:{RogilipiCaseView:{business:{choiceQuestion}}},selected:()=>current,obj:()=>({[key+':other']:'নিজের উত্তর'}),uniq:values=>[...new Set(values)],html:v=>v});
  vm.runInContext(choiceSource,context);return context.choice('প্রশ্ন',collection,'id',key,options,true,'',handled);
 }
 test('descriptive choices get one Other option; fixed binary and existing free-text questions do not',()=>{

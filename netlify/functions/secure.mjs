@@ -37,6 +37,38 @@ function cleanSharedCase(b){try{
  const generalModules=Array.isArray(s.generalModules)?s.generalModules.map(x=>textValue(x,100)):[];if(generalModules.length>100)return null;
  return {version:'shared-case-v1',patient,complaint:[names.join(', '),patient.opening].filter(Boolean).join(' — '),fields:{},answers:[],snapshot:{patient,selected,customConditions,complaints,physical,menstrual,mental,hybrid:{answers},generalModules,mode:'ai',files:[],fileTrash:[],fileConsent:false,step:0},labels:{selected:names,questions}};
  }catch{return null;}}
+  function normalizePublicDigits(value){
+    return String(value??'').replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  }
+  function validPublicPhone(value){
+    const raw=normalizePublicDigits(value).trim();
+    if(!raw||raw.length>80||!/^[+\d\s()-]+$/.test(raw))return false;
+    let phone=raw.replace(/[\s()-]/g,'');
+    if(phone.startsWith('00'))phone='+'+phone.slice(2);
+    if(/^8801\d{9}$/.test(phone))phone='+'+phone;
+    if(phone.startsWith('+880'))return /^\+8801[3-9]\d{8}$/.test(phone);
+    if(phone.startsWith('+'))return /^\+[1-9]\d{6,14}$/.test(phone);
+    return /^01[3-9]\d{8}$/.test(phone);
+  }
+  function validPublicAge(value){
+    const age=normalizePublicDigits(value).trim();
+    if(age.length>80)return false;
+    return /^(?:নবজাতক|newborn)$/i.test(age)||/^(?:(?:প্রায়|প্রায়|about)\s*)?(?:\d+(?:[.,]\d+)?\s*(?:বছর|মাস|দিন|সপ্তাহ|ঘণ্টা|hours?|years?|yrs?|months?|mos?|days?|weeks?|wks?)?\s*){1,3}$/i.test(age);
+  }
+  function publicRequiredKeys(patient,selectedCount,clinicalCount,consent){
+    const p=patient||{}, issues=[];
+    if(!/\p{L}/u.test(String(p.name??'').trim()))issues.push('name');
+    if(!validPublicAge(p.age))issues.push('age');
+    if(!['নারী','পুরুষ','অন্যান্য','উল্লেখ করতে চাই না'].includes(p.gender))issues.push('gender');
+    if(!validPublicPhone(p.phone))issues.push('phone');
+    if(!/[\p{L}\p{N}]/u.test(String(p.opening??''))&&!(selectedCount>0&&clinicalCount>0))issues.push('chief');
+    if(consent!==true)issues.push('consent');
+    return issues;
+  }
+function publicPayloadClinicalCount(s){
+  const maps=[...Object.values(s?.complaints||{}),s?.physical,s?.menstrual,s?.mental,s?.hybrid?.answers];
+  return maps.reduce((n,m)=>n+(m?Object.values(m).filter(v=>Array.isArray(v)?v.some(a=>String(a).trim()):String(v??'').trim()).length:0),0);
+}
 export default async(req,context)=>{const c=env();if(!c.url||!c.key||!c.uid)return json({error:'সার্ভার সেটআপ সম্পন্ন হয়নি।'},503);const url=new URL(req.url),action=url.pathname.split('/').filter(Boolean).at(-1);const method=req.method;const admin=cookie(req,'__Host-rl-admin');
  // All mutations require same-origin browser request; no cross-origin CORS.
  if(method==='POST'&&req.headers.get('origin')!==url.origin)return json({error:'Invalid origin'},403);
@@ -46,7 +78,7 @@ export default async(req,context)=>{const c=env();if(!c.url||!c.key||!c.uid)retu
  if(action==='recover'&&method==='POST'){const b=await body(req);const email=str(b.email,254);if(!email||!email.includes('@'))return json({error:'সঠিক ইমেইল দিন'},400);const redirect=new URL('/login/',url.origin).href;const r=await call(c,'/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email}});if(r.status===429)return json({error:'কিছুক্ষণ পরে আবার চেষ্টা করুন'},429);if(!r.ok)return json({error:'রিকভারি অনুরোধ সম্পন্ন হয়নি'},503);return json({ok:true});}
  if(action==='reset-password'&&method==='POST'){const b=await body(req);const hash=str(b.tokenHash,2048),password=typeof b.password==='string'?b.password:'';if(!hash||password.length<12||password.length>1024)return json({error:'রিকভারি লিংক ও অন্তত ১২ অক্ষরের পাসওয়ার্ড প্রয়োজন'},400);const r=await call(c,'/auth/v1/verify',{method:'POST',body:{token_hash:hash,type:'recovery'}});const token=r.data?.access_token;if(!r.ok||!await auth(c,token))return json({error:'রিকভারি লিংক বৈধ নয়'},401);const updated=await call(c,'/auth/v1/user',{method:'PUT',token,body:{password}});if(!updated.ok)return json({error:'পাসওয়ার্ড পরিবর্তন হয়নি'},400);await call(c,'/auth/v1/logout',{method:'POST',token,body:{}});return sessionResponse('',0);}
  if(action==='logout'&&method==='POST'){try{let token=admin;if(!await auth(c,token)){const saved=readRemember(c,req);if(saved){const refreshed=await call(c,'/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:saved.refresh}});token=refreshed.ok&&refreshed.data?.user?.id===c.uid?refreshed.data.access_token:'';}}if(token&&await auth(c,token))await call(c,'/auth/v1/logout',{method:'POST',token,body:{}});}catch{}return sessionResponse('',0);}
- if(action==='submit'&&method==='POST'){if(!c.service||!c.salt||!context.ip)return json({error:'কেস গ্রহণের সেটআপ বাকি'},503);const b=await body(req),payload=b.version==='shared-case-v1'?cleanSharedCase(b):cleanCase(b);if(!payload)return json({error:'নাম, রোগ ও লক্ষণ লিখুন'},400);if(b.consent!==true)return json({error:'তথ্য পাঠানোর সম্মতি প্রয়োজন'},400);if(Buffer.byteLength(JSON.stringify(payload))>55000)return json({error:'কেসের তথ্য জমার সীমা অতিক্রম করেছে; কোনো উত্তর কাটা হয়নি।'},413);const id=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(b.requestId||'')?b.requestId:randomUUID();const ip=createHmac('sha256',c.salt).update(context.ip).digest('hex');const r=await call(c,'/rest/v1/rpc/rl_submit_case',{method:'POST',token:c.service,key:c.service,body:{p_id:id,p_ip:ip,p_payload:payload}});if(r.ok&&r.data===true)return json({ok:true,id});
+ if(action==='submit'&&method==='POST'){if(!c.service||!c.salt||!context.ip)return json({error:'কেস গ্রহণের সেটআপ বাকি'},503);const b=await body(req),payload=b.version==='shared-case-v1'?cleanSharedCase(b):cleanCase(b);if(!payload)return json({error:'নাম, রোগ ও লক্ষণ লিখুন'},400);if(b.consent!==true)return json({error:'তথ্য পাঠানোর সম্মতি প্রয়োজন'},400);if(b.formPolicy==='required-identity-v2'){if(b.version!=='shared-case-v1'||publicRequiredKeys(payload.patient,payload.snapshot?.selected?.length||0,publicPayloadClinicalCount(payload.snapshot),b.consent).length)return json({error:'আবশ্যক রোগীর তথ্য সম্পূর্ণ করুন।'},400);}if(Buffer.byteLength(JSON.stringify(payload))>55000)return json({error:'কেসের তথ্য জমার সীমা অতিক্রম করেছে; কোনো উত্তর কাটা হয়নি।'},413);const id=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(b.requestId||'')?b.requestId:randomUUID();const ip=createHmac('sha256',c.salt).update(context.ip).digest('hex');const r=await call(c,'/rest/v1/rpc/rl_submit_case',{method:'POST',token:c.service,key:c.service,body:{p_id:id,p_ip:ip,p_payload:payload}});if(r.ok&&r.data===true)return json({ok:true,id});
  if(r.ok&&r.data===false)return json({error:'জমার সীমা অতিক্রম হয়েছে। পরে আবার চেষ্টা করুন।'},429);
  console.warn('RL_SUBMIT_DIAG',JSON.stringify({status:r.status,result:typeof r.data,code:/^(PGRST[0-9]{3}|[A-Z0-9]{5})$/.test(r.data?.code||'')?r.data.code:'none',keyType:c.service.startsWith('sb_secret_')?'secret':'legacy-or-other'}));
  return json({error:'সার্ভারে কেস সংরক্ষণ করা যায়নি। পরে আবার চেষ্টা করুন।'},503);}
@@ -147,4 +179,4 @@ export default async(req,context)=>{const c=env();if(!c.url||!c.key||!c.uid)retu
  return json({error:'Not found'},404);
  }catch{return json({error:'অনুরোধ সম্পন্ন হয়নি'},400);}
 };
-export {cleanCase,cleanSharedCase,auth};
+export {cleanCase,cleanSharedCase,auth,publicRequiredKeys};
