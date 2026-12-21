@@ -15,6 +15,12 @@
   const state = {patient: {}, selected: [], complaints: {}, physical: {}, menstrual: {}, mental: {}, hybrid:emptyHybrid(), files: [], fileTrash: [], fileConsent: false, mode: 'ai', saveOnDevice: true, draftId: null, step: 0, generalModules:[], generalPage:0, reportView:'smart'};
   const standardSteps = ['রোগীর পরিচয়','বিশেষ লক্ষণ','Extended Generals','মানসিক ও পূর্বের ইতিহাস','Reports & Documents','যাচাই ও সারাংশ'];
   const hybridSteps = ['রোগীর পরিচয়','Particular Symptoms','Extended Generalities','Mental & History','Reports & Documents'];
+  const caseQuery=new URLSearchParams(location.search);
+  const compactPublic = publicCase && !(caseQuery.get('offline')==='1'&&caseQuery.get('doctor')==='1');
+  let publicQuestions=[];
+  let publicRequiredAttempted=false;
+  let publicLang='bn';
+  const uiText=(bn,en)=>publicLang==='en'?en:bn;
   const activeOpen = new Set(['part:loc','part:time']);
   const openSteps = new Set([0]); // Independent top-level sections stay open until the user closes them.
   let remoteAttemptedFor = null;
@@ -223,22 +229,33 @@
     if(extensible&&!otherHandled&&Array.isArray(items)&&!items.some(v=>/^(?:অন্যান্য|অন্য|Other)(?:$|[\s/—:(])/i.test(v)))items=[...items,'অন্যান্য'];
 
     const current = selected(collection,id,key);
+    if(compactPublic && collection!=='patient' && !(collection==='menstrual'&&key==='status')) {
+      const opts=[...items];
+      if(!opts.some(v=>/^(?:না|নেই|কোনো লক্ষণ নেই|উপসর্গ নেই|বিশেষ কিছু নেই)(?:$| —)/.test(v)))opts.push('নেই');
+      if(!opts.some(v=>/^(?:জানি না|জানা নেই|নিশ্চিত নই)(?:$| —)/.test(v)))opts.push('জানি না');
+      if(!opts.some(v=>/^প্রযোজ্য ন[য়য়]/.test(v)))opts.push('প্রযোজ্য নয়');
+      items=opts;
+    }
     const options = uniq(items);
-    if(window.RogilipiCaseView?.business?.choiceQuestion){const model=window.RogilipiCaseView.business.choiceQuestion(title,collection,id,key,options,current,many,hint,obj(collection,id)[key+':other'],otherHandled);return `<template data-rl-question="${html(JSON.stringify(model))}"></template>`;}
+    if(!compactPublic&&window.RogilipiCaseView?.business?.choiceQuestion){const model=window.RogilipiCaseView.business.choiceQuestion(title,collection,id,key,options,current,many,hint,obj(collection,id)[key+':other'],otherHandled);return `<template data-rl-question="${html(JSON.stringify(model))}"></template>`;}
     return `<div class="qgroup"><div class="qtitle">${html(title)}</div>${hint ? `<div class="qhint">${html(hint)}</div>` : ''}<div class="chips">${options.map(v=>`<button type="button" class="chip${current.includes(v) ? ' picked' : ''}" aria-pressed="${current.includes(v)}" data-choice="1" data-collection="${collection}" data-id="${html(id)}" data-key="${html(key)}" data-many="${many ? '1':'0'}" data-option="${html(v)}">${current.includes(v)?'✓ ':''}${html(v)}</button>`).join('')}</div>${!otherHandled&&current.some(v=>/^(?:অন্যান্য|অন্য|Other)(?:$|[\s/—:(])/i.test(v))?field('নিজের ভাষায় অন্য উত্তর',collection,id,`${key}:other`,{rows:3,placeholder:'রোগীর নিজের ভাষায় বিস্তারিত লিখুন'}):''}</div>`;
   }
   function field(label, collection, id, key, options = {}) {
     const value = obj(collection,id)[key] ?? '';
-    const {placeholder='',type='text', rows=0, hint=''} = options;
-    if(window.RogilipiCaseView?.business?.textQuestion){const model=window.RogilipiCaseView.business.textQuestion(label,collection,id,key,value,options);return `<template data-rl-question="${html(JSON.stringify(model))}"></template>`;}
-    return `<label class="input-field"><span>${html(label)}</span>${hint?`<small>${html(hint)}</small>`:''}${rows ? `<textarea rows="${rows}" data-entry="1" data-collection="${collection}" data-id="${html(id)}" data-key="${html(key)}" placeholder="${html(placeholder)}">${html(value)}</textarea>` : `<input type="${type}" data-entry="1" data-collection="${collection}" data-id="${html(id)}" data-key="${html(key)}" value="${html(value)}" placeholder="${html(placeholder)}">`}</label>`;
+    const {placeholder='',type='text', rows=0, hint='',requiredKey='',autocomplete=''} = options;
+    const mandatory=compactPublic&&requiredKey;
+    const wrapRequired=mandatory?` data-rl-required="${html(requiredKey)}"`:'';
+    const requiredAttr=mandatory&&requiredKey!=='chief'?' aria-required="true" required':'';
+    const autoAttr=compactPublic&&autocomplete?` autocomplete="${html(autocomplete)}"`:'';
+    if(!compactPublic&&window.RogilipiCaseView?.business?.textQuestion){const model=window.RogilipiCaseView.business.textQuestion(label,collection,id,key,value,options);return `<template data-rl-question="${html(JSON.stringify(model))}"></template>`;}
+    return `<label class="input-field"${wrapRequired}><span>${html(label)}</span>${hint?`<small>${html(hint)}</small>`:''}${rows ? `<textarea rows="${rows}"${requiredAttr}${autoAttr} data-entry="1" data-collection="${collection}" data-id="${html(id)}" data-key="${html(key)}" placeholder="${html(placeholder)}">${html(value)}</textarea>` : `<input type="${type}"${requiredAttr}${autoAttr} data-entry="1" data-collection="${collection}" data-id="${html(id)}" data-key="${html(key)}" value="${html(value)}" placeholder="${html(placeholder)}">`}${compactPublic&&collection!=='patient'&&!key.endsWith(':other')&&['text'].includes(type)?`<span class="rl-answer-shortcuts">${['নেই','জানি না','প্রযোজ্য নয়'].map(v=>`<button type="button" data-rl-shortcut="${html(v)}" data-collection="${html(collection)}" data-id="${html(id)}" data-key="${html(key)}">${html(v)}</button>`).join('')}</span>`:''}</label>`;
   }
   function part(key, title, body, initiallyOpen = false) {
     return `<details class="part" data-part="${html(key)}" ${activeOpen.has(key) || initiallyOpen && !activeOpen.size ? 'open' : ''}><summary>${html(title.replace(/^[০-৯0-9]+[.।]\s*/,''))} <span class="part-arrow">⌄</span></summary><div class="part-content">${body}</div></details>`;
   }
   function refreshOpen() {
     activeOpen.clear();
-    root.querySelectorAll('details.part[open],details.submodal[open],details.v8-general-module[open]').forEach(e=>activeOpen.add(e.dataset.part));
+    root.querySelectorAll(compactPublic?'details[data-part][open]':'details.part[open],details.submodal[open],details.v8-general-module[open]').forEach(e=>activeOpen.add(e.dataset.part));
   }
   function subpart(key, title, body) {
     return `<details class="submodal" data-part="${html(key)}" ${activeOpen.has(key) ? 'open' : ''}><summary>${html(title)} <span>⌄</span></summary><div class="submodal-body">${body}</div></details>`;
@@ -419,6 +436,21 @@
   }
   function patientStep() {
     const names=state.selected.map(id=>byId.get(id)?.name).filter(Boolean);
+    if(compactPublic)return `<div class="rl-patient-identity">
+      <div class="step-intro rl-identity-heading"><h3>রোগীর পরিচয়</h3><small><span class="rl-required-star">*</span> চিহ্নিত তথ্য আবশ্যক</small></div>
+      ${field('রোগীর পূর্ণ নাম','patient','','name',{placeholder:'পূর্ণ নাম লিখুন',requiredKey:'name',autocomplete:'name'})}
+      <div class="rl-patient-measurements">
+        ${field('বয়স','patient','','age',{placeholder:'৩৫ বছর',requiredKey:'age'})}
+        <div class="rl-height-group"><div class="rl-height-title">উচ্চতা</div><div class="rl-height-pair">${field('ফুট','patient','','heightFeet',{type:'number',placeholder:'ফুট'})}${field('ইঞ্চি','patient','','heightInches',{type:'number',placeholder:'ইঞ্চি'})}</div></div>
+        ${field('ওজন (কেজি)','patient','','weight',{type:'number',placeholder:'৬৫'})}
+      </div>
+      <div class="rl-required-choice" data-rl-required="gender">${choice('লিঙ্গ / পরিচয়','patient','','gender',['নারী','পুরুষ','অন্যান্য','উল্লেখ করতে চাই না'],false)}</div>
+      ${field('সচল মোবাইল নম্বর','patient','','phone',{type:'tel',placeholder:'০১XXXXXXXXX বা +দেশ কোড',requiredKey:'phone',autocomplete:'tel',hint:'সম্ভব হলে WhatsApp/IMO সচল নম্বর দিন।'})}
+      ${field('বর্তমান ঠিকানা','patient','','address',{placeholder:'ঐচ্ছিক'})}
+      ${field('কেস নেওয়ার তারিখ','patient','','visitDate',{type:'date'})}
+      <div class="v65-selected-chief"><strong>নির্বাচিত সমস্যা:</strong> ${names.map(html).join(' · ')||'এখনো নির্বাচন করা হয়নি — পরের বিভাগে যোগ করতে পারবেন'}</div>
+      ${field('প্রধান রোগ বা অভিযোগের বিবরণ','patient','','opening',{rows:3,placeholder:'নিজের ভাষায় প্রধান সমস্যাটি লিখুন',requiredKey:'chief',hint:'রোগ নির্বাচন করে লক্ষণ লিখুন অথবা এখানে প্রধান অভিযোগের বিবরণ দিন।'})}
+    </div>`;
     return `<div class="step-intro"><h3>রোগীর পরিচয়</h3></div>
       <div class="v65-selected-chief"><strong>নির্বাচিত সমস্যা:</strong> ${names.map(html).join(' · ')||'এখনো নির্বাচন করা হয়নি — পরের ধাপে যোগ করতে পারবেন'}</div>
       <div class="inline-fields">${field('রোগীর নাম','patient','','name',{placeholder:'রোগীর নাম লিখুন'})}${field('বয়স (জন্মতারিখ লাগবে না)','patient','','age',{placeholder:'যেমন: ৩৫ বছর'})}${field('মোবাইল','patient','','phone',{type:'tel',placeholder:'ঐচ্ছিক'})}${field('ঠিকানা','patient','','address',{placeholder:'ঐচ্ছিক'})}${field('কেস নেওয়ার তারিখ','patient','','visitDate',{type:'date'})}</div>
@@ -547,7 +579,7 @@
     const symptoms=uniq([...selected('mental','','mental'),...selected('mental','','personality')]);
     const relatedMentalChief=state.selected.some(id=>/প্যানিক অ্যাটাক|উদ্বেগ|ভয় ও আতঙ্ক|ভয় ও আতঙ্ক/.test(byId.get(id)?.name||''));
     const activeTopics=mentalTopics.filter(topic=>symptoms.some(value=>topic.match.test(value)) && !(relatedMentalChief&&['fear','anxiety'].includes(topic.id)));
-    return `<div class="step-intro"><h3>মানসিক অবস্থা ও পূর্বের ইতিহাস</h3><p>সব প্রশ্ন ঐচ্ছিক। মানসিক উপসর্গ, পূর্বের অসুখ এবং পারিবারিক ইতিহাস আলাদাভাবে লিখতে পারবেন।</p></div>
+    return `<div class="step-intro"><h3>মানসিক অবস্থা ও পূর্বের ইতিহাস</h3><p>${compactPublic?'সকল প্রযোজ্য প্রশ্নের উত্তর দেওয়ার চেষ্টা করুন।':'সব প্রশ্ন ঐচ্ছিক।'} মানসিক উপসর্গ, পূর্বের অসুখ এবং পারিবারিক ইতিহাস আলাদাভাবে লিখতে পারবেন।</p></div>
       ${choice('মানসিক লক্ষণ — Mental Generals','mental','','mental',mentalOptions)}
       ${choice('স্বভাব ও ব্যক্তিত্ব — Nature & Personality','mental','','personality',personalityOptions)}
       ${relatedMentalChief?'<div class="qhint">প্যানিক/উদ্বেগ/আতঙ্ক প্রধান সমস্যা হিসেবে নির্বাচন করা থাকায় একই ধরনের Mental follow-up আবার দেখানো হচ্ছে না। বিশেষ লক্ষণ বিভাগের তথ্য সারাংশে থাকবে।</div>':''}
@@ -1075,6 +1107,173 @@
       <pre class="case-summary" id="summaryOutput">${html(serialize())}</pre>
       ${state.files.length?`<div class="attachment-list print-attachments"><h4>সংযুক্ত ছবি ও রিপোর্ট</h4>${state.files.map(f=>`<div class="attachment-item">${f.type.startsWith('image/')?`<img src="${fileUrl(f)}" alt="সংযুক্ত ছবি">`:'<span class="pdf-tag">PDF</span>'}<span>${html(f.name)} · ${html(f.reportType||'Report')} · ${html(f.reportDate||'তারিখ নেই')}</span><a href="${fileUrl(f)}" target="_blank" rel="noopener noreferrer">Preview</a></div>`).join('')}</div>`:''}`;
   }
+  function normalizePublicDigits(value){
+    return String(value??'').replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  }
+  function validPublicPhone(value){
+    const raw=normalizePublicDigits(value).trim();
+    if(!raw||raw.length>80||!/^[+\d\s()-]+$/.test(raw))return false;
+    let phone=raw.replace(/[\s()-]/g,'');
+    if(phone.startsWith('00'))phone='+'+phone.slice(2);
+    if(/^8801\d{9}$/.test(phone))phone='+'+phone;
+    if(phone.startsWith('+880'))return /^\+8801[3-9]\d{8}$/.test(phone);
+    if(phone.startsWith('+'))return /^\+[1-9]\d{6,14}$/.test(phone);
+    return /^01[3-9]\d{8}$/.test(phone);
+  }
+  function validPublicAge(value){
+    const age=normalizePublicDigits(value).trim();
+    if(age.length>80)return false;
+    return /^(?:নবজাতক|newborn)$/i.test(age)||/^(?:(?:প্রায়|প্রায়|about)\s*)?(?:\d+(?:[.,]\d+)?\s*(?:বছর|মাস|দিন|সপ্তাহ|ঘণ্টা|hours?|years?|yrs?|months?|mos?|days?|weeks?|wks?)?\s*){1,3}$/i.test(age);
+  }
+  function publicRequiredKeys(patient,selectedCount,clinicalCount,consent){
+    const p=patient||{}, issues=[];
+    if(!/\p{L}/u.test(String(p.name??'').trim()))issues.push('name');
+    if(!validPublicAge(p.age))issues.push('age');
+    if(!['নারী','পুরুষ','অন্যান্য','উল্লেখ করতে চাই না'].includes(p.gender))issues.push('gender');
+    if(!validPublicPhone(p.phone))issues.push('phone');
+    if(!/[\p{L}\p{N}]/u.test(String(p.opening??''))&&!(selectedCount>0&&clinicalCount>0))issues.push('chief');
+    if(consent!==true)issues.push('consent');
+    return issues;
+  }
+  const questionAddress=(e)=>`${e.dataset.collection}|${e.dataset.id||''}|${e.dataset.key}`;
+  function collectPublicQuestions(pages) {
+    const found=new Map();
+    pages.slice(0,4).forEach((page,step)=>{
+      const t=document.createElement('template');t.innerHTML=page;
+      for(const el of t.content.querySelectorAll('[data-entry],[data-choice]')){
+        const {collection,id='',key}=el.dataset;
+        if(!key||!collection)continue;
+        // Optional address, measurements and precise dates must never require invented data.
+        if(collection==='patient'&&['address','heightFeet','heightInches','weight','visitDate'].includes(key))continue;
+        if(el.matches('input[type=date],input[type=time],input[type=number]'))continue;
+        const address=questionAddress(el);
+        if(!found.has(address))found.set(address,{address,step,collection,id,key});
+      }
+    });
+    return [...found.values()];
+  }
+  function answeredPublicQuestion(q){
+    if(q.collection==='patient'&&['name','age','gender','phone','opening'].includes(q.key)){
+      const issues=publicRequiredKeys(state.patient,state.selected.length,publicClinicalCount(),true);
+      return !issues.includes(q.key==='opening'?'chief':q.key);
+    }
+    const value=obj(q.collection,q.id)?.[q.key];
+    const nonblank=v=>Array.isArray(v)?v.some(nonblank):String(v??'').trim().length>0;
+    return nonblank(value);
+  }
+  function publicMissing(){return publicQuestions.filter(q=>!answeredPublicQuestion(q));}
+  function refreshPublicProgress(){
+    if(!compactPublic||!$id('wizardSteps'))return;
+    const bar=$id('rlCaseProgress');if(!bar)return;
+    const missing=publicMissing(), total=publicQuestions.length, done=total-missing.length;
+    const pct=total?Math.round(done*100/total):0;
+    const bn=n=>n.toLocaleString('bn-BD');
+    bar.querySelector('progress').max=Math.max(total,1);bar.querySelector('progress').value=done;
+    bar.querySelector('[data-progress-text]').textContent=uiText(`${bn(pct)}% · ${bn(done)}/${bn(total)} উত্তর`,`${pct}% · ${done}/${total} answers`);
+    for(const step of root.querySelectorAll('.case-accordion[data-step]')){
+      const n=Number(step.dataset.step); const all=publicQuestions.filter(q=>q.step===n), left=missing.filter(q=>q.step===n).length;
+      let badge=step.querySelector('.rl-section-status');
+      if(!badge){badge=document.createElement('small');badge.className='rl-section-status';step.querySelector('.case-section-caret')?.before(badge);}
+      badge.textContent=all.length?(left?uiText(`${bn(left)}টি বাকি`,`${left} left`):uiText('সম্পূর্ণ','Complete')):uiText('ঐচ্ছিক','Optional');badge.dataset.complete=String(!left);
+    }
+    if(bar.dataset.review==='1'){
+      const left=new Set(missing.map(q=>q.address));
+      for(const el of root.querySelectorAll('[data-entry],[data-choice]')){
+        const wrap=el.closest(el.hasAttribute('data-choice')?'.qgroup':'.input-field');
+        if(!wrap)continue;
+        wrap.classList.toggle('rl-answer-missing',left.has(questionAddress(el)));
+      }
+    }
+  }
+  function publicClinicalCount(){return Math.max(0,meaningfulCaseAnswerCount()-(String(state.patient?.opening??'').trim()?1:0));}
+  function currentPublicRequiredIssues(){
+    return publicRequiredKeys(state.patient,state.selected.length,publicClinicalCount(),$id('rlOnlineConsent')?.checked===true);
+  }
+  function markPublicRequiredFields(){
+    if(!compactPublic)return;
+    const consent=$id('rlOnlineConsent');
+    if(consent){consent.required=true;consent.setAttribute('aria-required','true');consent.closest('label')?.setAttribute('data-rl-required','consent');}
+    const notice=$id('rlRequiredNotice');
+    const issues=publicRequiredAttempted?currentPublicRequiredIssues():[];
+    for(const f of root.querySelectorAll('[data-rl-required]')){
+      const invalid=issues.includes(f.dataset.rlRequired);
+      f.classList.toggle('rl-required-invalid',invalid);
+      for(const input of f.querySelectorAll('input,textarea')){if(invalid)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');}
+    }
+    if(notice){
+      const labels={name:'পূর্ণ নাম',age:'বয়স',gender:'লিঙ্গ',phone:'সঠিক মোবাইল নম্বর',chief:'প্রধান অভিযোগ',consent:'তথ্য পাঠানোর সম্মতি'};
+      notice.hidden=!issues.length;
+      notice.textContent=issues.length?'আবশ্যক তথ্য পূরণ করুন: '+issues.map(k=>labels[k]).join(' · '):'';
+    }
+  }
+  function requirePublicFields(){
+    const issues=currentPublicRequiredIssues();
+    if(!issues.length)return true;
+    publicRequiredAttempted=true;
+    const key=issues[0];
+    if(key!=='consent'&&!openSteps.has(0)){openSteps.add(0);drawWizard();}
+    markPublicRequiredFields();
+    const wrap=root.querySelector('[data-rl-required="'+key+'"]');
+    if(wrap){wrap.scrollIntoView({block:'center',behavior:'smooth'});wrap.querySelector('input,textarea,button')?.focus({preventScroll:true});}
+    return false;
+  }
+  function ensurePublicProgress(){
+    if(!compactPublic||$id('rlCaseProgress'))return;
+    const box=document.createElement('section');box.id='rlCaseProgress';box.className='rl-case-progress';
+    box.innerHTML='<div id="rlRequiredNotice" class="rl-required-notice" hidden role="alert"></div><div class="rl-progress-line"><strong>কেস টেকিং অগ্রগতি</strong><small data-progress-text></small></div><progress aria-label="কেস টেকিং অগ্রগতি" max="100" value="0"></progress><div class="rl-question-actions"><button type="button" data-rl-expand="1">সব প্রশ্ন খুলুন</button><button type="button" data-rl-expand="0">সব প্রশ্ন বন্ধ করুন</button></div>';
+    $id('wizardSteps').before(box);
+    applyPublicLanguage();
+  }
+  function setPublicQuestionsExpanded(on){
+    if(!compactPublic)return;
+    openSteps.clear();
+    if(on){
+      hybridSteps.forEach((_,i)=>openSteps.add(i));
+      // Same as opening each optional general module by hand; do not drop answers.
+      state.generalModules=[...new Set([...state.generalModules,...window.RogilipiExpandedGenerals.allModules])];
+    }
+    drawWizard();
+    if(on){
+      for(const detail of root.querySelectorAll('details'))detail.open=true;
+      refreshOpen();
+      queueDraftSave();
+    }else{
+      activeOpen.clear();
+    }
+  }
+  function openPublicQuestion(q){
+    if(!q)return;
+    openSteps.add(q.step);drawWizard();
+    const el=[...root.querySelectorAll('[data-entry],[data-choice]')].find(e=>questionAddress(e)===q.address);
+    if(el){for(let p=el.parentElement;p&&p!==root;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true});}
+  }
+  function confirmPublicSubmission(){
+    if(!compactPublic)return transferToPrescription();
+    if(!requirePublicFields())return;
+    // The six fundamentals are now complete; only remaining clinical questions may be skipped.
+    const missing=publicMissing();if(!missing.length)return transferToPrescription();
+    if($id('rlIncompleteDialog'))return;
+    const dialog=document.createElement('dialog');dialog.id='rlIncompleteDialog';dialog.className='rl-incomplete-dialog';dialog.setAttribute('aria-labelledby','rlIncompleteTitle');
+    dialog.innerHTML='<h3 id="rlIncompleteTitle">⚠ অসম্পূর্ণ কেস টেকিং</h3><p>অসম্পূর্ণ তথ্য সঠিক রোগ নির্ণয় ও যথাযথ চিকিৎসা পরিকল্পনায় বাধা সৃষ্টি করতে পারে।</p><div class="rl-incomplete-buttons"><button type="button" data-review class="rl-review-button" autofocus>উত্তর সম্পূর্ণ করুন</button><button type="button" data-continue class="rl-continue-button">তবুও সাবমিট করুন</button></div>';
+    document.body.append(dialog);
+    const close=()=>{dialog.close();dialog.remove();};
+    dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
+    dialog.querySelector('[data-review]').addEventListener('click',()=>{close();$id('rlCaseProgress').dataset.review='1';openPublicQuestion(missing[0]);});
+    dialog.querySelector('[data-continue]').addEventListener('click',()=>{close();void transferToPrescription();});
+    if(publicLang==='en'){dialog.querySelector('h3').textContent='Incomplete case';dialog.querySelector('p').textContent='Incomplete information may affect diagnosis and treatment planning.';dialog.querySelector('[data-review]').textContent='Complete answers';dialog.querySelector('[data-continue]').textContent='Submit anyway';}
+    dialog.showModal();
+  }
+  function applyPublicLanguage(){
+    if(!compactPublic)return;
+    const labels=[['.rl-intake-guide>summary span','📖 কেস টেকিং নির্দেশিকা','📖 Case Taking Guide'],['.search-top h2','🔎 রোগ বা উপসর্গ খুঁজুন','🔎 Search diseases or symptoms'],['.search-top small','বিভাগের নাম দিয়েও খুঁজতে পারবেন','Search by category too'],['#resetSearch','↻ সব দেখুন','↻ Show all'],['.section-title h2','রোগ ও উপসর্গ নির্বাচন','Select diseases or symptoms'],['.section-title p','ক্যাটাগরিতে চাপ দিন, তারপর রোগের নাম বেছে নিন।','Choose a category, then select a condition.'],['.rl-progress-line strong','কেস টেকিং অগ্রগতি','Case progress'],['[data-rl-expand="1"]','সব প্রশ্ন খুলুন','Open all questions'],['[data-rl-expand="0"]','সব প্রশ্ন বন্ধ করুন','Close all questions']];
+    for(const [selector,bn,en] of labels){const el=document.querySelector(selector);if(el)el.textContent=uiText(bn,en);}
+    const search=$id('search');if(search)search.placeholder=uiText('যেমন: মাথাব্যথা, কাশি, প্যানিক অ্যাটাক...','e.g. headache, cough, panic attack...');
+    for(const btn of document.querySelectorAll('[data-rl-lang]'))btn.setAttribute('aria-pressed',String(btn.dataset.rlLang===publicLang));
+    const help=$id('rlLanguageNote');if(help)help.hidden=publicLang!=='en';
+    for(const el of document.querySelectorAll('.rl-guide-bn'))el.hidden=publicLang==='en';
+    for(const el of document.querySelectorAll('.rl-guide-en'))el.hidden=publicLang!=='en';
+    refreshPublicProgress();
+  }
   function drawWizard() {
     const host=$id('wizardSteps');
     // Keep the user's place while option chips rerender; do not scroll to page top.
@@ -1091,12 +1290,16 @@
     const pages=[patientStep,stepComplaints,physicalStep,mentalStep,reportStep];
     state.step=Math.max(0,Math.min(state.step,steps.length-1));
     const icons=['♙','✚','◇','♡','▤'];
-    if(window.RogilipiCaseView)window.RogilipiCaseView.wizard(host,steps.map((title,i)=>({title,icon:icons[i],opened:openSteps.has(i),html:openSteps.has(i)?pages[i]():''})));
+    const publicPages=compactPublic?pages.map(page=>page()):null;
+    if(publicPages)publicQuestions=collectPublicQuestions(publicPages);
+    const pageHtml=i=>publicPages?publicPages[i]:pages[i]();
+    if(window.RogilipiCaseView)window.RogilipiCaseView.wizard(host,steps.map((title,i)=>({title,icon:icons[i],opened:openSteps.has(i),html:openSteps.has(i)?pageHtml(i):''})));
     else host.innerHTML=steps.map((title,i)=>{
       const opened=openSteps.has(i);
-      return `<section class="case-accordion ${opened?'active':''}" data-step="${i}"><button type="button" data-jump="${i}" class="case-accordion-toggle" aria-controls="case-section-${i}" aria-expanded="${opened}"><span class="case-section-number" aria-hidden="true">${icons[i]}</span><span class="case-section-title">${html(title)}</span><span class="case-section-caret" aria-hidden="true">${opened?'⌃':'⌄'}</span></button>${opened?`<div id="case-section-${i}" class="wizard-body case-accordion-content">${pages[i]()}</div>`:''}</section>`;
+      return `<section class="case-accordion ${opened?'active':''}" data-step="${i}"><button type="button" data-jump="${i}" class="case-accordion-toggle" aria-controls="case-section-${i}" aria-expanded="${opened}"><span class="case-section-number" aria-hidden="true">${icons[i]}</span><span class="case-section-title">${html(title)}</span><span class="case-section-caret" aria-hidden="true">${opened?'⌃':'⌄'}</span></button>${opened?`<div id="case-section-${i}" class="wizard-body case-accordion-content">${pageHtml(i)}</div>`:''}</section>`;
     }).join('');
     $id('wizardHeading').textContent='সম্পূর্ণ কেস টেকিং';
+    if(compactPublic){ensurePublicProgress();refreshPublicProgress();markPublicRequiredFields();}
     const note=$id('caseCurrentSection');if(note)note.textContent='';
     if(scroller){
       const replacement=anchorKey?[...root.querySelectorAll('[data-part]')].find(x=>x.dataset.part===anchorKey):
@@ -1135,6 +1338,7 @@
   }
   function showWizard(preselected,restored=null) {
     if(publicCase)restored=null;
+    publicRequiredAttempted=false;
     const wasOpen=isWizardOpen();
     focusedBeforeOpen=document.activeElement;
     if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
@@ -1155,6 +1359,7 @@
     activeOpen.clear();openSteps.clear();openSteps.add(0);openSteps.add(1);remoteAttemptedFor=null;
     if(!restored && preselected && byId.has(preselected)){state.selected.push(preselected);state.complaints[preselected]={};}
     if(!restored && state.selected.length)state.generalModules=[...new Set([...state.generalModules,...window.RogilipiExpandedGenerals.suggest(state.selected.map(id=>byId.get(id)?.name||''))])];
+    if(compactPublic)$id('rlCaseProgress')?.remove();
     window.RogilipiCaseView?.dispose($id('wizardSteps'));
     if(window.RogilipiCaseView)window.RogilipiCaseView.shell(root,publicCase);
     else root.innerHTML=`<header class="wizard-head"><div><small>CASE TAKING</small><h2 id="wizardHeading">রোগীর পরিচয়</h2></div><button type="button" class="wizard-close" id="wizardClose" aria-label="ফর্ম বন্ধ করুন">×</button></header>
@@ -1214,7 +1419,7 @@
     const customName=$id('search').value.trim().slice(0,160);
     if(customName&&!all.some(x=>x.name.toLocaleLowerCase('bn')===term))$id('catalog').insertAdjacentHTML('afterbegin',`<button type="button" class="primary custom-catalog" data-custom-open="${html(customName)}">＋ ${html(customName)} — Case Taking</button>`);
     }
-    $id('resultCount').textContent=`${matches.length} / ${all.length}টি রোগ ও উপসর্গ`;
+    $id('resultCount').textContent=compactPublic?'':`${matches.length} / ${all.length}টি রোগ ও উপসর্গ`;
     $id('empty').style.display=matches.length?'none':'block';
     $id('totalCount').textContent=String(all.length);
   }
@@ -1294,6 +1499,7 @@
     if(resultHost&&window.RogilipiCaseView){window.RogilipiCaseView.success(resultHost,publicCase);}
     else if(resultHost){resultHost.innerHTML=`<div class="rl-submit-success" role="status"><h2 tabindex="-1" id="rlSuccessHeading">কেস সফলভাবে জমা হয়েছে।</h2><p>${publicCase?'আপনার কেস চিকিৎসকের Online Inbox-এ জমা হয়েছে।':'কেস Doctor Inbox-এ সংরক্ষিত হয়েছে। প্রয়োজনে নিচের বাটন দিয়ে প্রেসক্রিপশন খুলুন।'}</p><button type="button" id="rlNewCase" class="primary">${publicCase?'আবার কেস টেকিং করুন':'প্রেসক্রিপশন খুলুন'}</button></div>`;}
     const footer=root.querySelector('.wizard-foot');if(footer)footer.hidden=true;
+    const progress=$id('rlCaseProgress');if(progress)progress.hidden=true;
     if(publicCase){state.patient={};state.selected=[];state.complaints={};state.physical={};state.mental={};state.menstrual={};state.hybrid=emptyHybrid();state.generalModules=[];}
     root.scrollTop=0;
     $id('rlSuccessHeading')?.focus();
@@ -1302,6 +1508,7 @@
   }
   async function transferToPrescription() {
     if(transferBusy || submittedDraftId===state.draftId)return;
+    if(compactPublic&&!requirePublicFields())return;
     transferBusy=true;
     const submitButton=root.querySelector('[data-action="send-to-rx"]');if(submitButton)submitButton.disabled=true;
     try {
@@ -1373,6 +1580,7 @@
         const {patient,selected,customConditions,complaints,physical,menstrual,mental,generalModules}=full;
         const conversation=full.hybrid.conversation;
         const payload=window.RogilipiCaseView?.business?window.RogilipiCaseView.business.publicPayload(state.draftId,full,selectionNames,questionLabels):{requestId:state.draftId,consent:true,version:'shared-case-v1',snapshot:{patient,selected,customConditions,complaints,physical,menstrual,mental,generalModules,hybrid:{answers:full.hybrid.answers,conversation:conversation?{messages:conversation.messages}:null}},labels:{selected:selectionNames,questions:questionLabels}};
+        if(compactPublic)payload.formPolicy='required-identity-v2';
         if((window.navigator?.onLine===false||/(?:^|[?&])doctor=1(?:&|$)/.test(window.location?.search||''))&&window.RogilipiOfflineQueue){
           const saved=await window.RogilipiOfflineQueue.save(payload);
           if(saved){submittedDraftId=state.draftId;showWizard(null);window.alert('কেস এনক্রিপ্ট করে ডিভাইসে রাখা হয়েছে। এখনো Online Inbox-এ জমা হয়নি। হোম পেজের অপেক্ষমাণ কেস থেকে সিঙ্ক করুন।');if(/(?:^|[?&])doctor=1(?:&|$)/.test(window.location?.search||''))window.location.assign('/offline-doctor/');}
@@ -1416,7 +1624,7 @@
     if(publicCase&&name!=='send-to-rx')return;
     if(name==='gemini'){window.RogilipiGemini.show(geminiDraftPrompt());return;}
     const text=serialize();
-    if(name==='send-to-rx') { transferToPrescription(); return; }
+    if(name==='send-to-rx') { if(compactPublic)confirmPublicSubmission();else transferToPrescription(); return; }
     if(name==='save-draft') {
       state.saveOnDevice=true;const toggle=$id('autoSaveToggle');if(toggle)toggle.checked=true;
       void saveDraft(false);
@@ -1438,7 +1646,8 @@
 
   // Event delegation keeps the old Site completely separate from the new case form.
   root.addEventListener('input',e=>{
-    if(e.target.matches('[data-entry]'))saveAnswer(e.target);
+    if(e.target.matches('[data-entry]')){saveAnswer(e.target);if(compactPublic){refreshPublicProgress();markPublicRequiredFields();}}
+    if(compactPublic&&e.target.id==='rlOnlineConsent')markPublicRequiredFields();
     if(e.target.matches('[data-ai-answer]')){state.hybrid.answers[e.target.dataset.aiAnswer]=e.target.value;queueDraftSave();}
     if(e.target.matches('[data-ai-note]')){state.hybrid.notes=e.target.value;queueDraftSave();}
     if(e.target.hasAttribute('data-file-meta')&&e.target.dataset.fileMeta==='note'){
@@ -1448,6 +1657,7 @@
     if(e.target.id==='caseSearch')renderSearchResults(e.target.value);
   });
   root.addEventListener('change',event=>{
+    if(compactPublic&&event.target.id==='rlOnlineConsent')markPublicRequiredFields();
     if(event.target.matches('[data-v6-module]')){
       const c=state.hybrid.conversation;
       if(!c)return;
@@ -1478,6 +1688,8 @@
   root.addEventListener('click',async e=>{
     const button=e.target.closest('button');if(!button)return;
     if(button.id==='wizardClose')return confirmWizardExit();
+    if(compactPublic&&button.hasAttribute('data-rl-shortcut')){obj(button.dataset.collection,button.dataset.id)[button.dataset.key]=button.dataset.rlShortcut;drawWizard();return;}
+    if(compactPublic&&button.hasAttribute('data-rl-expand')){setPublicQuestionsExpanded(button.dataset.rlExpand==='1');return;}
     if(button.hasAttribute('data-v9-load-patient')){
       if(publicCase)return;
       const master=window.RogilipiMaster?.get(button.dataset.v9LoadPatient);
@@ -1578,9 +1790,9 @@
     if(button.hasAttribute('data-choice')){
       const collection=button.dataset.collection,id=button.dataset.id,key=button.dataset.key,option=button.dataset.option;
       const model=obj(collection,id),value=selected(collection,id,key);
-      if(window.RogilipiCaseView?.business?.nextChoice)model[key]=window.RogilipiCaseView.business.nextChoice(value,option,button.dataset.many==='1');
+      if(!compactPublic&&window.RogilipiCaseView?.business?.nextChoice)model[key]=window.RogilipiCaseView.business.nextChoice(value,option,button.dataset.many==='1');
       else if(button.dataset.many==='1') {
-        const abstentions=['জানি না','প্রযোজ্য নয়','উত্তর দিতে চাই না','কোনো লক্ষণ নেই','বিশেষ কিছু নেই','বিশেষ পরিবর্তন নেই','বিশেষ অসুবিধা নেই','বিশেষ প্রভাব নেই','উপসর্গ নেই','পূর্বলক্ষণ নেই','স্বাভাবিক'];
+        const abstentions=[...(compactPublic?['নেই']:[]),'জানি না','প্রযোজ্য নয়','উত্তর দিতে চাই না','কোনো লক্ষণ নেই','বিশেষ কিছু নেই','বিশেষ পরিবর্তন নেই','বিশেষ অসুবিধা নেই','বিশেষ প্রভাব নেই','উপসর্গ নেই','পূর্বলক্ষণ নেই','স্বাভাবিক'];
         if(value.includes(option)) model[key]=value.filter(x=>x!==option);
         else if(abstentions.some(x=>option===x||option.startsWith(x+' —'))) model[key]=[option];
         else model[key]=[...value.filter(x=>!abstentions.some(y=>x===y||x.startsWith(y+' —'))),option];
@@ -1623,6 +1835,7 @@
       host.removeAttribute('data-lazy-general');
       const count=detail.querySelector('summary small');if(count)count.textContent='0/'+items.length+' উত্তর';
     }
+    if(compactPublic){publicQuestions=collectPublicQuestions([patientStep(),stepComplaints(),physicalStep(),mentalStep()]);refreshPublicProgress();}
     queueDraftSave();
   },true);
   const catalog=$id('catalog');
@@ -1647,11 +1860,13 @@
   // Legacy click handlers call these bindings; overriding avoids the original minimal 3-fieldset form.
   openCase=(categoryIndex,problem='')=>showWizard(all.find(item=>item.ci===categoryIndex&&item.name===problem)?.id || all.find(item=>item.ci===categoryIndex)?.id);
   draw=renderCatalog;
-  const heading=document.querySelector('.section-title h2');if(heading)heading.textContent='১৯০টি সাধারণ রোগ ও উপসর্গ';
+  const heading=document.querySelector('.section-title h2');if(heading)heading.textContent=compactPublic?'রোগ ও উপসর্গ নির্বাচন':'১৯০টি সাধারণ রোগ ও উপসর্গ';
   const desc=document.querySelector('.section-title p');if(desc)desc.textContent='ক্যাটাগরিতে চাপ দিন, তারপর রোগের নাম বেছে নিন।';
   const intro=document.querySelector('.hero .intro');if(intro)intro.textContent='২২টি স্বাস্থ্য বিভাগ · ১৯০টি রোগ ও উপসর্গ।';
   const demo=document.querySelector('.demo');if(demo)demo.textContent='✦ CASE TAKING ONLY';
+  if(compactPublic){document.body.classList.add('rl-compact-public');for(const btn of document.querySelectorAll('[data-rl-lang]'))btn.addEventListener('click',()=>{publicLang=btn.dataset.rlLang==='en'?'en':'bn';applyPublicLanguage();});}
   renderCatalog();
+  if(compactPublic)applyPublicLanguage();
   const editPatientId=new URLSearchParams(location.search).get('editPatient');
   if(!publicCase&&editPatientId){
     void (async()=>{

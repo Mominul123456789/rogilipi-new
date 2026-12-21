@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" translate="no" class="notranslate">
 <head>
 <meta name="rl-case-mode" content="public">
+<meta name="google" content="notranslate">
 <meta name="robots" content="noindex,nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -101,7 +102,53 @@
   <link rel="stylesheet" href="./case-engine.css?v=submit4">
 <link rel="stylesheet" href="./v4.css?v=1010">
 <link rel="stylesheet" href="./hybrid-ai.css?v=1010">
-<link rel="stylesheet" href="../assets/v9-theme.css?v=1010"><link rel="stylesheet" href="./v10-ui.css?v=1010"><link rel="stylesheet" href="/pwa/nav.css"><link rel="manifest" href="/pwa/manifest.webmanifest"><meta name="theme-color" content="#092f27"><link rel="stylesheet" href="/assets/premium-v6.css?v=6-smart-controls1"></head>
+<link rel="stylesheet" href="../assets/v9-theme.css?v=1010"><link rel="stylesheet" href="./v10-ui.css?v=1010"><link rel="stylesheet" href="/pwa/nav.css"><link rel="manifest" href="/pwa/manifest.webmanifest"><meta name="theme-color" content="#092f27"><link rel="stylesheet" href="/assets/premium-v6.css?v=6-smart-controls1"><style>
+body.rl-compact-public .hero{display:none!important}body.rl-compact-public .rl-public-intro{display:block!important;margin:0 0 12px}body.rl-compact-public #resultCount{display:none}body.rl-compact-public .searchfoot{justify-content:flex-end}body.rl-compact-public .dept-count{display:none!important}
+.rl-language-row{display:flex;justify-content:flex-end;gap:3px;margin:0 0 6px}.rl-language-row button{border:1px solid #84a897;background:#155a49;color:#fff;border-radius:6px;padding:4px 10px;font-size:12px;min-height:32px}.rl-language-row button[aria-pressed=true]{background:#e4c17a;color:#183c32;border-color:#e4c17a}#rlLanguageNote{display:block;font-size:12px;color:#d6e6db;margin-bottom:5px}#rlLanguageNote[hidden],.rl-guide-en[hidden],.rl-guide-bn[hidden]{display:none!important}.rl-intake-guide{background:linear-gradient(145deg,#165b49,#084a3c);border:1px solid #7aa997;border-radius:13px;color:#e9f3ed;overflow:hidden}.rl-intake-guide>summary{padding:11px 14px;min-height:44px;cursor:pointer;font-weight:700;color:#efd18b}.rl-intake-guide ol{padding:0 24px 10px 32px;margin:4px 0 8px;font-size:14px}.rl-intake-guide li{margin:4px 0}
+/* Public instruction guide: compact while closed, readable when expanded. */
+.rl-intake-guide .rl-guide-body{padding:3px 14px 10px;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
+.rl-intake-guide h3{color:#efd18b;font-size:15px;line-height:1.5;margin:6px 0 8px}
+.rl-intake-guide p{color:#eef5ef;font-size:14px;line-height:1.65;margin:5px 0 10px}
+.rl-intake-guide ol.rl-guide-steps{margin:10px 0;padding:10px 0 0;list-style:none;counter-reset:rlguide;border-top:1px solid #628b7c}
+.rl-intake-guide .rl-guide-steps>li{position:relative;counter-increment:rlguide;padding:7px 0 4px 29px;margin:0 0 6px}
+.rl-intake-guide .rl-guide-steps>li::before{content:counter(rlguide);position:absolute;left:0;top:8px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#efd18b;color:#173c30;font-size:12px;font-weight:800}
+.rl-intake-guide .rl-guide-steps strong{color:#f4d58c;font-size:15px}
+.rl-intake-guide .rl-guide-flow{background:#174d40;padding:6px 8px;border-radius:6px;color:#f4d58c;font-weight:600;font-size:13px}
+.rl-intake-guide .rl-guide-emergency{color:#ffe1af;font-weight:700}
+.rl-intake-guide .rl-guide-privacy,.rl-intake-guide .rl-guide-emergency{border-top:1px solid #628b7c;padding-top:10px}
+.rl-intake-guide .rl-guide-links{padding:10px 14px 12px;border-top:1px solid #628b7c;display:grid;gap:8px}
+.rl-intake-guide .rl-guide-link{min-height:40px;display:grid;grid-template-columns:22px minmax(0,1fr) 14px;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;line-height:1.4;border:1px solid #ffffff35;box-shadow:0 2px 5px #00291a44;max-width:100%;overflow-wrap:anywhere}
+.rl-intake-guide .rl-guide-website{background:#eac778;color:#173c30}
+.rl-intake-guide .rl-guide-facebook{background:#1858a5;color:#fff}
+.rl-intake-guide .rl-guide-whatsapp{background:#197548;color:#fff}
+.rl-intake-guide .rl-guide-facebook-icon{font-size:22px;font-weight:800;text-align:center;line-height:1}
+.rl-intake-guide .rl-guide-link:focus-visible{outline:3px solid #f5da9f;outline-offset:2px}
+.rl-intake-guide .rl-guide-signoff{text-align:center;color:#f1dfad;font-size:12px;margin:4px 0 0}
+
+.rl-case-progress{padding:10px 12px;background:#e1f1e8;border:1px solid #b7d5c8;color:#174d40;flex-shrink:0}.rl-progress-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.rl-case-progress progress{display:block;accent-color:#168b65;width:100%;height:12px;margin:5px 0}.rl-question-actions{display:flex;gap:8px}.rl-question-actions button,.rl-answer-shortcuts button{border:1px solid #92b5a4;border-radius:8px;background:#fff;color:#174d40;font-weight:600;font-size:12px;min-height:36px;padding:6px 10px}.rl-section-status{margin-left:auto;font-size:11px;color:#ad5424;white-space:nowrap}.rl-section-status[data-complete=true]{color:#168b65}.rl-answer-shortcuts{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.rl-answer-missing{outline:2px solid #bc4a43!important;outline-offset:2px;border-radius:8px}.rl-incomplete-dialog{max-width:min(440px,calc(100% - 30px));border:1px solid #a6bba9;border-radius:16px;padding:16px;background:#073e33;color:#f0f9f3;box-shadow:0 12px 48px #0007}.rl-incomplete-dialog::backdrop{background:#001c16ae}.rl-incomplete-dialog h3{margin:0;color:#e9cc83;font-size:19px}.rl-incomplete-dialog p{margin:8px 0 15px;font-size:14px;line-height:1.5}.rl-incomplete-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rl-incomplete-buttons button{border:0;border-radius:9px;min-height:44px;font-size:13px;padding:7px;font-weight:700;line-height:1.4}.rl-review-button{background:#168b65;color:white}.rl-continue-button{background:#e4c17a;color:#153d32}@media(max-width:320px){.rl-incomplete-buttons{grid-template-columns:1fr}.rl-section-status{white-space:normal}}
+
+body.rl-compact-public .rl-patient-identity .input-field{margin:0 0 13px}
+body.rl-compact-public .rl-identity-heading{display:flex;justify-content:space-between;gap:6px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+body.rl-compact-public .rl-identity-heading h3{margin:0}
+body.rl-compact-public .rl-identity-heading small{font-size:11px;color:#5b7768}
+body.rl-compact-public .rl-required-star,body.rl-compact-public [data-rl-required].input-field>span:first-child::after,body.rl-compact-public .rl-required-choice .qtitle::after,body.rl-compact-public .rl-submit-consent[data-rl-required]::after{color:#b12832;font-weight:800}
+body.rl-compact-public [data-rl-required].input-field>span:first-child::after,body.rl-compact-public .rl-required-choice .qtitle::after,body.rl-compact-public .rl-submit-consent[data-rl-required]::after{content:' *'}
+body.rl-compact-public .rl-patient-measurements{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.45fr) minmax(0,1fr);gap:7px;align-items:start}
+body.rl-compact-public .rl-patient-measurements>.input-field,body.rl-compact-public .rl-height-group{min-width:0}
+body.rl-compact-public .rl-patient-measurements .input-field>span:first-child,body.rl-compact-public .rl-height-title{font-size:12px;font-weight:700;line-height:1.35;min-height:18px;margin-bottom:5px;color:#225b42}
+body.rl-compact-public .rl-patient-measurements .input-field input{min-height:42px;padding:8px 5px;font-size:13px;border-radius:8px;width:100%;max-width:100%;min-width:0}
+body.rl-compact-public .rl-height-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+body.rl-compact-public .rl-height-pair .input-field>span:first-child{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.rl-compact-public .rl-patient-measurements input[type=number]{appearance:textfield;-moz-appearance:textfield}
+body.rl-compact-public .rl-patient-measurements input[type=number]::-webkit-inner-spin-button,body.rl-compact-public .rl-patient-measurements input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+body.rl-compact-public .rl-patient-identity .input-field small{font-size:12px;line-height:1.4;margin-bottom:4px}
+body.rl-compact-public .rl-required-notice{border:1px solid #d49a9d;background:#fff1f1;color:#7c2028;font-weight:650;padding:7px 9px;border-radius:7px;font-size:12px;margin-bottom:6px}
+body.rl-compact-public .rl-required-notice[hidden]{display:none!important}
+body.rl-compact-public .rl-required-invalid{outline:2px solid #b52e39!important;outline-offset:2px;border-radius:7px}
+body.rl-compact-public .rl-required-invalid input,body.rl-compact-public .rl-required-invalid textarea{border-color:#b52e39!important}
+@media(max-width:360px){body.rl-compact-public .rl-patient-measurements{gap:4px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.9fr)}body.rl-compact-public .rl-patient-measurements .input-field input{font-size:12px;padding:7px 3px}}
+</style>
+</head>
 <body data-rl-page="case"><div id="react-nav"></div>
   <header class="hero">
     <div class="wrap">
@@ -116,6 +163,46 @@
     </div>
   </header>
   <main class="wrap main">
+    <div class="rl-public-intro" hidden><div class="rl-language-row" role="group" aria-label="Interface language"><button type="button" data-rl-lang="bn" aria-pressed="true">বাংলা</button><button type="button" data-rl-lang="en" aria-pressed="false">EN</button></div><small id="rlLanguageNote" hidden>English interface preview · clinical questions retain their original language.</small><details class="rl-intake-guide"><summary><span>📖 কেস টেকিং নির্দেশিকা</span></summary>
+<div class="rl-guide-body rl-guide-bn" lang="bn">
+  <h3>📢 বিশেষ অনুরোধ</h3>
+  <p>সম্পূর্ণ নির্দেশনাটি মনোযোগ দিয়ে পড়ুন। কিছুটা সময় ও কষ্ট হলেও ধৈর্যসহকারে সব প্রযোজ্য প্রশ্নের যথাসম্ভব সঠিক ও বিস্তারিত উত্তর দিন। কোনো প্রশ্ন অপ্রয়োজনীয় মনে করে এড়িয়ে যাবেন না কিংবা অনুমান করে উত্তর দেবেন না। আপনার কাছে গুরুত্বহীন মনে হওয়া তথ্যও চিকিৎসকের মূল্যায়নের জন্য গুরুত্বপূর্ণ হতে পারে।</p>
+  <ol class="rl-guide-steps">
+    <li><strong>প্রধান রোগ নির্বাচন</strong><p>সার্চ বক্স অথবা সংশ্লিষ্ট ক্যাটাগরি থেকে রোগ নির্বাচন করুন। তালিকায় না থাকলে ‘অন্যান্য রোগ’ অংশে সমস্যার বিবরণ লিখুন।</p></li>
+    <li><strong>রোগীর পরিচিতি</strong><p>নাম, বয়স, লিঙ্গ ও অন্যান্য তথ্য সঠিকভাবে পূরণ করুন। সচল মোবাইল নম্বর দিন; সম্ভব হলে WhatsApp অথবা imo চালু রয়েছে এমন নম্বর ব্যবহার করুন।</p></li>
+    <li><strong>প্রশ্নের বিভাগ ও উত্তর</strong><p>বিভাগের শিরোনাম অথবা ▼ চিহ্নে চাপ দিন। ‘সব প্রশ্ন খুলুন’ বাটন দিয়েও সব বিভাগ একসঙ্গে খুলতে পারবেন।</p><p class="rl-guide-flow">বিভাগ খুলুন → প্রশ্ন পড়ুন → উত্তর দিন।</p><p>উপযুক্ত উত্তর নির্বাচন করুন। কোনো উত্তর না মিললে ‘অন্যান্য’ অপশনে বিস্তারিত লিখুন। জানা না থাকলে ‘জানি না’ নির্বাচন করুন।</p></li>
+    <li><strong>সঠিক তথ্য প্রদান</strong><p>রোগসংক্রান্ত প্রশ্নের উত্তর প্রধান সমস্যাকে কেন্দ্র করে দিন—কোথায়, কখন, কীভাবে হয় এবং কীসে বাড়ে বা কমে। ক্ষুধা, পিপাসা, ঘুম, ঘাম ও মানসিক অবস্থাসহ সাধারণ প্রশ্নের উত্তর নিজের স্বাভাবিক অবস্থার ভিত্তিতে দিন। অসুস্থতাজনিত পরিবর্তনও উল্লেখ করুন।</p></li>
+    <li><strong>মেডিকেল রিপোর্ট</strong><p>পূর্বের চিকিৎসা, ব্যবহৃত ওষুধ, প্রেসক্রিপশন ও পরীক্ষার রিপোর্ট থাকলে প্রদান করুন।</p></li>
+    <li><strong>যাচাই ও সাবমিট</strong><p>সব বিভাগের প্রযোজ্য প্রশ্নের উত্তর দিন। তথ্য যাচাই করে সম্মতিপত্র পড়ুন এবং সম্মত হলে টিক দিয়ে সাবমিট করুন। অসম্পূর্ণ প্রশ্নগুলো অ্যাপ দেখিয়ে দেবে। বাধ্যতামূলক তথ্য পূরণ করার পর প্রয়োজনে অসম্পূর্ণ কেসও জমা দেওয়া যাবে।</p></li>
+    <li><strong>ডিজিটাল প্রেসক্রিপশন</strong><p>চিকিৎসক কেস পর্যালোচনা করে প্রয়োজন অনুযায়ী চিকিৎসা পরামর্শ ও ডিজিটাল প্রেসক্রিপশন WhatsApp-এর মাধ্যমে অথবা সরাসরি প্রদান করবেন।</p></li>
+  </ol>
+  <p class="rl-guide-privacy">🔒 ব্যক্তিগত ও চিকিৎসাসংক্রান্ত তথ্য নির্ধারিত ফর্মে দিন।</p>
+  <p class="rl-guide-emergency">⚠ জরুরি শারীরিক সমস্যায় নিকটস্থ হাসপাতালে যোগাযোগ করুন।</p>
+</div>
+<div class="rl-guide-body rl-guide-en" lang="en" hidden>
+  <h3>📢 Important request</h3>
+  <p>Read this guide carefully. Take your time to answer all applicable questions as accurately and fully as possible. Do not skip information because it seems unimportant or guess an answer. Even small details may matter to the clinician's assessment.</p>
+  <ol class="rl-guide-steps">
+    <li><strong>Select the main complaint</strong><p>Search for a condition or choose one from its category. If it is not listed, describe it in the Other Conditions section.</p></li>
+    <li><strong>Patient details</strong><p>Enter the correct name, age, gender and other details. Provide an active phone number, preferably one with WhatsApp or imo.</p></li>
+    <li><strong>Questions and answers</strong><p>Tap a section heading or the arrow to open it. Use Open all questions to expand the sections together. Select the appropriate answer, use Other to describe an unmatched symptom, or choose I do not know when unsure.</p></li>
+    <li><strong>Accurate information</strong><p>Describe where, when and how your main problem occurs, and what makes it better or worse. Answer general questions about appetite, thirst, sleep, sweating and mental state based on your usual condition, and mention changes during illness.</p></li>
+    <li><strong>Medical reports</strong><p>Provide previous treatment details, medicines, prescriptions and relevant reports if available.</p></li>
+    <li><strong>Review and submit</strong><p>Answer all applicable questions, check the information, read the consent statement and tick it if you agree. Missing questions will be indicated. You may submit an incomplete case after filling all required fields.</p></li>
+    <li><strong>Digital prescription</strong><p>The clinician reviews your case and provides advice and a digital prescription as appropriate, via WhatsApp or directly.</p></li>
+  </ol>
+  <p class="rl-guide-privacy">🔒 Provide personal and medical information in the designated form.</p>
+  <p class="rl-guide-emergency">⚠ For a medical emergency, contact the nearest hospital.</p>
+</div>
+<div class="rl-guide-links">
+  <h3><span class="rl-guide-bn" lang="bn">🔗 প্রয়োজনীয় লিংকসমূহ</span><span class="rl-guide-en" lang="en" hidden>🔗 Useful links</span></h3>
+  <a class="rl-guide-link rl-guide-website" href="https://rogilipi-new.netlify.app/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span aria-hidden="true">🌐</span><span class="rl-guide-bn" lang="bn">রোগীলিপি ওয়েবসাইট ও অ্যাপ</span><span class="rl-guide-en" lang="en" hidden>RogiLipi website and app</span><span aria-hidden="true">↗</span></a>
+  <a class="rl-guide-link rl-guide-facebook" href="https://www.facebook.com/share/1A2HKKdUPR/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span class="rl-guide-facebook-icon" aria-hidden="true">f</span><span class="rl-guide-bn" lang="bn">অফিসিয়াল ফেসবুক পেজ</span><span class="rl-guide-en" lang="en" hidden>Official Facebook page</span><span aria-hidden="true">↗</span></a>
+  <a class="rl-guide-link rl-guide-whatsapp" href="https://wa.me/8801916355278" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span aria-hidden="true">💬</span><span class="rl-guide-bn" lang="bn">WhatsApp-এ যোগাযোগ</span><span class="rl-guide-en" lang="en" hidden>Contact on WhatsApp</span><span aria-hidden="true">↗</span></a>
+  <p class="rl-guide-bn rl-guide-signoff" lang="bn">💚 আপনার স্বাস্থ্য, আমাদের আন্তরিক অঙ্গীকার।</p>
+  <p class="rl-guide-en rl-guide-signoff" lang="en" hidden>💚 Your health, our sincere commitment.</p>
+</div>
+</details></div>
     <section class="search-panel" aria-label="রোগ অনুসন্ধান"><div class="search-top"><h2>🔎 রোগ বা উপসর্গ খুঁজুন</h2><small>বিভাগের নাম দিয়েও খুঁজতে পারবেন</small></div>
       <div class="searchbox"><span class="glass">⌕</span><input id="search" type="search" autocomplete="off" aria-label="রোগ বা উপসর্গ খুঁজুন" placeholder="যেমন: মাথাব্যথা, কাশি, প্যানিক অ্যাটাক..."></div>
       <div class="searchfoot"><span class="hint" id="resultCount">সব বিভাগ দেখানো হচ্ছে</span><button class="reset" id="resetSearch" type="button">↻ সব দেখুন</button></div>
