@@ -1,0 +1,59 @@
+name: Apply RogiLipi Preview Update
+
+on:
+  push:
+    branches:
+      - case-taking-preview-20261221
+    paths:
+      - .github/workflows/rl-case-preview-apply.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply-preview:
+    if: github.ref == 'refs/heads/case-taking-preview-20261221'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Apply and test update
+        shell: bash
+        run: |
+          set -euo pipefail
+          BRANCH=case-taking-preview-20261221
+          BASE=307ac3d62a604ef3fa3e07df1f89fa4ee73b0cf5
+          ZIP=RogiLipi_GitHub_Preview_Update.zip
+
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+
+          git diff --name-only "$BASE" HEAD | while IFS= read -r file; do
+            case "$file" in
+              "$ZIP"|.github/workflows/rl-case-preview-apply.yml) ;;
+              *) echo "Unexpected change: $file"; exit 1 ;;
+            esac
+          done
+
+          echo "711bc2abbd9f29bee4a5b026b036306b4b722befc29fa5de5c097c9d3d6eaea3  $ZIP" | sha256sum -c -
+
+          unzip -p "$ZIP" RogiLipi_Case_Update_Main.patch > /tmp/rogilipi-update.patch
+
+          git apply --check --index /tmp/rogilipi-update.patch
+          git apply --index /tmp/rogilipi-update.patch
+
+          npm test
+
+          git rm "$ZIP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply RogiLipi case-taking preview update"
+          git push origin "HEAD:refs/heads/$BRANCH"
