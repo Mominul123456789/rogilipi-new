@@ -1432,16 +1432,44 @@
       <div class="conversation-launch"><label for="conversationChief">💬 সরাসরি AI কথোপকথনে শুরু করুন</label><div><input type="text" id="conversationChief" maxlength="300" placeholder="রোগী বললেন: আমার মাথাব্যথা…"><button type="button" data-launch-chat="1">✦ প্রশ্ন শুরু করুন</button></div><small>প্রধান অভিযোগ থেকে রোগভিত্তিক প্রশ্ন শুরু হবে। অনলাইন AI চালাতে আলাদা AI Settings-এ সার্ভার সেশন এবং ক্লিনিকের বাহ্যিক সম্মতি/গোপনীয়তা ব্যবস্থা লাগবে।</small></div>
       <p class="mode-status">${requestedMode==='ai'?'Hybrid AI সক্রিয়। স্থানীয় নিয়মভিত্তিক প্রশ্ন এখনই ব্যবহারযোগ্য। অনলাইন AI সার্ভার সেটআপ থাকলে স্বয়ংক্রিয়ভাবে কাজ করবে; না থাকলে Offline থাকবে।':'Standard Dynamic চালু রয়েছে। ইন্টারনেট ছাড়া প্রশ্ন পূরণ করা যাবে; Draft এই ডিভাইসে সেভ করতে পারবেন।'}</p>`;
   }
+  // Display-only Draft navigation: never changes the IndexedDB records.
+  function selectDraftPage(records,query,page) {
+    const term=String(query||'').normalize('NFC').trim().toLocaleLowerCase('bn');
+    const matches=records.filter(d=>String(d.patientName||'').normalize('NFC').toLocaleLowerCase('bn').includes(term));
+    const pages=Math.max(1,Math.ceil(matches.length/5));
+    const current=Math.min(pages,Math.max(1,page));
+    return {items:matches.slice((current-1)*5,current*5),total:matches.length,pages,current};
+  }
+  let allDraftRows=[],allBinRows=[],draftPage=1,draftBinMode=false,draftReadVersion=0,draftReadError=false,draftReact=false;
+  function drawSavedDraftPage() {
+    const host=$id('savedDraftList');if(!host)return;
+    const query=$id('savedDraftSearch').value;
+    const page=selectDraftPage(draftBinMode?allBinRows:allDraftRows,query,draftPage);
+    draftPage=page.current;
+    $id('savedDraftCount').textContent=String(allDraftRows.length);
+    $id('savedDraftTab').textContent=`Draft (${allDraftRows.length})`;
+    $id('savedBinTab').textContent=`Recycle Bin (${allBinRows.length})`;
+    $id('savedDraftTab').setAttribute('aria-pressed',String(!draftBinMode));
+    $id('savedBinTab').setAttribute('aria-pressed',String(draftBinMode));
+    $id('savedDraftPrev').disabled=draftReadError||page.current===1;
+    $id('savedDraftNext').disabled=draftReadError||page.current===page.pages;
+    $id('savedDraftPageInfo').textContent=draftReadError?'—':`${page.current} / ${page.pages} · মোট ${page.total}`;
+    const emptyText=query.trim()?'নামের সঙ্গে মিলে এমন রেকর্ড পাওয়া যায়নি।':draftBinMode?'Recycle Bin খালি।':'এই ডিভাইসে কোনো Draft নেই।';
+    if(draftReact){window.RogilipiCaseView.drafts(host,draftBinMode?[]:page.items,draftBinMode?page.items:[],draftReadError,{binMode:draftBinMode,emptyText});return;}
+    if(draftReadError){host.innerHTML='<p class="muted">এই ব্রাউজারে Draft স্টোরেজ পাওয়া যাচ্ছে না।</p>';return;}
+    host.innerHTML=page.items.length?page.items.map(d=>draftBinMode?
+      `<div class="saved-case"><div><strong>${html(d.patientName)}</strong><small>ডিলিটের তারিখ: ${new Date(d.deletedAt).toLocaleDateString('bn-BD')}</small></div><button type="button" data-restore-draft="${html(d.id)}">Restore</button><button type="button" data-purge-draft="${html(d.id)}">Permanent Delete</button></div>`:
+      `<div class="saved-case"><div><strong>${html(d.patientName)}</strong><small>${new Date(d.updatedAt).toLocaleString('bn-BD')} · ${d.selectedCount}টি প্রধান সমস্যা</small></div><button type="button" data-resume="${html(d.id)}">খুলুন / Edit</button><button type="button" class="delete-draft" data-delete="${html(d.id)}" aria-label="${html(d.patientName)}-এর Draft মুছুন">মুছুন</button></div>`).join(''):`<p class="muted">${html(emptyText)}</p>`;
+  }
   async function showSavedDrafts() {
-    const host=$id('savedDraftList');if(!host||!window.RogilipiDrafts)return;
+    if(!$id('savedDraftList')||!window.RogilipiDrafts)return;
+    const version=++draftReadVersion;
     try {
-      const drafts=await window.RogilipiDrafts.list();
-      $id('savedDraftCount').textContent=String(drafts.length);
-      if(window.RogilipiCaseView){const bin=await window.RogilipiDrafts.trashList();window.RogilipiCaseView.drafts(host,drafts,bin);return;}
-      host.innerHTML=drafts.length?drafts.map(d=>`<div class="saved-case"><div><strong>${html(d.patientName)}</strong><small>${new Date(d.updatedAt).toLocaleString('bn-BD')} · ${d.selectedCount}টি প্রধান সমস্যা</small></div><button type="button" data-resume="${html(d.id)}">খুলুন / Edit</button><button type="button" class="delete-draft" data-delete="${html(d.id)}" aria-label="${html(d.patientName)}-এর Draft মুছুন">মুছুন</button></div>`).join(''):'<p class="muted">এই ডিভাইসে কোনো Draft নেই।</p>';
-      const bin=await window.RogilipiDrafts.trashList();
-      if(bin.length)host.innerHTML+=`<details class="v8-draft-bin"><summary>🗑️ Recycle Bin (${bin.length})</summary>${bin.map(d=>`<div class="saved-case"><div><strong>${html(d.patientName)}</strong><small>ডিলিটের তারিখ: ${new Date(d.deletedAt).toLocaleDateString('bn-BD')}</small></div><button type="button" data-restore-draft="${html(d.id)}">Restore</button><button type="button" data-purge-draft="${html(d.id)}">Permanent Delete</button></div>`).join('')}</details>`;
-    } catch {if(window.RogilipiCaseView)window.RogilipiCaseView.drafts(host,[],[],true);else host.innerHTML='<p class="muted">এই ব্রাউজারে Draft স্টোরেজ পাওয়া যাচ্ছে না।</p>';}
+      const [drafts,bin]=await Promise.all([window.RogilipiDrafts.list(),window.RogilipiDrafts.trashList()]);
+      if(version!==draftReadVersion)return;
+      allDraftRows=drafts;allBinRows=bin;draftReadError=false;
+    } catch {if(version!==draftReadVersion)return;draftReadError=true;}
+    drawSavedDraftPage();
   }
   const modeHost=document.createElement('section');modeHost.id='caseModePicker';modeHost.className='case-mode-picker';modeHost.setAttribute('aria-label','স্মার্ট কেস টেকিং');
   document.querySelector('.section-title')?.before(modeHost);
@@ -1454,10 +1482,23 @@
   }
   modeHost.addEventListener('click',event=>{if(event.target.closest('[data-launch-chat]')){openChatPatientIntake($id('conversationChief')?.value);return;}const b=event.target.closest('[data-mode]');if(!b)return;requestedMode=b.dataset.mode;renderMode();});
   modeHost.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.id==='conversationChief'){event.preventDefault();openChatPatientIntake(event.target.value);}});
-  const draftHost=document.createElement('details');draftHost.id='caseDrafts';draftHost.className='device-drafts';
-  if(window.RogilipiCaseView)window.RogilipiCaseView.draftShell(draftHost);else draftHost.innerHTML='<summary>💾 সংরক্ষিত Draft (<span id="savedDraftCount">0</span>)</summary><p class="muted">Draft এই ব্রাউজারে থাকে; ব্যক্তিগত ডিভাইস ব্যবহার করুন।</p><div id="savedDraftList"></div>';
-  if(!publicCase)modeHost.after(draftHost);
+  const draftHost=document.createElement('details');draftHost.id='caseDrafts';draftHost.className='device-drafts rl-draft-search-panel';
+  if(!publicCase){
+    if(window.RogilipiCaseView){window.RogilipiCaseView.draftShell(draftHost);draftReact=!!draftHost.querySelector('#savedDraftSearch');}
+    if(!draftReact){
+      window.RogilipiCaseView?.dispose?.(draftHost);
+      draftHost.innerHTML='<summary>🔍 সংরক্ষিত Draft খুঁজুন (<span id="savedDraftCount">0</span>)</summary><p class="muted">Draft শুধু এই ব্রাউজারে থাকে।</p><label class="rl-draft-search-label" for="savedDraftSearch">রোগীর নাম</label><input id="savedDraftSearch" type="search" placeholder="নাম লিখে খুঁজুন…" autocomplete="off"><div class="rl-draft-tabs"><button type="button" id="savedDraftTab" aria-pressed="true">Draft</button><button type="button" id="savedBinTab" aria-pressed="false">Recycle Bin</button></div><div id="savedDraftList"></div><div class="rl-draft-pagination"><button type="button" id="savedDraftPrev" disabled>‹ Previous</button><small id="savedDraftPageInfo" role="status">—</small><button type="button" id="savedDraftNext" disabled>Next ›</button></div>';
+    }
+    modeHost.after(draftHost);
+    $id('savedDraftSearch').addEventListener('input',()=>{draftPage=1;drawSavedDraftPage();});
+  }
   draftHost.addEventListener('click',async event=>{
+    const nav=event.target.closest('#savedDraftTab,#savedBinTab,#savedDraftPrev,#savedDraftNext');
+    if(nav){
+      if(nav.id==='savedDraftTab'||nav.id==='savedBinTab'){draftBinMode=nav.id==='savedBinTab';draftPage=1;}
+      else draftPage+=nav.id==='savedDraftPrev'?-1:1;
+      drawSavedDraftPage();return;
+    }
     const resumed=event.target.closest('[data-resume]');
     if(resumed){const record=await window.RogilipiDrafts.get(resumed.dataset.resume);if(record)showWizard(null,record);return;}
     const restore=event.target.closest('[data-restore-draft]');
@@ -1865,6 +1906,7 @@
   const intro=document.querySelector('.hero .intro');if(intro)intro.textContent='২২টি স্বাস্থ্য বিভাগ · ১৯০টি রোগ ও উপসর্গ।';
   const demo=document.querySelector('.demo');if(demo)demo.textContent='✦ CASE TAKING ONLY';
   if(compactPublic){document.body.classList.add('rl-compact-public');for(const btn of document.querySelectorAll('[data-rl-lang]'))btn.addEventListener('click',()=>{publicLang=btn.dataset.rlLang==='en'?'en':'bn';applyPublicLanguage();});}
+  if(!publicCase)document.body.classList.add('rl-compact-doctor');
   renderCatalog();
   if(compactPublic)applyPublicLanguage();
   const editPatientId=new URLSearchParams(location.search).get('editPatient');

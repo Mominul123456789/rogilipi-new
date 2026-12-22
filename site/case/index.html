@@ -105,6 +105,22 @@
 <link rel="stylesheet" href="../assets/v9-theme.css?v=1010"><link rel="stylesheet" href="./v10-ui.css?v=1010"><link rel="stylesheet" href="/pwa/nav.css"><link rel="manifest" href="/pwa/manifest.webmanifest"><meta name="theme-color" content="#092f27"><link rel="stylesheet" href="/assets/premium-v6.css?v=6-smart-controls1"><style>
 body.rl-compact-public .hero{display:none!important}body.rl-compact-public .rl-public-intro{display:block!important;margin:0 0 12px}body.rl-compact-public #resultCount{display:none}body.rl-compact-public .searchfoot{justify-content:flex-end}body.rl-compact-public .dept-count{display:none!important}
 .rl-language-row{display:flex;justify-content:flex-end;gap:3px;margin:0 0 6px}.rl-language-row button{border:1px solid #84a897;background:#155a49;color:#fff;border-radius:6px;padding:4px 10px;font-size:12px;min-height:32px}.rl-language-row button[aria-pressed=true]{background:#e4c17a;color:#183c32;border-color:#e4c17a}#rlLanguageNote{display:block;font-size:12px;color:#d6e6db;margin-bottom:5px}#rlLanguageNote[hidden],.rl-guide-en[hidden],.rl-guide-bn[hidden]{display:none!important}.rl-intake-guide{background:linear-gradient(145deg,#165b49,#084a3c);border:1px solid #7aa997;border-radius:13px;color:#e9f3ed;overflow:hidden}.rl-intake-guide>summary{padding:11px 14px;min-height:44px;cursor:pointer;font-weight:700;color:#efd18b}.rl-intake-guide ol{padding:0 24px 10px 32px;margin:4px 0 8px;font-size:14px}.rl-intake-guide li{margin:4px 0}
+/* Doctor case catalog: compact like the public catalog, without changing public form policy. */
+body.rl-compact-doctor .hero{display:none!important}
+body.rl-compact-doctor .rl-doctor-intro{display:block!important;font-size:clamp(20px,5vw,29px);line-height:1.3;color:#f1d69a;margin:0 0 12px}
+body.rl-compact-doctor #caseDrafts{padding:0;background:transparent;border:0;border-radius:0;margin:0 0 16px}
+body.rl-compact-doctor #caseDrafts>summary{display:table;max-width:100%;padding:9px 12px;min-height:40px;border:1px solid #7aa997;border-radius:9px;background:#155a49;color:#f2dfab;cursor:pointer;font-size:14px;line-height:1.5}
+body.rl-compact-doctor #caseDrafts>summary::after{content:' ▾';padding-left:5px}
+body.rl-compact-doctor #caseDrafts[open]{padding:10px;background:#103c31;border:1px solid #7aa997;border-radius:12px}
+body.rl-compact-doctor #caseDrafts[open]>summary::after{content:' ▴'}
+body.rl-compact-doctor #caseDrafts .rl-draft-search-label{display:block;margin:9px 0 4px;color:#e5f0e7;font-size:13px}
+body.rl-compact-doctor #savedDraftSearch{display:block;width:100%;box-sizing:border-box;min-height:44px;padding:9px 12px;background:#fff;color:#123b30;border:1px solid #8ab49f;border-radius:8px;font-size:15px}
+body.rl-compact-doctor .rl-draft-tabs,body.rl-compact-doctor .rl-draft-pagination{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0;flex-wrap:wrap}
+body.rl-compact-doctor .rl-draft-tabs button,body.rl-compact-doctor .rl-draft-pagination button{min-height:40px;padding:6px 10px;border:1px solid #7aa997;border-radius:8px;background:#205b49;color:#fff;font:inherit;font-size:12px;font-weight:700}
+body.rl-compact-doctor .rl-draft-tabs button[aria-pressed=true]{background:#e4c17a;color:#183c32;border-color:#e4c17a}
+body.rl-compact-doctor .rl-draft-pagination button:disabled{opacity:.45;cursor:not-allowed}
+body.rl-compact-doctor #savedDraftPageInfo{font-size:12px;color:#f1dfad}
+body.rl-compact-doctor #savedDraftList .saved-case{overflow-wrap:anywhere}
 /* Public instruction guide: compact while closed, readable when expanded. */
 .rl-intake-guide .rl-guide-body{padding:3px 14px 10px;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
 .rl-intake-guide h3{color:#efd18b;font-size:15px;line-height:1.5;margin:6px 0 8px}
@@ -163,6 +179,7 @@ body.rl-compact-public .rl-required-invalid input,body.rl-compact-public .rl-req
     </div>
   </header>
   <main class="wrap main">
+    <h1 class="rl-doctor-intro" hidden>রোগীর কেস টেকিং</h1>
     <div class="rl-public-intro" hidden><div class="rl-language-row" role="group" aria-label="Interface language"><button type="button" data-rl-lang="bn" aria-pressed="true">বাংলা</button><button type="button" data-rl-lang="en" aria-pressed="false">EN</button></div><small id="rlLanguageNote" hidden>English interface preview · clinical questions retain their original language.</small><details class="rl-intake-guide"><summary><span>📖 কেস টেকিং নির্দেশিকা</span></summary>
 <div class="rl-guide-body rl-guide-bn" lang="bn">
   <h3>📢 বিশেষ অনুরোধ</h3>
